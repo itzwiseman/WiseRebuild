@@ -60,7 +60,9 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.pow
 import kotlin.math.sin
 
 /**
@@ -199,8 +201,8 @@ val ExpressiveCloverShape: Shape = GenericShape { size, _ ->
         val t = (i.toFloat() / steps) * 2.0 * PI
         val c = cos(t).toFloat()
         val s = sin(t).toFloat()
-        val x = a + a * (if (c < 0f) -1f else 1f) * (kotlin.math.abs(c).pow(exponent))
-        val y = b + b * (if (s < 0f) -1f else 1f) * (kotlin.math.abs(s).pow(exponent))
+        val x = a + a * (if (c < 0f) -1f else 1f) * (abs(c).pow(exponent))
+        val y = b + b * (if (s < 0f) -1f else 1f) * (abs(s).pow(exponent))
         if (i == 0) moveTo(x, y) else lineTo(x, y)
     }
     close()
