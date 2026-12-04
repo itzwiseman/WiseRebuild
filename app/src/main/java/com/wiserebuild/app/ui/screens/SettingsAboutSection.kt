@@ -37,7 +37,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.SystemUpdate
-import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -56,9 +55,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -82,31 +78,17 @@ import com.wiserebuild.app.R
 import com.wiserebuild.app.ui.components.HapticUtil
 
 internal const val ABOUT_WEBSITE_URL = com.wiserebuild.app.AppIdentity.REPO_URL
-internal const val ABOUT_EMAIL_ADDRESS = com.wiserebuild.app.AppIdentity.CONTACT_EMAIL
-internal const val ABOUT_TELEGRAM_URL = com.wiserebuild.app.AppIdentity.TELEGRAM_URL
-internal const val ABOUT_KOFI_URL = com.wiserebuild.app.AppIdentity.KOFI_URL
 internal const val APACHE_2_LICENSE_URL = com.wiserebuild.app.AppIdentity.APACHE_2_LICENSE_URL
 internal const val HATCHZIP_INSPIRATION_URL = com.wiserebuild.app.AppIdentity.UPSTREAM_URL
 
 private val AboutCardOuterShape = RoundedCornerShape(28.dp)
 private val AboutAppIconShape = RoundedCornerShape(22.dp)
-private val ContactButtonShape = RoundedCornerShape(18.dp)
 private val SupportButtonShape = RoundedCornerShape(18.dp)
 private val LicensesRowShape = RoundedCornerShape(18.dp)
 private val LicenseItemCardShape = RoundedCornerShape(20.dp)
 
 internal fun createExternalUrlIntent(url: String): Intent =
     Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    }
-
-internal fun createEmailContactIntent(
-    emailAddress: String,
-    subject: String = "WiseRebuild Feedback"
-): Intent =
-    Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$emailAddress")).apply {
-        putExtra(Intent.EXTRA_EMAIL, arrayOf(emailAddress))
-        putExtra(Intent.EXTRA_SUBJECT, subject)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
@@ -117,32 +99,6 @@ internal fun openExternalUrl(context: Context, url: String): Boolean {
     } catch (_: Exception) {
         Toast.makeText(context, context.getString(R.string.about_toast_open_link_error), Toast.LENGTH_SHORT).show()
         false
-    }
-}
-
-internal fun openEmailContact(context: Context, emailAddress: String): Boolean {
-    val subject = context.getString(R.string.about_email_subject)
-    return try {
-        context.startActivity(createEmailContactIntent(emailAddress, subject))
-        true
-    } catch (_: Exception) {
-        try {
-            val fallback = Intent(Intent.ACTION_SEND).apply {
-                type = "message/rfc822"
-                putExtra(Intent.EXTRA_EMAIL, arrayOf(emailAddress))
-                putExtra(Intent.EXTRA_SUBJECT, subject)
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            context.startActivity(
-                Intent.createChooser(fallback, context.getString(R.string.about_email_chooser_title)).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-            )
-            true
-        } catch (_: Exception) {
-            Toast.makeText(context, context.getString(R.string.about_toast_no_email_app, emailAddress), Toast.LENGTH_SHORT).show()
-            false
-        }
     }
 }
 
@@ -270,19 +226,12 @@ fun SettingsAboutCard(
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
     val surfaceContainerLow = MaterialTheme.colorScheme.surfaceContainerLow
     val surfaceContainer = MaterialTheme.colorScheme.surfaceContainer
-    val surfaceContainerHigh = MaterialTheme.colorScheme.surfaceContainerHigh
     val onSurface = MaterialTheme.colorScheme.onSurface
     val onSurfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant
     val outlineVariant = MaterialTheme.colorScheme.outlineVariant
 
     val outerCardBg = if (isDark) surfaceContainerLow else surfaceContainer
     val outerCardBorder = outlineVariant.copy(alpha = if (isDark) 0.55f else 0.65f)
-    val contactTileBg = if (isDark) {
-        surfaceContainerHigh.copy(alpha = 0.55f)
-    } else {
-        surfaceContainerLow
-    }
-    val contactTileBorder = primary.copy(alpha = if (isDark) 0.22f else 0.26f)
     val supportBtnBg = primaryContainer.copy(alpha = if (isDark) 0.38f else 0.52f)
     val supportBtnBorder = primary.copy(alpha = if (isDark) 0.36f else 0.42f)
     val licensesRowBg = if (isDark) {
@@ -299,7 +248,7 @@ fun SettingsAboutCard(
             .background(outerCardBg, AboutCardOuterShape)
             .border(1.dp, outerCardBorder, AboutCardOuterShape)
             .padding(horizontal = 18.dp, vertical = 24.dp)
-            .testTag("made_by_biplov_footer"),
+            .testTag("about_card_footer"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Actual WiseRebuild App Icon from project vector launcher resources
@@ -360,69 +309,8 @@ fun SettingsAboutCard(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Three horizontally aligned, equally sized icon-only contact buttons
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            AboutContactIconButton(
-                backgroundColor = contactTileBg,
-                borderColor = contactTileBorder,
-                contentDescriptionText = stringResource(R.string.about_contact_github_cd),
-                testTag = "about_contact_website_button",
-                onClick = {
-                    HapticUtil.performUIHaptic(view)
-                    openExternalUrl(context, ABOUT_WEBSITE_URL)
-                },
-                modifier = Modifier.weight(1f)
-            ) {
-                GitHubMarkIcon(
-                    color = primary,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-
-            AboutContactIconButton(
-                backgroundColor = contactTileBg,
-                borderColor = contactTileBorder,
-                contentDescriptionText = stringResource(R.string.about_contact_email_cd),
-                testTag = "about_contact_email_button",
-                onClick = {
-                    HapticUtil.performUIHaptic(view)
-                    openEmailContact(context, ABOUT_EMAIL_ADDRESS)
-                },
-                modifier = Modifier.weight(1f)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Email,
-                    contentDescription = null,
-                    tint = primary,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-
-            AboutContactIconButton(
-                backgroundColor = contactTileBg,
-                borderColor = contactTileBorder,
-                contentDescriptionText = stringResource(R.string.about_contact_telegram_cd),
-                testTag = "about_contact_telegram_button",
-                onClick = {
-                    HapticUtil.performUIHaptic(view)
-                    openExternalUrl(context, ABOUT_TELEGRAM_URL)
-                },
-                modifier = Modifier.weight(1f)
-            ) {
-                TelegramPaperPlaneIcon(
-                    color = primary,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Support Development Button (Ko-fi) — text centered across full button width independently of side icons
+        // One outward link. The repository is where issues, source, and releases live, so it
+        // replaces the old row of social buttons and the Ko-fi tip jar.
         val supportCd = stringResource(R.string.about_support_cd)
         Box(
             modifier = Modifier
@@ -433,7 +321,7 @@ fun SettingsAboutCard(
                 .border(1.dp, supportBtnBorder, SupportButtonShape)
                 .clickable {
                     HapticUtil.performUIHaptic(view)
-                    openExternalUrl(context, ABOUT_KOFI_URL)
+                    openExternalUrl(context, ABOUT_WEBSITE_URL)
                 }
                 .semantics {
                     role = Role.Button
@@ -442,9 +330,8 @@ fun SettingsAboutCard(
                 .padding(horizontal = 16.dp, vertical = 12.dp)
                 .testTag("about_support_development_button")
         ) {
-            KofiCoffeeCupIcon(
-                cupColor = onSurface,
-                heartColor = Color(0xFFFB7185),
+            GitHubMarkIcon(
+                color = onSurface,
                 modifier = Modifier
                     .size(28.dp)
                     .align(Alignment.CenterStart)
@@ -665,34 +552,6 @@ internal fun WiseRebuildAppLogoBadge(
 }
 
 @Composable
-private fun AboutContactIconButton(
-    backgroundColor: Color,
-    borderColor: Color,
-    contentDescriptionText: String,
-    testTag: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    icon: @Composable () -> Unit
-) {
-    Box(
-        modifier = modifier
-            .height(56.dp)
-            .clip(ContactButtonShape)
-            .background(backgroundColor, ContactButtonShape)
-            .border(1.dp, borderColor, ContactButtonShape)
-            .clickable(onClick = onClick)
-            .semantics {
-                role = Role.Button
-                contentDescription = contentDescriptionText
-            }
-            .testTag(testTag),
-        contentAlignment = Alignment.Center
-    ) {
-        icon()
-    }
-}
-
-@Composable
 private fun GitHubMarkIcon(
     color: Color,
     modifier: Modifier = Modifier
@@ -735,119 +594,6 @@ private fun GitHubMarkIcon(
             path = githubPath,
             color = color
         )
-    }
-}
-
-@Composable
-private fun TelegramPaperPlaneIcon(
-    color: Color,
-    modifier: Modifier = Modifier
-) {
-    Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
-        val strokeWidth = w * 0.085f
-
-        val planeOutline = Path().apply {
-            moveTo(w * 0.88f, h * 0.16f)
-            lineTo(w * 0.12f, h * 0.46f)
-            lineTo(w * 0.42f, h * 0.58f)
-            lineTo(w * 0.56f, h * 0.86f)
-            close()
-        }
-        drawPath(
-            path = planeOutline,
-            color = color,
-            style = Stroke(
-                width = strokeWidth,
-                cap = StrokeCap.Round,
-                join = StrokeJoin.Round
-            )
-        )
-
-        val crease = Path().apply {
-            moveTo(w * 0.88f, h * 0.16f)
-            lineTo(w * 0.42f, h * 0.58f)
-        }
-        drawPath(
-            path = crease,
-            color = color,
-            style = Stroke(
-                width = strokeWidth * 0.9f,
-                cap = StrokeCap.Round
-            )
-        )
-    }
-}
-
-@Composable
-private fun KofiCoffeeCupIcon(
-    cupColor: Color,
-    heartColor: Color,
-    modifier: Modifier = Modifier
-) {
-    Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
-        val stroke = w * 0.085f
-
-        // Cup body with rounded bottom
-        val cupPath = Path().apply {
-            moveTo(w * 0.14f, h * 0.24f)
-            lineTo(w * 0.72f, h * 0.24f)
-            lineTo(w * 0.72f, h * 0.56f)
-            cubicTo(
-                w * 0.72f, h * 0.76f,
-                w * 0.58f, h * 0.84f,
-                w * 0.43f, h * 0.84f
-            )
-            cubicTo(
-                w * 0.28f, h * 0.84f,
-                w * 0.14f, h * 0.76f,
-                w * 0.14f, h * 0.56f
-            )
-            close()
-        }
-        drawPath(
-            path = cupPath,
-            color = cupColor,
-            style = Stroke(width = stroke, cap = StrokeCap.Round, join = StrokeJoin.Round)
-        )
-
-        // Cup handle on the right
-        val handlePath = Path().apply {
-            moveTo(w * 0.72f, h * 0.32f)
-            cubicTo(
-                w * 0.92f, h * 0.32f,
-                w * 0.92f, h * 0.62f,
-                w * 0.72f, h * 0.62f
-            )
-        }
-        drawPath(
-            path = handlePath,
-            color = cupColor,
-            style = Stroke(width = stroke, cap = StrokeCap.Round, join = StrokeJoin.Round)
-        )
-
-        // Small filled heart centered inside the cup
-        val heartPath = Path().apply {
-            val cx = w * 0.43f
-            val cy = h * 0.53f
-            val hs = w * 0.14f
-            moveTo(cx, cy + hs * 0.95f)
-            cubicTo(
-                cx - hs * 1.2f, cy + hs * 0.2f,
-                cx - hs * 1.15f, cy - hs * 0.85f,
-                cx, cy - hs * 0.25f
-            )
-            cubicTo(
-                cx + hs * 1.15f, cy - hs * 0.85f,
-                cx + hs * 1.2f, cy + hs * 0.2f,
-                cx, cy + hs * 0.95f
-            )
-            close()
-        }
-        drawPath(path = heartPath, color = heartColor)
     }
 }
 

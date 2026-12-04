@@ -4196,7 +4196,7 @@ private fun buildDiagnosticReport(
 ): String {
     val sb = StringBuilder()
     sb.appendLine("==========================================")
-    sb.appendLine("KAIHATCH EXTRACTION DIAGNOSTIC REPORT")
+    sb.appendLine("WISE REBUILD EXTRACTION DIAGNOSTIC REPORT")
     sb.appendLine("==========================================")
     sb.appendLine("Archive: ${progress.archiveName.ifEmpty { summary?.fileName ?: "Unknown" }}")
     sb.appendLine("Format: ${summary?.format?.label ?: "Auto-detected"}")

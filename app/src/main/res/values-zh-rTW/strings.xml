@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">關閉診斷</string>
     <string name="dialog_diagnostics_status_badge">狀態：%1$s</string>
     <string name="dialog_diagnostics_total_badge">總計：%1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">事件日誌（%1$d 筆項目）</string>
     <string name="dialog_diagnostics_journal_empty">本次工作階段尚無記錄的事件。</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild 診斷</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">更聰明地解壓縮，邊解壓縮邊騰出空間。</string>
-    <string name="about_developer_name">Made by Biplov</string>
     <string name="about_project_description">一個圍繞更智慧的封存檔處理方式打造的獨立 Android 專案。</string>
-    <string name="about_contact_github_cd">GitHub 儲存庫</string>
-    <string name="about_contact_email_cd">電子郵件</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">支持開發</string>
-    <string name="about_support_subtitle">在 Ko-fi 上請我喝杯咖啡</string>
-    <string name="about_support_cd">支持開發：在 Ko-fi 上請我喝杯咖啡</string>
     <string name="about_opens_in_browser_cd">在瀏覽器中開啟</string>
     <string name="about_licenses_title">開放原始碼授權</string>
     <string name="about_licenses_subtitle">檢視應用程式與第三方授權條款</string>
     <string name="about_licenses_cd">開放原始碼授權：檢視應用程式與第三方授權條款</string>
     <string name="about_app_icon_cd">Wise Rebuild 應用程式圖示</string>
     <string name="about_toast_open_link_error">無法在此裝置上開啟連結</string>
-    <string name="about_email_subject">Wise Rebuild 意見回饋</string>
-    <string name="about_email_chooser_title">傳送電子郵件</string>
-    <string name="about_toast_no_email_app">沒有可用的電子郵件應用程式 (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Wise Rebuild Apache 2.0 授權條款與經驗證的第三方聲明</string>
     <string name="licenses_app_license_badge">應用程式授權</string>

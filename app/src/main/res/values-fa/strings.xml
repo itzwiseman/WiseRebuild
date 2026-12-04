@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">بستن عیب‌یابی</string>
     <string name="dialog_diagnostics_status_badge">وضعیت: %1$s</string>
     <string name="dialog_diagnostics_total_badge">مجموع: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">گزارش رویدادها (%1$d مورد)</string>
     <string name="dialog_diagnostics_journal_empty">هنوز هیچ رویدادی برای این نشست ثبت نشده است.</string>
     <string name="dialog_diagnostics_clipboard_label">عیب‌یابی Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">هوشمندانه‌تر استخراج کنید. در حین کار جا باز کنید.</string>
-    <string name="about_developer_name">ساخته‌شده توسط Biplov</string>
     <string name="about_project_description">یک پروژه مستقل اندروید که با هدف مدیریت هوشمندانه‌تر آرشیوها ساخته شده است.</string>
-    <string name="about_contact_github_cd">مخزن GitHub</string>
-    <string name="about_contact_email_cd">ایمیل</string>
-    <string name="about_contact_telegram_cd">تلگرام</string>
     <string name="about_support_title">حمایت از توسعه</string>
-    <string name="about_support_subtitle">در Ko-fi برایم یک قهوه بخرید</string>
-    <string name="about_support_cd">حمایت از توسعه: در Ko-fi برایم یک قهوه بخرید</string>
     <string name="about_opens_in_browser_cd">در مرورگر باز می‌شود</string>
     <string name="about_licenses_title">مجوزهای متن‌باز</string>
     <string name="about_licenses_subtitle">مشاهده مجوزهای برنامه و شخص ثالث</string>
     <string name="about_licenses_cd">مجوزهای متن‌باز: مشاهده مجوزهای برنامه و شخص ثالث</string>
     <string name="about_app_icon_cd">آیکون برنامه Wise Rebuild</string>
     <string name="about_toast_open_link_error">امکان باز کردن پیوند در این دستگاه وجود ندارد</string>
-    <string name="about_email_subject">بازخورد Wise Rebuild</string>
-    <string name="about_email_chooser_title">ارسال ایمیل</string>
-    <string name="about_toast_no_email_app">هیچ برنامه ایمیلی در دسترس نیست (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">مجوز Apache 2.0 برنامه Wise Rebuild و اطلاعیه‌های تأییدشده شخص ثالث</string>
     <string name="licenses_app_license_badge">مجوز برنامه</string>

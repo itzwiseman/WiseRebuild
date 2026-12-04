@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Закрити діагностику</string>
     <string name="dialog_diagnostics_status_badge">СТАТУС: %1$s</string>
     <string name="dialog_diagnostics_total_badge">УСЬОГО: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">ЖУРНАЛ ПОДІЙ (%1$d ЗАПИСІВ)</string>
     <string name="dialog_diagnostics_journal_empty">Для цього сеансу ще немає записів про події.</string>
     <string name="dialog_diagnostics_clipboard_label">Діагностика Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Розпаковуйте розумніше. Звільняйте місце на ходу.</string>
-    <string name="about_developer_name">Створено Biplov</string>
     <string name="about_project_description">Незалежний Android-проєкт для розумнішої роботи з архівами.</string>
-    <string name="about_contact_github_cd">Репозиторій GitHub</string>
-    <string name="about_contact_email_cd">Ел. пошта</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Підтримати розробку</string>
-    <string name="about_support_subtitle">Пригостіть мене кавою на Ko-fi</string>
-    <string name="about_support_cd">Підтримати розробку: пригостіть мене кавою на Ko-fi</string>
     <string name="about_opens_in_browser_cd">Відкривається в браузері</string>
     <string name="about_licenses_title">Ліцензії з відкритим кодом</string>
     <string name="about_licenses_subtitle">Переглянути ліцензії застосунку та сторонніх бібліотек</string>
     <string name="about_licenses_cd">Ліцензії з відкритим кодом: переглянути ліцензії застосунку та сторонніх бібліотек</string>
     <string name="about_app_icon_cd">Піктограма застосунку Wise Rebuild</string>
     <string name="about_toast_open_link_error">Не вдалося відкрити посилання на цьому пристрої</string>
-    <string name="about_email_subject">Відгук про Wise Rebuild</string>
-    <string name="about_email_chooser_title">Надіслати лист</string>
-    <string name="about_toast_no_email_app">Поштовий застосунок недоступний (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Ліцензія Apache 2.0 застосунку Wise Rebuild та перевірені відомості про стороннє ПЗ</string>
     <string name="licenses_app_license_badge">ЛІЦЕНЗІЯ ЗАСТОСУНКУ</string>

@@ -119,7 +119,7 @@ class CheckpointableInflateEngineTest {
         val rng = Random(seed)
         when (ratioProfile) {
             0 -> {
-                val pattern = "KAIHATCH_INPLACE_DEFLATE_BLOCK_RECORD_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ\n"
+                val pattern = "REBUILD_INPLACE_DEFLATE_BLOCK_RECORD_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ\n"
                     .toByteArray(Charsets.US_ASCII)
                 var pos = 0
                 var counter = 0

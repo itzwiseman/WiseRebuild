@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Stäng diagnostik</string>
     <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
     <string name="dialog_diagnostics_total_badge">TOTALT: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">HÄNDELSEJOURNAL (%1$d POSTER)</string>
     <string name="dialog_diagnostics_journal_empty">Inga händelser har loggats för den här sessionen ännu.</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild-diagnostik</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Extrahera smartare. Frigör utrymme under tiden.</string>
-    <string name="about_developer_name">Skapad av Biplov</string>
     <string name="about_project_description">Ett oberoende Android-projekt byggt kring smartare arkivhantering.</string>
-    <string name="about_contact_github_cd">GitHub-arkiv</string>
-    <string name="about_contact_email_cd">E-post</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Stöd utvecklingen</string>
-    <string name="about_support_subtitle">Bjud mig på en kaffe på Ko-fi</string>
-    <string name="about_support_cd">Stöd utvecklingen: Bjud mig på en kaffe på Ko-fi</string>
     <string name="about_opens_in_browser_cd">Öppnas i webbläsaren</string>
     <string name="about_licenses_title">Licenser för öppen källkod</string>
     <string name="about_licenses_subtitle">Visa app- och tredjepartslicenser</string>
     <string name="about_licenses_cd">Licenser för öppen källkod: Visa app- och tredjepartslicenser</string>
     <string name="about_app_icon_cd">Wise Rebuild-appikon</string>
     <string name="about_toast_open_link_error">Kunde inte öppna länken på den här enheten</string>
-    <string name="about_email_subject">Feedback om Wise Rebuild</string>
-    <string name="about_email_chooser_title">Skicka e-post</string>
-    <string name="about_toast_no_email_app">Ingen e-postapp tillgänglig (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Wise Rebuild Apache 2.0-licens och verifierade tredjepartsmeddelanden</string>
     <string name="licenses_app_license_badge">APPLIKATIONSLICENS</string>

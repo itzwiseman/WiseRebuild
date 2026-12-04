@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Extraia com mais inteligência. Abra espaço conforme avança.</string>
-    <string name="about_developer_name">Feito por Biplov</string>
     <string name="about_project_description">Um projeto Android independente criado para um gerenciamento mais inteligente de pacotes.</string>
-    <string name="about_contact_github_cd">Repositório no GitHub</string>
-    <string name="about_contact_email_cd">E-mail</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Apoiar o Desenvolvimento</string>
-    <string name="about_support_subtitle">Pague-me um café no Ko-fi</string>
-    <string name="about_support_cd">Apoiar o Desenvolvimento: Pague-me um café no Ko-fi</string>
     <string name="about_opens_in_browser_cd">Abre no navegador</string>
     <string name="about_licenses_title">Licenças de código aberto</string>
     <string name="about_licenses_subtitle">Ver licenças do aplicativo e de terceiros</string>
     <string name="about_licenses_cd">Licenças de código aberto: Ver licenças do aplicativo e de terceiros</string>
     <string name="about_app_icon_cd">Ícone do aplicativo Wise Rebuild</string>
     <string name="about_toast_open_link_error">Não foi possível abrir o link neste dispositivo</string>
-    <string name="about_email_subject">Feedback do Wise Rebuild</string>
-    <string name="about_email_chooser_title">Enviar e-mail</string>
-    <string name="about_toast_no_email_app">Nenhum app de e-mail disponível (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Licença Apache 2.0 do Wise Rebuild e avisos verificados de terceiros</string>
     <string name="licenses_app_license_badge">LICENÇA DO APLICATIVO</string>

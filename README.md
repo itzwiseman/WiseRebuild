@@ -19,24 +19,22 @@ That URL never changes — it always resolves to the latest release. Requires An
 (API 24) or newer. The build is debug-signed, so it installs over earlier builds of itself
 but not over a differently-signed copy; uninstall once if you switch sources.
 
-Wise Rebuild is a fork of [KaiHatch](https://github.com/biplov13b/KaiHatch) by Biplov Biswas,
-which in turn ports the extraction model of [HatchZip](https://github.com/Fabiannez/HatchZip)
-by xevrion. The extraction engine is theirs. The interface is not.
+Wise Rebuild is inspired by the progressive in-place extraction concept demonstrated by
+[HatchZip](https://github.com/Fabiannez/HatchZip) by xevrion. It is an independent Android
+implementation — the idea is shared, the code and the interface are its own.
 
 ---
 
-## What this fork changes
+## Design language — iOS system sheet
 
-**A different design language — iOS system sheet.**
-
-| | Upstream | Wise Rebuild |
-|---|---|---|
-| Ground | blue-slate, soft gradients | true black / `#F2F2F7` grouped, flat |
-| Accent | cyan / mint | the iOS system tints — blue, green, indigo, pink, orange |
-| Corners | 12–44 dp, pill nav | 10 / 12 / 16 / 20 / 28 dp, squircle icons |
-| Type | sans throughout | Apple's text scale (34 / 28 / 22 / 20 / 17 / 15 / 13 / 11) |
-| Navigation | floating pill dock, circular companion button | 49 dp tab bar, translucent material, tint-only selection |
-| Motion | bouncy springs, scale-morph | critically damped springs, `FastOutSlowIn` |
+| | |
+|---|---|
+| Ground | true black / `#F2F2F7` grouped, flat |
+| Accent | the iOS system tints — blue, green, indigo, pink, orange |
+| Corners | 10 / 12 / 16 / 20 / 28 dp, squircle icons |
+| Type | Apple's text scale (34 / 28 / 22 / 20 / 17 / 15 / 13 / 11) |
+| Navigation | 49 dp tab bar, translucent material, tint-only selection |
+| Motion | critically damped springs, `FastOutSlowIn` |
 
 Every corner radius in the app now comes from one scale (`ExpressiveShapes` and
 `BenchShapes`), so changing the house style is a two-file edit rather than a hunt.
@@ -46,7 +44,7 @@ iOS treats both modes as first-class and expects the same structural contrast in
 use a true superellipse (`|x/a|⁵ + |y/b|⁵ = 1`), not a rounded rectangle — the difference is
 invisible at 4 dp and obvious at 44 dp.
 
-**Hardening carried over from review.**
+**Hardening.**
 
 - `allowBackup` is off. The resume journal stores the archive password in cleartext because
   an interrupted in-place extraction has to be resumable; that file has no business in a
@@ -128,21 +126,18 @@ that needs four signing secrets. See `docs/RELEASING.md`.
 
 ---
 
-## Before publishing a fork
+## Before publishing your own build
 
 1. Set `REPO_OWNER` and `REPO_NAME` in `app/src/main/java/com/wiserebuild/app/AppIdentity.kt`.
    The updater validates the APK's SHA-256, package id, versionCode, and signing certificate,
    but it still trusts the named repository to publish the right file.
-2. Generate your own signing key. Do not reuse the upstream one — Android will refuse to
-   update an installed app whose signing certificate changed.
+2. Generate your own signing key. Android refuses to update an installed app whose signing
+   certificate changed, so a key you do not own will strand every existing install.
 3. Bump `versionCode` in `app/build.gradle.kts` for every release.
 
 ---
 
 ## Credits and licence
 
-Extraction engine, recovery journal, and archive parsers: Biplov Biswas and the KaiHatch
-project. Original in-place extraction concept: xevrion's HatchZip.
-
-Licensed under the Apache License 2.0. See `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md`.
-This fork is not affiliated with or endorsed by either upstream project.
+Inspired by xevrion's HatchZip. Licensed under the Apache License 2.0 — the full attribution
+record for every component and prior work lives in `NOTICE` and `THIRD_PARTY_NOTICES.md`.

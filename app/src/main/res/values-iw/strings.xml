@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">סגירת אבחון</string>
     <string name="dialog_diagnostics_status_badge">סטטוס: %1$s</string>
     <string name="dialog_diagnostics_total_badge">סה״כ: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">יומן אירועים (%1$d רשומות)</string>
     <string name="dialog_diagnostics_journal_empty">טרם נרשמו אירועים להפעלה זו.</string>
     <string name="dialog_diagnostics_clipboard_label">אבחון Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">לחלץ חכם יותר. לפנות מקום תוך כדי תנועה.</string>
-    <string name="about_developer_name">נוצר על ידי Biplov</string>
     <string name="about_project_description">פרויקט Android עצמאי שנבנה סביב טיפול חכם יותר בארכיונים.</string>
-    <string name="about_contact_github_cd">מאגר GitHub</string>
-    <string name="about_contact_email_cd">אימייל</string>
-    <string name="about_contact_telegram_cd">טלגרם</string>
     <string name="about_support_title">תמיכה בפיתוח</string>
-    <string name="about_support_subtitle">קנו לי קפה ב-Ko-fi</string>
-    <string name="about_support_cd">תמיכה בפיתוח: קנו לי קפה ב-Ko-fi</string>
     <string name="about_opens_in_browser_cd">נפתח בדפדפן</string>
     <string name="about_licenses_title">רישיונות קוד פתוח</string>
     <string name="about_licenses_subtitle">צפייה ברישיונות האפליקציה וצד שלישי</string>
     <string name="about_licenses_cd">רישיונות קוד פתוח: צפייה ברישיונות האפליקציה וצד שלישי</string>
     <string name="about_app_icon_cd">סמל אפליקציית Wise Rebuild</string>
     <string name="about_toast_open_link_error">לא ניתן לפתוח קישור במכשיר זה</string>
-    <string name="about_email_subject">משוב על Wise Rebuild</string>
-    <string name="about_email_chooser_title">שליחת אימייל</string>
-    <string name="about_toast_no_email_app">אין אפליקציית אימייל זמינה (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">רישיון Apache 2.0 של Wise Rebuild והודעות צד שלישי מאומתות</string>
     <string name="licenses_app_license_badge">רישיון האפליקציה</string>

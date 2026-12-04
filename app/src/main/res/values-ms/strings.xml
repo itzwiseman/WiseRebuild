@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Tutup diagnostik</string>
     <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
     <string name="dialog_diagnostics_total_badge">JUMLAH: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">JURNAL PERISTIWA (%1$d ENTRI)</string>
     <string name="dialog_diagnostics_journal_empty">Tiada peristiwa dilog untuk sesi ini lagi.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnostik Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Ekstrak lebih pintar. Sediakan ruang sambil berjalan.</string>
-    <string name="about_developer_name">Made by Biplov</string>
     <string name="about_project_description">Projek Android bebas yang dibina untuk pengendalian arkib yang lebih pintar.</string>
-    <string name="about_contact_github_cd">Repositori GitHub</string>
-    <string name="about_contact_email_cd">E-mel</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Sokong Pembangunan</string>
-    <string name="about_support_subtitle">Belanja saya kopi di Ko-fi</string>
-    <string name="about_support_cd">Sokong Pembangunan: Belanja saya kopi di Ko-fi</string>
     <string name="about_opens_in_browser_cd">Dibuka dalam pelayar</string>
     <string name="about_licenses_title">Lesen sumber terbuka</string>
     <string name="about_licenses_subtitle">Lihat lesen aplikasi dan pihak ketiga</string>
     <string name="about_licenses_cd">Lesen sumber terbuka: Lihat lesen aplikasi dan pihak ketiga</string>
     <string name="about_app_icon_cd">Ikon Aplikasi Wise Rebuild</string>
     <string name="about_toast_open_link_error">Tidak dapat membuka pautan pada peranti ini</string>
-    <string name="about_email_subject">Maklum Balas Wise Rebuild</string>
-    <string name="about_email_chooser_title">Hantar e-mel</string>
-    <string name="about_toast_no_email_app">Tiada aplikasi e-mel tersedia (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Lesen Apache 2.0 Wise Rebuild dan notis pihak ketiga yang disahkan</string>
     <string name="licenses_app_license_badge">LESEN APLIKASI</string>

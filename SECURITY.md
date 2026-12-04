@@ -40,10 +40,12 @@ If Private Vulnerability Reporting is enabled on this repository, please submit 
 
 ### Fallback Contact
 
-If GitHub Private Vulnerability Reporting is unavailable, email the maintainer directly at:
+If GitHub Private Vulnerability Reporting is unavailable, open a minimal issue that says only
+that you have a security report and asks for a private channel — do not include the details or
+a proof-of-concept in the public thread.
 
-- **Email:** [biplovbiswas13@gmail.com](mailto:biplovbiswas13@gmail.com)
-- **Subject line:** `[SECURITY] Wise Rebuild: <brief summary>`
+- **Where:** [github.com/itzwiseman/WiseRebuild/issues](https://github.com/itzwiseman/WiseRebuild/issues)
+- **Title:** `[SECURITY] contact request`
 
 ### What to Include in Your Report
 

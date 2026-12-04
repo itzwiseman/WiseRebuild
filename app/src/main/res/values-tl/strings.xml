@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Isara ang diagnostics</string>
     <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
     <string name="dialog_diagnostics_total_badge">KABUUAN: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">EVENT JOURNAL (%1$d ENTRY)</string>
     <string name="dialog_diagnostics_journal_empty">Wala pang naka-log na event para sa session na ito.</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild Diagnostics</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Mag-extract nang mas matalino. Gumawa ng espasyo habang nagpapatuloy.</string>
-    <string name="about_developer_name">Gawa ni Biplov</string>
     <string name="about_project_description">Isang independiyenteng proyekto sa Android na ginawa para sa mas matalinong pangangasiwa ng archive.</string>
-    <string name="about_contact_github_cd">GitHub Repository</string>
-    <string name="about_contact_email_cd">Email</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Suportahan ang Pag-develop</string>
-    <string name="about_support_subtitle">Bilhan ako ng kape sa Ko-fi</string>
-    <string name="about_support_cd">Suportahan ang Pag-develop: Bilhan ako ng kape sa Ko-fi</string>
     <string name="about_opens_in_browser_cd">Bubukas sa browser</string>
     <string name="about_licenses_title">Mga open-source na lisensya</string>
     <string name="about_licenses_subtitle">Tingnan ang mga lisensya ng app at third-party</string>
     <string name="about_licenses_cd">Mga open-source na lisensya: Tingnan ang mga lisensya ng app at third-party</string>
     <string name="about_app_icon_cd">Icon ng App na Wise Rebuild</string>
     <string name="about_toast_open_link_error">Hindi mabuksan ang link sa device na ito</string>
-    <string name="about_email_subject">Feedback sa Wise Rebuild</string>
-    <string name="about_email_chooser_title">Magpadala ng email</string>
-    <string name="about_toast_no_email_app">Walang available na email app (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Lisensyang Apache 2.0 ng Wise Rebuild at mga beripikadong abiso ng third-party</string>
     <string name="licenses_app_license_badge">LISENSYA NG APPLICATION</string>

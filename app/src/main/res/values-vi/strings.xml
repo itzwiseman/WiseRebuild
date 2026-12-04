@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Đóng chẩn đoán</string>
     <string name="dialog_diagnostics_status_badge">TRẠNG THÁI: %1$s</string>
     <string name="dialog_diagnostics_total_badge">TỔNG: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">NHẬT KÝ SỰ KIỆN (%1$d MỤC)</string>
     <string name="dialog_diagnostics_journal_empty">Chưa có sự kiện nào được ghi lại cho phiên này.</string>
     <string name="dialog_diagnostics_clipboard_label">Chẩn đoán Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Giải nén thông minh hơn. Giải phóng dung lượng ngay khi chạy.</string>
-    <string name="about_developer_name">Made by Biplov</string>
     <string name="about_project_description">Một dự án Android độc lập được xây dựng hướng tới việc xử lý tệp lưu trữ thông minh hơn.</string>
-    <string name="about_contact_github_cd">Kho lưu trữ GitHub</string>
-    <string name="about_contact_email_cd">Email</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Ủng hộ phát triển</string>
-    <string name="about_support_subtitle">Mua cho tôi một ly cà phê trên Ko-fi</string>
-    <string name="about_support_cd">Ủng hộ phát triển: Mua cho tôi một ly cà phê trên Ko-fi</string>
     <string name="about_opens_in_browser_cd">Mở trong trình duyệt</string>
     <string name="about_licenses_title">Giấy phép mã nguồn mở</string>
     <string name="about_licenses_subtitle">Xem giấy phép ứng dụng và bên thứ ba</string>
     <string name="about_licenses_cd">Giấy phép mã nguồn mở: Xem giấy phép ứng dụng và bên thứ ba</string>
     <string name="about_app_icon_cd">Biểu tượng ứng dụng Wise Rebuild</string>
     <string name="about_toast_open_link_error">Không thể mở liên kết trên thiết bị này</string>
-    <string name="about_email_subject">Phản hồi Wise Rebuild</string>
-    <string name="about_email_chooser_title">Gửi email</string>
-    <string name="about_toast_no_email_app">Không có ứng dụng email nào khả dụng (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Giấy phép Apache 2.0 của Wise Rebuild và các thông báo bên thứ ba đã xác minh</string>
     <string name="licenses_app_license_badge">GIẤY PHÉP ỨNG DỤNG</string>

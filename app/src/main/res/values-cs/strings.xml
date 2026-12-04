@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Zavřít diagnostiku</string>
     <string name="dialog_diagnostics_status_badge">STAV: %1$s</string>
     <string name="dialog_diagnostics_total_badge">CELKEM: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">DENÍK UDÁLOSTÍ (%1$d ZÁZNAMŮ)</string>
     <string name="dialog_diagnostics_journal_empty">Pro tuto relaci zatím nebyly zaznamenány žádné události.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnostika Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Rozbalujte chytřeji. Uvolňujte místo za pochodu.</string>
-    <string name="about_developer_name">Vytvořil Biplov</string>
     <string name="about_project_description">Nezávislý projekt pro Android zaměřený na chytřejší práci s archivy.</string>
-    <string name="about_contact_github_cd">Repozitář GitHub</string>
-    <string name="about_contact_email_cd">E-mail</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Podpořit vývoj</string>
-    <string name="about_support_subtitle">Pozvěte mě na kávu na Ko-fi</string>
-    <string name="about_support_cd">Podpořit vývoj: Pozvěte mě na kávu na Ko-fi</string>
     <string name="about_opens_in_browser_cd">Otevře se v prohlížeči</string>
     <string name="about_licenses_title">Open-source licence</string>
     <string name="about_licenses_subtitle">Zobrazit licence aplikace a třetích stran</string>
     <string name="about_licenses_cd">Open-source licence: Zobrazit licence aplikace a třetích stran</string>
     <string name="about_app_icon_cd">Ikona aplikace Wise Rebuild</string>
     <string name="about_toast_open_link_error">Odkaz nelze v tomto zařízení otevřít</string>
-    <string name="about_email_subject">Zpětná vazba ke Wise Rebuild</string>
-    <string name="about_email_chooser_title">Odeslat e-mail</string>
-    <string name="about_toast_no_email_app">Není k dispozici žádná e-mailová aplikace (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Licence Apache 2.0 aplikace Wise Rebuild a ověřená oznámení třetích stran</string>
     <string name="licenses_app_license_badge">LICENCE APLIKACE</string>

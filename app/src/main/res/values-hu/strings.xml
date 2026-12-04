@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Diagnosztika bezárása</string>
     <string name="dialog_diagnostics_status_badge">ÁLLAPOT: %1$s</string>
     <string name="dialog_diagnostics_total_badge">ÖSSZESEN: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">ESEMÉNYNAPLÓ (%1$d BEJEGYZÉS)</string>
     <string name="dialog_diagnostics_journal_empty">Ehhez a munkamenethez még nincs naplózott esemény.</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild diagnosztika</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Bontson ki okosabban. Szabadítson fel helyet menet közben.</string>
-    <string name="about_developer_name">Készítette: Biplov</string>
     <string name="about_project_description">Független Android-projekt az okosabb archívumkezelésért.</string>
-    <string name="about_contact_github_cd">GitHub-tárhely</string>
-    <string name="about_contact_email_cd">E-mail</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Fejlesztés támogatása</string>
-    <string name="about_support_subtitle">Hívjon meg egy kávéra a Ko-fi-n</string>
-    <string name="about_support_cd">Fejlesztés támogatása: Hívjon meg egy kávéra a Ko-fi-n</string>
     <string name="about_opens_in_browser_cd">Megnyitás böngészőben</string>
     <string name="about_licenses_title">Nyílt forráskódú licencek</string>
     <string name="about_licenses_subtitle">Alkalmazás- és harmadik féltől származó licencek megtekintése</string>
     <string name="about_licenses_cd">Nyílt forráskódú licencek: Alkalmazás- és harmadik féltől származó licencek megtekintése</string>
     <string name="about_app_icon_cd">Wise Rebuild alkalmazásikon</string>
     <string name="about_toast_open_link_error">Nem sikerült megnyitni a hivatkozást ezen az eszközön</string>
-    <string name="about_email_subject">Wise Rebuild visszajelzés</string>
-    <string name="about_email_chooser_title">E-mail küldése</string>
-    <string name="about_toast_no_email_app">Nincs elérhető levelezőalkalmazás (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">A Wise Rebuild Apache 2.0 licence és ellenőrzött harmadik féltől származó nyilatkozatok</string>
     <string name="licenses_app_license_badge">ALKALMAZÁSLICENC</string>

@@ -242,7 +242,7 @@ object WiseRebuildEngine {
                         originalArchiveBytes = originalArchiveSize,
                         currentArchiveBytesOnDisk = originalArchiveSize,
                         errorMessage = errMsg,
-                        journalLogs = listOf("HATCH MODE ERROR: $errMsg")
+                        journalLogs = listOf("REBUILD MODE ERROR: $errMsg")
                     )
                 )
                 return@flow
@@ -445,7 +445,7 @@ object WiseRebuildEngine {
                         isZeroCopySaf = true,
                         status = ExtractionStatus.ERROR,
                         errorMessage = errMsg,
-                        journalLogs = listOf("HATCH MODE ERROR: $errMsg")
+                        journalLogs = listOf("REBUILD MODE ERROR: $errMsg")
                     )
                 )
                 return@flow
@@ -507,7 +507,7 @@ object WiseRebuildEngine {
                                     originalArchiveBytes = originalSize,
                                     currentArchiveBytesOnDisk = originalSize,
                                     errorMessage = errMsg,
-                                    journalLogs = listOf("HATCH MODE ERROR: $errMsg")
+                                    journalLogs = listOf("REBUILD MODE ERROR: $errMsg")
                                 )
                             )
                             return@flow
@@ -1427,7 +1427,7 @@ object WiseRebuildEngine {
         val isDirectPosix7zTarget = StorageHelper.isDirectPosixDestination(context, targetDir, targetTreeUri)
         if (isDirectPosix7zTarget && !targetDir.exists()) targetDir.mkdirs()
 
-        logJournal("KAIHATCH 7Z ENGINE: 64-Bit Zero-Copy LZMA2 Stream (${formatSize(originalArchiveSize)})")
+        logJournal("REBUILD 7Z ENGINE: 64-Bit Zero-Copy LZMA2 Stream (${formatSize(originalArchiveSize)})")
 
         val isHeaderEncrypted = ZipParser.detectSevenZHeaderEncryption(channel)
         if (isHeaderEncrypted && password.isNullOrEmpty()) {
@@ -2459,7 +2459,7 @@ object WiseRebuildEngine {
         }
 
         if (isRebuildMode) {
-            logJournal("KAIHATCH ENGINE: Reverse 64-Bit Truncation (${if (isZeroCopySaf) "ZERO-COPY SAF FD" else "DIRECT FILE IO"} • $maxWorkers threads)")
+            logJournal("REBUILD ENGINE: Reverse 64-Bit Truncation (${if (isZeroCopySaf) "ZERO-COPY SAF FD" else "DIRECT FILE IO"} • $maxWorkers threads)")
             if (isZip64) logJournal("ZIP64 64-Bit Addressing Enabled (>4GB Support)")
             if (canUseResumeJournal) {
                 var indexSaved = true

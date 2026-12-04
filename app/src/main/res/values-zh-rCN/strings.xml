@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">关闭诊断</string>
     <string name="dialog_diagnostics_status_badge">状态：%1$s</string>
     <string name="dialog_diagnostics_total_badge">总计：%1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">事件日志（%1$d 条记录）</string>
     <string name="dialog_diagnostics_journal_empty">本次会话尚无记录的事件。</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild 诊断</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">更聪明地解压，边解压边腾出空间。</string>
-    <string name="about_developer_name">Made by Biplov</string>
     <string name="about_project_description">一个围绕更智能的压缩包处理方式构建的独立 Android 项目。</string>
-    <string name="about_contact_github_cd">GitHub 仓库</string>
-    <string name="about_contact_email_cd">电子邮件</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">支持开发</string>
-    <string name="about_support_subtitle">在 Ko-fi 上请我喝杯咖啡</string>
-    <string name="about_support_cd">支持开发：在 Ko-fi 上请我喝杯咖啡</string>
     <string name="about_opens_in_browser_cd">在浏览器中打开</string>
     <string name="about_licenses_title">开源许可</string>
     <string name="about_licenses_subtitle">查看应用及第三方开源许可</string>
     <string name="about_licenses_cd">开源许可：查看应用及第三方开源许可</string>
     <string name="about_app_icon_cd">Wise Rebuild 应用图标</string>
     <string name="about_toast_open_link_error">无法在此设备上打开链接</string>
-    <string name="about_email_subject">Wise Rebuild 反馈</string>
-    <string name="about_email_chooser_title">发送邮件</string>
-    <string name="about_toast_no_email_app">没有可用的邮件应用 (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Wise Rebuild Apache 2.0 许可证及经验证的第三方声明</string>
     <string name="licenses_app_license_badge">应用许可证</string>

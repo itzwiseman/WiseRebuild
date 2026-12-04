@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Tanılamayı kapat</string>
     <string name="dialog_diagnostics_status_badge">DURUM: %1$s</string>
     <string name="dialog_diagnostics_total_badge">TOPLAM: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">OLAY GÜNLÜĞÜ (%1$d KAYIT)</string>
     <string name="dialog_diagnostics_journal_empty">Bu oturum için henüz kaydedilmiş bir olay yok.</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild Tanılama</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Daha akıllıca çıkartın. İlerledikçe yer açın.</string>
-    <string name="about_developer_name">Biplov tarafından geliştirildi</string>
     <string name="about_project_description">Daha akıllı arşiv yönetimi üzerine inşa edilmiş bağımsız bir Android projesi.</string>
-    <string name="about_contact_github_cd">GitHub Deposu</string>
-    <string name="about_contact_email_cd">E-posta</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Geliştirmeyi Destekle</string>
-    <string name="about_support_subtitle">Ko-fi üzerinden bana bir kahve ısmarlayın</string>
-    <string name="about_support_cd">Geliştirmeyi Destekle: Ko-fi üzerinden bana bir kahve ısmarlayın</string>
     <string name="about_opens_in_browser_cd">Tarayıcıda açılır</string>
     <string name="about_licenses_title">Açık kaynak lisansları</string>
     <string name="about_licenses_subtitle">Uygulama ve üçüncü taraf lisanslarını görüntüleyin</string>
     <string name="about_licenses_cd">Açık kaynak lisansları: Uygulama ve üçüncü taraf lisanslarını görüntüleyin</string>
     <string name="about_app_icon_cd">Wise Rebuild Uygulama Simgesi</string>
     <string name="about_toast_open_link_error">Bağlantı bu cihazda açılamadı</string>
-    <string name="about_email_subject">Wise Rebuild Geri Bildirimi</string>
-    <string name="about_email_chooser_title">E-posta gönder</string>
-    <string name="about_toast_no_email_app">Kullanılabilir e-posta uygulaması yok (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Wise Rebuild Apache 2.0 lisansı ve doğrulanmış üçüncü taraf bildirimleri</string>
     <string name="licenses_app_license_badge">UYGULAMA LİSANSI</string>

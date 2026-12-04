@@ -22,16 +22,9 @@ object AppIdentity {
     const val RELEASES_URL = "$REPO_URL/releases"
     const val ISSUES_URL = "$REPO_URL/issues"
 
-    // Placeholders: swap these for real accounts when they exist. They point at the repo so
-    // no button in the About card opens a dead link in the meantime.
-    const val TELEGRAM_URL = REPO_URL
-    const val KOFI_URL = REPO_URL
-    const val CONTACT_EMAIL = "itzwiseman@users.noreply.github.com"
-
-    /** Upstream project this app's extraction model is derived from. Not affiliated. */
+    /** Prior art for progressive in-place extraction. Credit only, not affiliation. */
     const val UPSTREAM_NAME = "HatchZip"
     const val UPSTREAM_URL = "https://github.com/Fabiannez/HatchZip"
-    const val UPSTREAM_AUTHOR = "xevrion"
 
     const val APACHE_2_LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
 }

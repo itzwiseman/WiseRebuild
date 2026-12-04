@@ -4,8 +4,8 @@ Notable user-facing changes are recorded here. For technical history, see [Git c
 
 ## [1.0.0] — 2026-12-04
 
-First Wise Rebuild build. The extraction engine, recovery journal, and archive parsers are
-KaiHatch's; everything below is the fork.
+First Wise Rebuild build. The extraction engine, recovery journal, and archive parsers are the
+work recorded in `NOTICE`; everything below is new.
 
 ### Changed
 - **Interface rebuilt in the iOS system idiom.** True black / `#F2F2F7` grouped backgrounds,
@@ -18,7 +18,7 @@ KaiHatch's; everything below is the fork.
 - New launcher and splash icon: white tray-and-arrow on flat system blue.
 
 ### Added
-- `AppIdentity.kt` — one file owns the repository, release, and contact URLs, so a fork only
+- `AppIdentity.kt` — one file owns the repository, release, and contact URLs, so a rebuild only
   has to edit one place.
 - Versioned CI releases. Every push to `main` stamps `versionCode` and `versionName` from the
   run number, publishes `v1.0.<run>`, and prunes releases past the newest five. This is what

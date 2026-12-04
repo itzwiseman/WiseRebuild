@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Diagnose sluiten</string>
     <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
     <string name="dialog_diagnostics_total_badge">TOTAAL: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">GEBEURTENISLOGBOEK (%1$d ITEMS)</string>
     <string name="dialog_diagnostics_journal_empty">Nog geen gebeurtenissen geregistreerd voor deze sessie.</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild-diagnose</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Slimmer uitpakken. Maak onderweg ruimte vrij.</string>
-    <string name="about_developer_name">Gemaakt door Biplov</string>
     <string name="about_project_description">Een onafhankelijk Android-project gebouwd rondom slimmer archiefbeheer.</string>
-    <string name="about_contact_github_cd">GitHub-repository</string>
-    <string name="about_contact_email_cd">E-mail</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Ontwikkeling steunen</string>
-    <string name="about_support_subtitle">Trakteer me op een koffie op Ko-fi</string>
-    <string name="about_support_cd">Ontwikkeling steunen: Trakteer me op een koffie op Ko-fi</string>
     <string name="about_opens_in_browser_cd">Opent in browser</string>
     <string name="about_licenses_title">Open-sourcelicenties</string>
     <string name="about_licenses_subtitle">Bekijk app- en externe licenties</string>
     <string name="about_licenses_cd">Open-sourcelicenties: Bekijk app- en externe licenties</string>
     <string name="about_app_icon_cd">Wise Rebuild-apppictogram</string>
     <string name="about_toast_open_link_error">Kan link niet openen op dit apparaat</string>
-    <string name="about_email_subject">Wise Rebuild-feedback</string>
-    <string name="about_email_chooser_title">E-mail verzenden</string>
-    <string name="about_toast_no_email_app">Geen e-mail-app beschikbaar (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Wise Rebuild Apache 2.0-licentie en geverifieerde kennisgevingen van derden</string>
     <string name="licenses_app_license_badge">APPLICATIELICENTIE</string>

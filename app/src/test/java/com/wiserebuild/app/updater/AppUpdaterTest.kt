@@ -931,8 +931,8 @@ class AppUpdaterTest {
     }
 
     companion object {
-        private val VALID_APK_BYTES = "PK\u0003\u0004KAIHATCH_VERIFIED_OFFICIAL_RELEASE_APK_PAYLOAD".toByteArray()
+        private val VALID_APK_BYTES = "PK\u0003\u0004REBUILD_VERIFIED_OFFICIAL_RELEASE_APK_PAYLOAD".toByteArray()
         private val VALID_APK_SHA256 = UpdateApkVerifier.sha256Hex(VALID_APK_BYTES)
-        private val TRUSTED_SIGNER_SHA256 = UpdateApkVerifier.sha256Hex("KAIHATCH_RELEASE_CERT".toByteArray())
+        private val TRUSTED_SIGNER_SHA256 = UpdateApkVerifier.sha256Hex("REBUILD_RELEASE_CERT".toByteArray())
     }
 }

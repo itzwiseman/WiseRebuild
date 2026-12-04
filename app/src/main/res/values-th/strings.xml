@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">ปิดการวินิจฉัย</string>
     <string name="dialog_diagnostics_status_badge">สถานะ: %1$s</string>
     <string name="dialog_diagnostics_total_badge">รวม: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">บันทึกเหตุการณ์ (%1$d รายการ)</string>
     <string name="dialog_diagnostics_journal_empty">ยังไม่มีเหตุการณ์ที่บันทึกไว้สำหรับเซสชันนี้</string>
     <string name="dialog_diagnostics_clipboard_label">การวินิจฉัย Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">แตกไฟล์อย่างชาญฉลาด คืนพื้นที่ว่างไปพร้อมกัน</string>
-    <string name="about_developer_name">Made by Biplov</string>
     <string name="about_project_description">โปรเจกต์ Android อิสระที่สร้างขึ้นเพื่อการจัดการไฟล์อาร์ไคฟ์ที่ชาญฉลาดยิ่งขึ้น</string>
-    <string name="about_contact_github_cd">ที่เก็บโค้ด GitHub</string>
-    <string name="about_contact_email_cd">อีเมล</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">สนับสนุนการพัฒนา</string>
-    <string name="about_support_subtitle">เลี้ยงกาแฟฉันบน Ko-fi</string>
-    <string name="about_support_cd">สนับสนุนการพัฒนา: เลี้ยงกาแฟฉันบน Ko-fi</string>
     <string name="about_opens_in_browser_cd">เปิดในเบราว์เซอร์</string>
     <string name="about_licenses_title">สัญญาอนุญาตโอเพนซอร์ส</string>
     <string name="about_licenses_subtitle">ดูสัญญาอนุญาตของแอปและบุคคลที่สาม</string>
     <string name="about_licenses_cd">สัญญาอนุญาตโอเพนซอร์ส: ดูสัญญาอนุญาตของแอปและบุคคลที่สาม</string>
     <string name="about_app_icon_cd">ไอคอนแอป Wise Rebuild</string>
     <string name="about_toast_open_link_error">ไม่สามารถเปิดลิงก์บนอุปกรณ์นี้ได้</string>
-    <string name="about_email_subject">ความคิดเห็นเกี่ยวกับ Wise Rebuild</string>
-    <string name="about_email_chooser_title">ส่งอีเมล</string>
-    <string name="about_toast_no_email_app">ไม่มีแอปอีเมลที่พร้อมใช้งาน (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">สัญญาอนุญาต Apache 2.0 ของ Wise Rebuild และประกาศซอฟต์แวร์บุคคลที่สามที่ตรวจสอบแล้ว</string>
     <string name="licenses_app_license_badge">สัญญาอนุญาตของแอปพลิเคชัน</string>

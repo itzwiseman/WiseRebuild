@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Lukk diagnostikk</string>
     <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
     <string name="dialog_diagnostics_total_badge">TOTALT: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">HENDELSESJOURNAL (%1$d OPPFØRINGER)</string>
     <string name="dialog_diagnostics_journal_empty">Ingen hendelser er logget for denne økten ennå.</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild-diagnostikk</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Pakk ut smartere. Frigjør plass underveis.</string>
-    <string name="about_developer_name">Laget av Biplov</string>
     <string name="about_project_description">Et uavhengig Android-prosjekt bygget rundt smartere arkivhåndtering.</string>
-    <string name="about_contact_github_cd">GitHub-kodelager</string>
-    <string name="about_contact_email_cd">E-post</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Støtt utviklingen</string>
-    <string name="about_support_subtitle">Spander en kaffe på meg på Ko-fi</string>
-    <string name="about_support_cd">Støtt utviklingen: Spander en kaffe på meg på Ko-fi</string>
     <string name="about_opens_in_browser_cd">Åpnes i nettleser</string>
     <string name="about_licenses_title">Åpen kildekode-lisenser</string>
     <string name="about_licenses_subtitle">Vis app- og tredjepartslisenser</string>
     <string name="about_licenses_cd">Åpen kildekode-lisenser: Vis app- og tredjepartslisenser</string>
     <string name="about_app_icon_cd">Wise Rebuild-appikon</string>
     <string name="about_toast_open_link_error">Kunne ikke åpne lenken på denne enheten</string>
-    <string name="about_email_subject">Tilbakemelding om Wise Rebuild</string>
-    <string name="about_email_chooser_title">Send e-post</string>
-    <string name="about_toast_no_email_app">Ingen e-postapp tilgjengelig (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Wise Rebuild Apache 2.0-lisens og verifiserte tredjepartsvarsler</string>
     <string name="licenses_app_license_badge">APPLIKASJONSLISENS</string>

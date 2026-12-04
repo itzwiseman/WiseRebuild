@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">진단 닫기</string>
     <string name="dialog_diagnostics_status_badge">상태: %1$s</string>
     <string name="dialog_diagnostics_total_badge">합계: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">이벤트 저널 (%1$d개 항목)</string>
     <string name="dialog_diagnostics_journal_empty">이 세션에 기록된 이벤트가 아직 없습니다.</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild 진단</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">더 스마트하게 압축 해제. 진행하면서 공간 확보.</string>
-    <string name="about_developer_name">Made by Biplov</string>
     <string name="about_project_description">더 스마트한 아카이브 처리를 위해 만들어진 독립 Android 프로젝트입니다.</string>
-    <string name="about_contact_github_cd">GitHub 저장소</string>
-    <string name="about_contact_email_cd">이메일</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">개발 후원하기</string>
-    <string name="about_support_subtitle">Ko-fi에서 커피 한 잔 사주기</string>
-    <string name="about_support_cd">개발 후원하기: Ko-fi에서 커피 한 잔 사주기</string>
     <string name="about_opens_in_browser_cd">브라우저에서 열림</string>
     <string name="about_licenses_title">오픈소스 라이선스</string>
     <string name="about_licenses_subtitle">앱 및 타사 라이선스 보기</string>
     <string name="about_licenses_cd">오픈소스 라이선스: 앱 및 타사 라이선스 보기</string>
     <string name="about_app_icon_cd">Wise Rebuild 앱 아이콘</string>
     <string name="about_toast_open_link_error">이 기기에서 링크를 열 수 없습니다</string>
-    <string name="about_email_subject">Wise Rebuild 피드백</string>
-    <string name="about_email_chooser_title">이메일 보내기</string>
-    <string name="about_toast_no_email_app">사용 가능한 이메일 앱이 없습니다 (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Wise Rebuild Apache 2.0 라이선스 및 검증된 타사 고지사항</string>
     <string name="licenses_app_license_badge">애플리케이션 라이선스</string>

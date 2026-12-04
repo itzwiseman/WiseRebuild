@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Zamknij diagnostykę</string>
     <string name="dialog_diagnostics_status_badge">STATUS: %1$s</string>
     <string name="dialog_diagnostics_total_badge">ŁĄCZNIE: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">DZIENNIK ZDARZEŃ (%1$d WPISÓW)</string>
     <string name="dialog_diagnostics_journal_empty">Brak zarejestrowanych zdarzeń dla tej sesji.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnostyka Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Wypakowuj mądrzej. Zwalniaj miejsce w trakcie pracy.</string>
-    <string name="about_developer_name">Stworzone przez Biplov</string>
     <string name="about_project_description">Niezależny projekt na Androida stworzony z myślą o inteligentniejszej obsłudze archiwów.</string>
-    <string name="about_contact_github_cd">Repozytorium GitHub</string>
-    <string name="about_contact_email_cd">E-mail</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Wesprzyj rozwój</string>
-    <string name="about_support_subtitle">Postaw mi kawę na Ko-fi</string>
-    <string name="about_support_cd">Wesprzyj rozwój: Postaw mi kawę na Ko-fi</string>
     <string name="about_opens_in_browser_cd">Otwiera się w przeglądarce</string>
     <string name="about_licenses_title">Licencje open-source</string>
     <string name="about_licenses_subtitle">Zobacz licencje aplikacji i oprogramowania firm trzecich</string>
     <string name="about_licenses_cd">Licencje open-source: Zobacz licencje aplikacji i oprogramowania firm trzecich</string>
     <string name="about_app_icon_cd">Ikona aplikacji Wise Rebuild</string>
     <string name="about_toast_open_link_error">Nie można otworzyć linku na tym urządzeniu</string>
-    <string name="about_email_subject">Opinia o Wise Rebuild</string>
-    <string name="about_email_chooser_title">Wyślij e-mail</string>
-    <string name="about_toast_no_email_app">Brak dostępnej aplikacji pocztowej (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Licencja Apache 2.0 aplikacji Wise Rebuild oraz zweryfikowane informacje o oprogramowaniu firm trzecich</string>
     <string name="licenses_app_license_badge">LICENCJA APLIKACJI</string>

@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Закрыть диагностику</string>
     <string name="dialog_diagnostics_status_badge">СТАТУС: %1$s</string>
     <string name="dialog_diagnostics_total_badge">ВСЕГО: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">ЖУРНАЛ СОБЫТИЙ (%1$d ЗАПИСЕЙ)</string>
     <string name="dialog_diagnostics_journal_empty">Для этой сессии пока нет записей о событиях.</string>
     <string name="dialog_diagnostics_clipboard_label">Диагностика Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Распаковывайте умнее. Освобождайте место на ходу.</string>
-    <string name="about_developer_name">Создано Biplov</string>
     <string name="about_project_description">Независимый Android-проект для более умной работы с архивами.</string>
-    <string name="about_contact_github_cd">Репозиторий GitHub</string>
-    <string name="about_contact_email_cd">Эл. почта</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Поддержать разработку</string>
-    <string name="about_support_subtitle">Угостить меня кофе на Ko-fi</string>
-    <string name="about_support_cd">Поддержать разработку: угостить меня кофе на Ko-fi</string>
     <string name="about_opens_in_browser_cd">Открывается в браузере</string>
     <string name="about_licenses_title">Лицензии с открытым исходным кодом</string>
     <string name="about_licenses_subtitle">Просмотр лицензий приложения и сторонних библиотек</string>
     <string name="about_licenses_cd">Лицензии с открытым исходным кодом: просмотр лицензий приложения и сторонних библиотек</string>
     <string name="about_app_icon_cd">Значок приложения Wise Rebuild</string>
     <string name="about_toast_open_link_error">Не удалось открыть ссылку на этом устройстве</string>
-    <string name="about_email_subject">Отзыв о Wise Rebuild</string>
-    <string name="about_email_chooser_title">Отправить письмо</string>
-    <string name="about_toast_no_email_app">Почтовое приложение недоступно (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Лицензия Apache 2.0 приложения Wise Rebuild и проверенные уведомления о стороннем ПО</string>
     <string name="licenses_app_license_badge">ЛИЦЕНЗИЯ ПРИЛОЖЕНИЯ</string>

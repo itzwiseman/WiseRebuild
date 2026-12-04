@@ -290,7 +290,7 @@ class ExampleRobolectricTest {
             status = ExtractionStatus.ERROR,
             errorMessage = "7z extraction failed: Compressed data is corrupt",
             journalLogs = listOf(
-                "[12:00:00] KAIHATCH 7Z ENGINE: 64-Bit Zero-Copy LZMA2 Stream (5.62 GB)",
+                "[12:00:00] REBUILD 7Z ENGINE: 64-Bit Zero-Copy LZMA2 Stream (5.62 GB)",
                 "[12:00:01] 7Z ARCHIVE OPENED: 1 entries",
                 "[12:00:02] FATAL 7Z ERROR: [CorruptedInputException] Compressed data is corrupt"
             )
@@ -704,33 +704,15 @@ class ExampleRobolectricTest {
     fun `test settings about card external links and verified open source licenses`() {
         val app = ApplicationProvider.getApplicationContext<Application>()
 
-        // 1. Verify exact destination URLs and email address
+        // 1. The About card has exactly one outward link: the repository.
         assertEquals(com.wiserebuild.app.AppIdentity.REPO_URL, com.wiserebuild.app.ui.screens.ABOUT_WEBSITE_URL)
-        assertEquals(com.wiserebuild.app.AppIdentity.CONTACT_EMAIL, com.wiserebuild.app.ui.screens.ABOUT_EMAIL_ADDRESS)
-        assertEquals(com.wiserebuild.app.AppIdentity.TELEGRAM_URL, com.wiserebuild.app.ui.screens.ABOUT_TELEGRAM_URL)
-        assertEquals(com.wiserebuild.app.AppIdentity.KOFI_URL, com.wiserebuild.app.ui.screens.ABOUT_KOFI_URL)
 
-        // 2. Verify Intent construction & dispatch for Website, Email, Telegram, and Ko-fi
+        // 2. Verify Intent construction & dispatch for that link
         val websiteIntent = com.wiserebuild.app.ui.screens.createExternalUrlIntent(com.wiserebuild.app.ui.screens.ABOUT_WEBSITE_URL)
         assertEquals(android.content.Intent.ACTION_VIEW, websiteIntent.action)
         assertEquals(Uri.parse(com.wiserebuild.app.AppIdentity.REPO_URL), websiteIntent.data)
 
-        val emailIntent = com.wiserebuild.app.ui.screens.createEmailContactIntent(com.wiserebuild.app.ui.screens.ABOUT_EMAIL_ADDRESS)
-        assertEquals(android.content.Intent.ACTION_SENDTO, emailIntent.action)
-        assertEquals(Uri.parse("mailto:" + com.wiserebuild.app.AppIdentity.CONTACT_EMAIL), emailIntent.data)
-
-        val telegramIntent = com.wiserebuild.app.ui.screens.createExternalUrlIntent(com.wiserebuild.app.ui.screens.ABOUT_TELEGRAM_URL)
-        assertEquals(android.content.Intent.ACTION_VIEW, telegramIntent.action)
-        assertEquals(Uri.parse(com.wiserebuild.app.AppIdentity.TELEGRAM_URL), telegramIntent.data)
-
-        val kofiIntent = com.wiserebuild.app.ui.screens.createExternalUrlIntent(com.wiserebuild.app.ui.screens.ABOUT_KOFI_URL)
-        assertEquals(android.content.Intent.ACTION_VIEW, kofiIntent.action)
-        assertEquals(Uri.parse(com.wiserebuild.app.AppIdentity.KOFI_URL), kofiIntent.data)
-
         assertTrue(com.wiserebuild.app.ui.screens.openExternalUrl(app, com.wiserebuild.app.ui.screens.ABOUT_WEBSITE_URL))
-        assertTrue(com.wiserebuild.app.ui.screens.openEmailContact(app, com.wiserebuild.app.ui.screens.ABOUT_EMAIL_ADDRESS))
-        assertTrue(com.wiserebuild.app.ui.screens.openExternalUrl(app, com.wiserebuild.app.ui.screens.ABOUT_TELEGRAM_URL))
-        assertTrue(com.wiserebuild.app.ui.screens.openExternalUrl(app, com.wiserebuild.app.ui.screens.ABOUT_KOFI_URL))
 
         // 3. Verify Open-source licenses notices list matches verified project dependencies
         val notices = com.wiserebuild.app.ui.screens.VERIFIED_THIRD_PARTY_NOTICES

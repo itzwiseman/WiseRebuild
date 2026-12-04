@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Sulje diagnostiikka</string>
     <string name="dialog_diagnostics_status_badge">TILA: %1$s</string>
     <string name="dialog_diagnostics_total_badge">YHTEENSÄ: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">TAPAHTUMALOKI (%1$d MERKINTÄÄ)</string>
     <string name="dialog_diagnostics_journal_empty">Tälle istunnolle ei ole vielä kirjattu tapahtumia.</string>
     <string name="dialog_diagnostics_clipboard_label">Wise Rebuild-diagnostiikka</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Pura fiksummin. Tee tilaa työn edetessä.</string>
-    <string name="about_developer_name">Tekijä: Biplov</string>
     <string name="about_project_description">Itsenäinen Android-projekti, joka on rakennettu fiksumman arkistonkäsittelyn ympärille.</string>
-    <string name="about_contact_github_cd">GitHub-tietovarasto</string>
-    <string name="about_contact_email_cd">Sähköposti</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Tue kehitystä</string>
-    <string name="about_support_subtitle">Tarjoa minulle kahvi Ko-fissa</string>
-    <string name="about_support_cd">Tue kehitystä: Tarjoa minulle kahvi Ko-fissa</string>
     <string name="about_opens_in_browser_cd">Avautuu selaimessa</string>
     <string name="about_licenses_title">Avoimen lähdekoodin lisenssit</string>
     <string name="about_licenses_subtitle">Näytä sovelluksen ja kolmansien osapuolten lisenssit</string>
     <string name="about_licenses_cd">Avoimen lähdekoodin lisenssit: Näytä sovelluksen ja kolmansien osapuolten lisenssit</string>
     <string name="about_app_icon_cd">Wise Rebuild-sovelluskuvake</string>
     <string name="about_toast_open_link_error">Linkkiä ei voitu avata tällä laitteella</string>
-    <string name="about_email_subject">Wise Rebuild-palaute</string>
-    <string name="about_email_chooser_title">Lähetä sähköposti</string>
-    <string name="about_toast_no_email_app">Sähköpostisovellusta ei ole saatavilla (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Wise Rebuildin Apache 2.0 -lisenssi ja vahvistetut kolmansien osapuolten ilmoitukset</string>
     <string name="licenses_app_license_badge">SOVELLUKSEN LISENSSI</string>

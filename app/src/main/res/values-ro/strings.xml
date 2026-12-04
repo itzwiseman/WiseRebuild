@@ -197,7 +197,7 @@
     <string name="dialog_diagnostics_close_cd">Închide diagnosticarea</string>
     <string name="dialog_diagnostics_status_badge">STARE: %1$s</string>
     <string name="dialog_diagnostics_total_badge">TOTAL: %1$s</string>
-    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE HATCH</string>
+    <string name="dialog_diagnostics_rebuild_badge">IN-PLACE REBUILD</string>
     <string name="dialog_diagnostics_journal_header">JURNAL DE EVENIMENTE (%1$d INTRĂRI)</string>
     <string name="dialog_diagnostics_journal_empty">Niciun eveniment înregistrat pentru această sesiune încă.</string>
     <string name="dialog_diagnostics_clipboard_label">Diagnosticare Wise Rebuild</string>
@@ -321,23 +321,14 @@
     <!-- Settings About & Open-Source Licenses -->
     <string name="about_app_name">Wise Rebuild</string>
     <string name="about_app_tagline">Extrage mai inteligent. Eliberează spațiu pe parcurs.</string>
-    <string name="about_developer_name">Creat de Biplov</string>
     <string name="about_project_description">Un proiect Android independent construit în jurul gestionării mai inteligente a arhivelor.</string>
-    <string name="about_contact_github_cd">Depozit GitHub</string>
-    <string name="about_contact_email_cd">E-mail</string>
-    <string name="about_contact_telegram_cd">Telegram</string>
     <string name="about_support_title">Susține Dezvoltarea</string>
-    <string name="about_support_subtitle">Oferă-mi o cafea pe Ko-fi</string>
-    <string name="about_support_cd">Susține Dezvoltarea: Oferă-mi o cafea pe Ko-fi</string>
     <string name="about_opens_in_browser_cd">Se deschide în browser</string>
     <string name="about_licenses_title">Licențe open-source</string>
     <string name="about_licenses_subtitle">Vezi licențele aplicației și ale terților</string>
     <string name="about_licenses_cd">Licențe open-source: Vezi licențele aplicației și ale terților</string>
     <string name="about_app_icon_cd">Pictograma aplicației Wise Rebuild</string>
     <string name="about_toast_open_link_error">Nu s-a putut deschide linkul pe acest dispozitiv</string>
-    <string name="about_email_subject">Feedback Wise Rebuild</string>
-    <string name="about_email_chooser_title">Trimite e-mail</string>
-    <string name="about_toast_no_email_app">Nicio aplicație de e-mail disponibilă (%1$s)</string>
 
     <string name="licenses_dialog_subtitle">Licența Apache 2.0 a Wise Rebuild și notificările verificate ale terților</string>
     <string name="licenses_app_license_badge">LICENȚA APLICAȚIEI</string>
