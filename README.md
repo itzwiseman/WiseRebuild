@@ -46,9 +46,10 @@ invisible at 4 dp and obvious at 44 dp.
 
 **Hardening.**
 
-- `allowBackup` is off. The resume journal stores the archive password in cleartext because
-  an interrupted in-place extraction has to be resumable; that file has no business in a
-  cloud backup, and it is useless on another device anyway.
+- `allowBackup` is off, and the archive password in the resume journal is sealed with an
+  AES-256-GCM key that never leaves the Android Keystore. The journal still has to be readable
+  after a crash for a resume to work, but a copied journal file opens to nothing without that
+  key — which is also why a resume on another device asks for the password again.
 - Backup and device-transfer rules exclude every domain explicitly.
 - Repository identity lives in one file (`AppIdentity.kt`) instead of being scattered through
   the updater and the About card.

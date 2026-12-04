@@ -38,7 +38,7 @@ object ResumeJournalManager {
     private const val INDEX_MAGIC = 0x4B484958 // "KHIX"
     private const val INDEX_VERSION = 1
     private const val CKPT_MAGIC = 0x4B484350 // "KHCP"
-    private const val CKPT_VERSION = 2
+    private const val CKPT_VERSION = 3
     private const val RESTORE_CKPT_MAGIC = 0x4B485253 // "KHRS"
     private const val RESTORE_CKPT_VERSION = 1
     private const val INLINE_JSON_ENTRY_LIMIT = 256
@@ -404,7 +404,9 @@ object ResumeJournalManager {
             dos.writeLong(state.bytesReclaimedSoFar)
             dos.writeInt(state.totalEntries)
             dos.writeLong(state.timestamp)
-            dos.writeUTF(state.password ?: "")
+            // Version 3+: the password is sealed with an Android Keystore key. Never write the
+            // plaintext — a journal is readable by anything with access to app-private storage.
+            dos.writeUTF(JournalSecretBox.seal(state.password) ?: "")
 
             dos.writeInt(state.completedPaths.size)
             for (p in state.completedPaths) {
@@ -463,7 +465,7 @@ object ResumeJournalManager {
 
                 val magic = dis.readInt()
                 val version = dis.readInt()
-                if (magic != CKPT_MAGIC || (version != 1 && version != CKPT_VERSION)) return null
+                if (magic != CKPT_MAGIC || version !in 1..CKPT_VERSION) return null
 
                 val savedStatePath = dis.readUTF()
                 val archivePath = dis.readUTF()
@@ -475,7 +477,14 @@ object ResumeJournalManager {
                 val bytesReclaimedSoFar = dis.readLong()
                 val totalEntries = dis.readInt()
                 val timestamp = dis.readLong()
-                val password = dis.readUTF().ifEmpty { null }
+                val passwordToken = dis.readUTF().ifEmpty { null }
+                // Versions 1–2 wrote the password in the clear; those journals are still read so
+                // an in-flight extraction from an older build can finish. Version 3+ is sealed.
+                val password = if (version >= 3) {
+                    JournalSecretBox.open(passwordToken)
+                } else {
+                    passwordToken
+                }
 
                 val completedCount = dis.readInt()
                 if (completedCount < 0 || completedCount > 2_000_000) return null
@@ -2650,6 +2659,7 @@ object ResumeJournalManager {
                     val hasSafUri = !parsed.sourceUriString.isNullOrEmpty()
                     if (localExists || hasSafUri) {
                         results.add(parsed)
+                        resealLegacyCheckpointIfNeeded(parsed)
                     } else {
                         deleteState(file.absolutePath)
                     }
@@ -2659,6 +2669,36 @@ object ResumeJournalManager {
             }
         }
         return results.sortedByDescending { it.timestamp }
+    }
+
+    /**
+     * Rewrites a legacy checkpoint (format 1–2, cleartext password) into the sealed format.
+     * Runs once per journal as it is discovered, so an interrupted extraction that started on an
+     * older build does not leave the archive password sitting on disk after the upgrade.
+     */
+    private fun resealLegacyCheckpointIfNeeded(state: ResumeJournalState) {
+        try {
+            val ckptFile = getBinaryCheckpointFile(state.stateFilePath)
+            val version = readCheckpointFormatVersion(ckptFile)
+                ?: readCheckpointFormatVersion(getBackupFile(ckptFile))
+                ?: return
+            if (version >= CKPT_VERSION) return
+            saveBinaryCheckpoint(state)
+        } catch (_: Throwable) {
+        }
+    }
+
+    private fun readCheckpointFormatVersion(file: File): Int? {
+        if (!file.exists() || file.length() < 8L) return null
+        return try {
+            DataInputStream(FileInputStream(file)).use { dis ->
+                val magic = dis.readInt()
+                val version = dis.readInt()
+                if (magic != CKPT_MAGIC) null else version
+            }
+        } catch (_: Throwable) {
+            null
+        }
     }
 
     private fun parseJsonStateFile(jsonFile: File, canonicalStateFilePath: String): ResumeJournalState? {

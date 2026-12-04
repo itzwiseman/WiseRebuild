@@ -3,7 +3,7 @@ package com.wiserebuild.app
 /**
  * Single source of truth for every outward-facing identity string.
  *
- * The updater, the About card, and the store listing all read from here, so a fork only has
+ * The updater, the About card, and the store listing all read from here, so a rebrand only has
  * to change this one file instead of hunting string literals across the UI and the network
  * client.
  *
