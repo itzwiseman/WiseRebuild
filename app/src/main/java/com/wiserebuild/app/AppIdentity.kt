@@ -7,7 +7,6 @@ package com.wiserebuild.app
  * to change this one file instead of hunting string literals across the UI and the network
  * client.
  *
- * FILL: point [REPO_OWNER] and [REPO_NAME] at the fork that actually publishes releases.
  * The updater refuses any download whose host is not GitHub, and it validates the APK's
  * SHA-256, package id, versionCode, and signing certificate — but it still trusts whichever
  * repository is named here to publish the right file. That is why it is one constant and
@@ -16,14 +15,18 @@ package com.wiserebuild.app
 object AppIdentity {
     const val APP_NAME = "Wise Rebuild"
 
-    const val REPO_OWNER = "biplov13b"
+    const val REPO_OWNER = "itzwiseman"
     const val REPO_NAME = "WiseRebuild"
 
     const val REPO_URL = "https://github.com/$REPO_OWNER/$REPO_NAME"
     const val RELEASES_URL = "$REPO_URL/releases"
-    const val TELEGRAM_URL = "https://t.me/WiseRebuild"
-    const val KOFI_URL = "https://ko-fi.com/biplov13b"
-    const val CONTACT_EMAIL = "biplovbiswas13@gmail.com"
+    const val ISSUES_URL = "$REPO_URL/issues"
+
+    // Placeholders: swap these for real accounts when they exist. They point at the repo so
+    // no button in the About card opens a dead link in the meantime.
+    const val TELEGRAM_URL = REPO_URL
+    const val KOFI_URL = REPO_URL
+    const val CONTACT_EMAIL = "itzwiseman@users.noreply.github.com"
 
     /** Upstream project this app's extraction model is derived from. Not affiliated. */
     const val UPSTREAM_NAME = "HatchZip"
