@@ -385,12 +385,12 @@ enum class AppAccentPalette(
     @StringRes val labelResId: Int,
     @StringRes val subtitleResId: Int
 ) {
-    DYNAMIC("Dynamic (Wallpaper)", "Material You", 0xFFE3B25C, R.string.accent_dynamic_label, R.string.accent_dynamic_subtitle),
-    EMERALD("Verdigris", "Oxidised copper green", 0xFF5FD1C0, R.string.accent_emerald_label, R.string.accent_emerald_subtitle),
-    OCEAN("Brass", "House metal", 0xFFE3B25C, R.string.accent_ocean_label, R.string.accent_ocean_subtitle),
-    VIOLET("Cold Steel", "Blue-grey machine steel", 0xFF9DB6D6, R.string.accent_violet_label, R.string.accent_violet_subtitle),
-    CORAL("Oxide", "Rust and warning red", 0xFFE4644F, R.string.accent_coral_label, R.string.accent_coral_subtitle),
-    AMBER("Drafting Sand", "Warm paper and ochre", 0xFFE8C27E, R.string.accent_amber_label, R.string.accent_amber_subtitle)
+    DYNAMIC("Dynamic (Wallpaper)", "Material You", 0xFF0A84FF, R.string.accent_dynamic_label, R.string.accent_dynamic_subtitle),
+    EMERALD("System Green", "Apple green", 0xFF30D158, R.string.accent_emerald_label, R.string.accent_emerald_subtitle),
+    OCEAN("System Blue", "Default iOS tint", 0xFF0A84FF, R.string.accent_ocean_label, R.string.accent_ocean_subtitle),
+    VIOLET("Indigo", "Deep system indigo", 0xFF5E5CE6, R.string.accent_violet_label, R.string.accent_violet_subtitle),
+    CORAL("Pink", "System pink", 0xFFFF375F, R.string.accent_coral_label, R.string.accent_coral_subtitle),
+    AMBER("Orange", "System orange", 0xFFFF9F0A, R.string.accent_amber_label, R.string.accent_amber_subtitle)
 }
 
 enum class AppThemeMode(

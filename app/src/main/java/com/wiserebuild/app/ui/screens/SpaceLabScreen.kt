@@ -46,7 +46,6 @@ import com.wiserebuild.app.ui.components.ExpressiveGroupedCard
 import com.wiserebuild.app.ui.components.ExpressiveSectionHeader
 import com.wiserebuild.app.ui.components.ExpressiveWaveProgressIndicator
 import com.wiserebuild.app.ui.components.groupPositionFor
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 
 private val SpaceLabSteps = listOf(
     R.string.spacelab_step1_title to R.string.spacelab_step1_desc,
@@ -204,8 +203,7 @@ fun SpaceLabScreen(
                             ) {
                                 Text(
                                     text = "${idx + 1}",
-                                    fontFamily = JetBrainsMonoFontFamily,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     color = onPrimaryContainer,
                                     fontSize = 13.sp
                                 )
@@ -214,7 +212,7 @@ fun SpaceLabScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = stringResource(titleRes),
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -270,7 +268,7 @@ fun SpaceLabScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = stringResource(labelRes),
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontSize = 14.sp,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -300,7 +298,7 @@ fun SpaceLabScreen(
                                 Text(
                                     text = stringResource(R.string.spacelab_create_button),
                                     fontSize = 12.sp,
-                                    fontWeight = FontWeight.ExtraBold
+                                    fontWeight = FontWeight.Bold
                                 )
                             }
                         }

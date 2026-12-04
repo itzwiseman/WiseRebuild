@@ -101,7 +101,6 @@ import com.wiserebuild.app.ui.components.ExpressiveMotion
 import com.wiserebuild.app.ui.components.ExpressiveSectionHeader
 import com.wiserebuild.app.ui.components.HapticUtil
 import com.wiserebuild.app.ui.components.LanguagePickerDialog
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 
 private val PaletteRows = AppAccentPalette.entries.chunked(2)
 private val SelectedChipShape = RoundedCornerShape(22.dp)
@@ -172,7 +171,7 @@ fun SettingsScreen(
                 )
             )
         } else {
-            if (isDark) Color(0xFFE3B25C) else Color(0xFF8A5F12)
+            if (isDark) Color(0xFF0A84FF) else Color(0xFF007AFF)
         }
     }
 
@@ -774,7 +773,7 @@ fun SettingsScreen(
                             ),
                             modifier = Modifier.testTag("settings_grant_notifications_button")
                         ) {
-                            Text(stringResource(R.string.settings_notifications_allow), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                            Text(stringResource(R.string.settings_notifications_allow), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -854,7 +853,7 @@ fun SettingsScreen(
                             Text(
                                 text = stringResource(R.string.settings_all_files_access_allow),
                                 fontSize = 12.sp,
-                                fontWeight = FontWeight.ExtraBold
+                                fontWeight = FontWeight.Bold
                             )
                         }
                     }
@@ -920,9 +919,8 @@ fun SettingsScreen(
                                 Text(
                                     text = stringResource(R.string.settings_folder_active_badge),
                                     fontSize = 10.sp,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     color = onPrimaryContainer,
-                                    fontFamily = JetBrainsMonoFontFamily
                                 )
                             }
                         }
@@ -941,15 +939,14 @@ fun SettingsScreen(
                             Text(
                                 text = stringResource(R.string.settings_folder_selected_label),
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = primary,
-                                fontFamily = JetBrainsMonoFontFamily
                             )
                             Spacer(modifier = Modifier.height(3.dp))
                             Text(
                                 text = activeFolder.displayName,
                                 style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = onSurface,
                                 modifier = Modifier.testTag("settings_granted_folder_name")
                             )
@@ -958,7 +955,6 @@ fun SettingsScreen(
                                 text = activeFolder.readablePath,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = onSurfaceVariant,
-                                fontFamily = JetBrainsMonoFontFamily,
                                 modifier = Modifier.testTag("settings_granted_folder_path")
                             )
                         }
@@ -1270,11 +1266,11 @@ private fun swatchColorFor(
     dynamicPrimary: Color
 ): Color = when (palette) {
     AppAccentPalette.DYNAMIC -> dynamicPrimary
-    AppAccentPalette.EMERALD -> if (isDark) Color(0xFF5FD1C0) else Color(0xFF0F6B5F)
-    AppAccentPalette.OCEAN -> if (isDark) Color(0xFFE3B25C) else Color(0xFF8A5F12)
-    AppAccentPalette.VIOLET -> if (isDark) Color(0xFF9DB6D6) else Color(0xFF3B587C)
-    AppAccentPalette.CORAL -> if (isDark) Color(0xFFE4644F) else Color(0xFFB03A24)
-    AppAccentPalette.AMBER -> if (isDark) Color(0xFFE8C27E) else Color(0xFF7A5A16)
+    AppAccentPalette.EMERALD -> if (isDark) Color(0xFF30D158) else Color(0xFF34C759)
+    AppAccentPalette.OCEAN -> if (isDark) Color(0xFF0A84FF) else Color(0xFF007AFF)
+    AppAccentPalette.VIOLET -> if (isDark) Color(0xFF5E5CE6) else Color(0xFF5856D6)
+    AppAccentPalette.CORAL -> if (isDark) Color(0xFFFF375F) else Color(0xFFFF2D55)
+    AppAccentPalette.AMBER -> if (isDark) Color(0xFFFF9F0A) else Color(0xFFFF9500)
 }
 
 @Composable
@@ -1395,9 +1391,8 @@ private fun ExpressiveSettingsAccordionHeader(
                     Text(
                         text = "$itemCount",
                         style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = if (isExpanded) accentColor else onSurfaceVariant,
-                        fontFamily = JetBrainsMonoFontFamily
                     )
                 }
 

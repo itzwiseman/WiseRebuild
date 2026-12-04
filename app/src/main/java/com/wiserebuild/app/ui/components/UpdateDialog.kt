@@ -54,7 +54,6 @@ import androidx.compose.ui.window.DialogProperties
 import com.wiserebuild.app.BuildConfig
 import com.wiserebuild.app.R
 import com.wiserebuild.app.data.StorageHelper
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 import com.wiserebuild.app.updater.UpdateDialogState
 
 private val UpdateDialogShape = RoundedCornerShape(28.dp)
@@ -208,7 +207,7 @@ private fun UpdateAvailableContent(
         Text(
             text = stringResource(R.string.update_dialog_title),
             style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = onSurface,
             textAlign = TextAlign.Center,
             modifier = Modifier.testTag("update_dialog_title")
@@ -236,7 +235,6 @@ private fun UpdateAvailableContent(
                     ),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = JetBrainsMonoFontFamily,
                     color = onPrimaryContainer,
                     modifier = Modifier.testTag("update_dialog_version_pill")
                 )
@@ -246,7 +244,6 @@ private fun UpdateAvailableContent(
                 Text(
                     text = StorageHelper.formatBytes(release.apkSizeBytes),
                     style = MaterialTheme.typography.labelMedium,
-                    fontFamily = JetBrainsMonoFontFamily,
                     color = onSurfaceVariant
                 )
             }
@@ -361,7 +358,7 @@ private fun UpdateAvailableContent(
                         if (state.hasCachedApk) R.string.update_action_install else R.string.update_action_update
                     ),
                     style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -407,7 +404,7 @@ private fun UpdateDownloadingContent(
         Text(
             text = stringResource(R.string.update_dialog_downloading_title),
             style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = onSurface,
             textAlign = TextAlign.Center
         )
@@ -417,7 +414,6 @@ private fun UpdateDownloadingContent(
         Text(
             text = "v${state.release.versionName}",
             style = MaterialTheme.typography.labelLarge,
-            fontFamily = JetBrainsMonoFontFamily,
             color = primary
         )
 
@@ -441,7 +437,6 @@ private fun UpdateDownloadingContent(
                     StorageHelper.formatBytes(state.totalBytes)
                 ),
                 style = MaterialTheme.typography.labelMedium,
-                fontFamily = JetBrainsMonoFontFamily,
                 color = onSurfaceVariant
             )
         } else {
@@ -519,7 +514,7 @@ private fun UpdatePermissionContent(
         Text(
             text = stringResource(R.string.update_dialog_permission_title),
             style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = onSurface,
             textAlign = TextAlign.Center
         )
@@ -567,7 +562,7 @@ private fun UpdatePermissionContent(
             ) {
                 Text(
                     text = stringResource(R.string.update_action_open_settings),
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.Bold
                 )
             }
         }
@@ -611,7 +606,7 @@ private fun UpdateErrorContent(
         Text(
             text = stringResource(R.string.update_dialog_error_title),
             style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = onSurface,
             textAlign = TextAlign.Center
         )
@@ -656,7 +651,7 @@ private fun UpdateErrorContent(
                 ) {
                     Text(
                         text = stringResource(R.string.update_action_retry),
-                        fontWeight = FontWeight.ExtraBold
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }

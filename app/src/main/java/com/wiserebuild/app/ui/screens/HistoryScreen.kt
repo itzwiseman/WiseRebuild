@@ -45,7 +45,6 @@ import com.wiserebuild.app.ui.components.ExpressiveGroupedCard
 import com.wiserebuild.app.ui.components.ExpressiveSectionHeader
 import com.wiserebuild.app.ui.components.ExpressiveShapes
 import com.wiserebuild.app.ui.components.groupPositionFor
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -123,7 +122,6 @@ fun HistoryScreen(
                         Text(
                             text = formattedTotalReclaimed,
                             style = MaterialTheme.typography.displayMedium,
-                            fontFamily = JetBrainsMonoFontFamily,
                             color = MaterialTheme.colorScheme.onSurface
                         )
 
@@ -170,7 +168,7 @@ fun HistoryScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
                             text = stringResource(R.string.history_empty_title),
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
@@ -227,7 +225,7 @@ fun HistoryScreen(
                                             else -> stringResource(R.string.history_badge_standard)
                                         },
                                         fontSize = 11.sp,
-                                        fontWeight = FontWeight.ExtraBold,
+                                        fontWeight = FontWeight.Bold,
                                         color = if (isRebuild || isCompress) onPrimaryContainer else onSecondaryContainer,
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                                     )
@@ -252,7 +250,7 @@ fun HistoryScreen(
 
                         Text(
                             text = rec.sourceName,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             fontSize = 15.sp,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
@@ -284,8 +282,7 @@ fun HistoryScreen(
                                         formattedSavedSize
                                     ),
                                     fontSize = 12.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontFamily = JetBrainsMonoFontFamily,
+                                    fontWeight = FontWeight.Bold,
                                     color = primary
                                 )
                             }

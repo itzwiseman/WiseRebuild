@@ -138,7 +138,7 @@ fun ArchivePreviewerDialog(
                     Text(
                         text = stringResource(R.string.sheet_preview_title),
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -323,7 +323,7 @@ fun ArchivePreviewerDialog(
                         ) {
                             Icon(Icons.Default.Bolt, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.sheet_preview_unpack_now), fontWeight = FontWeight.ExtraBold)
+                            Text(stringResource(R.string.sheet_preview_unpack_now), fontWeight = FontWeight.Bold)
                         }
                     }
                 }

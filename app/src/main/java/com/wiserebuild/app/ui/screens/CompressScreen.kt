@@ -94,7 +94,6 @@ import com.wiserebuild.app.ui.components.ExpressiveSectionHeader
 import com.wiserebuild.app.ui.components.ExpressiveShapes
 import com.wiserebuild.app.ui.components.ExpressiveWaveProgressIndicator
 import com.wiserebuild.app.ui.components.groupPositionFor
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 import java.io.File
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -168,7 +167,7 @@ fun CompressScreen(
             title = {
                 Text(
                     text = stringResource(R.string.dialog_output_folder_title),
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.Bold
                 )
             },
             text = {
@@ -239,7 +238,6 @@ fun CompressScreen(
                 Text(
                     text = stringResource(R.string.compress_container_format_label),
                     fontSize = 10.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     letterSpacing = 0.8.sp
@@ -281,7 +279,7 @@ fun CompressScreen(
                             ) {
                                 Text(
                                     text = shortTitle,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontSize = 12.sp,
                                     color = if (selected) onPrimary else MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
@@ -348,7 +346,6 @@ fun CompressScreen(
                         Text(
                             text = stringResource(R.string.compress_level_label),
                             fontSize = 10.sp,
-                            fontFamily = JetBrainsMonoFontFamily,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             letterSpacing = 0.8.sp
@@ -526,7 +523,7 @@ fun CompressScreen(
                             } else {
                                 stringResource(R.string.compress_output_folder_not_selected)
                             },
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -626,7 +623,7 @@ fun CompressScreen(
                                     text = stringResource(R.string.compress_add_files_chip),
                                     fontSize = 11.sp,
                                     color = onPrimaryContainer,
-                                    fontWeight = FontWeight.ExtraBold
+                                    fontWeight = FontWeight.Bold
                                 )
                             }
                         }
@@ -649,7 +646,7 @@ fun CompressScreen(
                                     text = stringResource(R.string.compress_add_folder_chip),
                                     fontSize = 11.sp,
                                     color = onSecondaryContainer,
-                                    fontWeight = FontWeight.ExtraBold
+                                    fontWeight = FontWeight.Bold
                                 )
                             }
                         }
@@ -663,7 +660,7 @@ fun CompressScreen(
                                 text = stringResource(R.string.compress_clear_chip),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onErrorContainer,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
@@ -696,7 +693,7 @@ fun CompressScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
                             text = stringResource(R.string.compress_empty_queue_title),
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
@@ -792,7 +789,7 @@ fun CompressScreen(
                             Column {
                                 Text(
                                     text = file.name,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
@@ -801,7 +798,6 @@ fun CompressScreen(
                                 Text(
                                     text = formattedSize,
                                     fontSize = 11.sp,
-                                    fontFamily = JetBrainsMonoFontFamily,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
@@ -897,7 +893,7 @@ fun CompressScreen(
                             Column {
                                 Text(
                                     text = folder.name,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
@@ -922,7 +918,7 @@ fun CompressScreen(
                             Text(
                                 text = stringResource(R.string.compress_add_badge),
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = onPrimaryContainer,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
@@ -970,7 +966,7 @@ private fun ActiveCompressionProgressCard(
                             R.string.compress_packing_title,
                             stringResource(settings.format.labelResId)
                         ),
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -989,15 +985,13 @@ private fun ActiveCompressionProgressCard(
                         progress.totalFiles
                     ),
                     fontSize = 10.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = "${(rawFrac * 100).toInt()}%",
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontFamily = JetBrainsMonoFontFamily,
+                    fontWeight = FontWeight.Bold,
                     color = primary
                 )
             }
@@ -1050,7 +1044,6 @@ private fun ActiveCompressionProgressCard(
                         Text(
                             text = "${StorageHelper.formatBytes(progress.bytesPerSecond)}/s",
                             fontSize = 11.sp,
-                            fontFamily = JetBrainsMonoFontFamily,
                             fontWeight = FontWeight.Bold,
                             color = onPrimaryContainer
                         )
@@ -1063,7 +1056,6 @@ private fun ActiveCompressionProgressCard(
                         StorageHelper.formatBytes(progress.currentOutputBytes)
                     ),
                     fontSize = 11.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -1109,7 +1101,7 @@ private fun CompletedCompressionCard(
             Text(
                 text = stringResource(R.string.compress_completed_title),
                 style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
@@ -1201,7 +1193,7 @@ private fun CompletedCompressionCard(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = stringResource(R.string.compress_share_archive),
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
                     fontSize = 13.sp
                 )
             }
@@ -1246,7 +1238,7 @@ private fun ExpressivePillChip(
         Text(
             text = label,
             fontSize = 12.sp,
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = if (selected) activeContent else MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
         )

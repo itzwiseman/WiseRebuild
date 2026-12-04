@@ -80,7 +80,6 @@ import androidx.compose.ui.window.DialogProperties
 import com.wiserebuild.app.BuildConfig
 import com.wiserebuild.app.R
 import com.wiserebuild.app.ui.components.HapticUtil
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 
 internal const val ABOUT_WEBSITE_URL = com.wiserebuild.app.AppIdentity.REPO_URL
 internal const val ABOUT_EMAIL_ADDRESS = com.wiserebuild.app.AppIdentity.CONTACT_EMAIL
@@ -316,7 +315,7 @@ fun SettingsAboutCard(
         Text(
             text = stringResource(R.string.about_app_name),
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = onSurface,
             textAlign = TextAlign.Center,
             modifier = Modifier.testTag("about_app_name")
@@ -936,7 +935,7 @@ internal fun OpenSourceLicensesDialog(
                             Text(
                                 text = stringResource(R.string.about_licenses_title),
                                 style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = onSurface
                             )
                             Text(
@@ -960,14 +959,13 @@ internal fun OpenSourceLicensesDialog(
                         Text(
                             text = stringResource(R.string.licenses_app_license_badge),
                             fontSize = 10.sp,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = primary,
-                            fontFamily = JetBrainsMonoFontFamily
                         )
                         Text(
                             text = stringResource(R.string.about_app_name),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = onSurface
                         )
                         Text(
@@ -1023,9 +1021,8 @@ internal fun OpenSourceLicensesDialog(
                         Text(
                             text = stringResource(R.string.licenses_inspiration_badge),
                             fontSize = 10.sp,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = primary,
-                            fontFamily = JetBrainsMonoFontFamily
                         )
                         Text(
                             text = stringResource(R.string.licenses_inspiration_title),
@@ -1044,7 +1041,7 @@ internal fun OpenSourceLicensesDialog(
                     Text(
                         text = stringResource(R.string.licenses_third_party_header),
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = onSurface,
                         modifier = Modifier.padding(top = 6.dp, start = 4.dp)
                     )
@@ -1077,14 +1074,12 @@ internal fun OpenSourceLicensesDialog(
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = primary,
-                                    fontFamily = JetBrainsMonoFontFamily
                                 )
                             }
                             Text(
                                 text = "${notice.coordinates} • v${notice.version} (${notice.scope})",
                                 fontSize = 11.sp,
                                 color = onSurfaceVariant,
-                                fontFamily = JetBrainsMonoFontFamily
                             )
                             Text(
                                 text = notice.copyrightHolder,
@@ -1114,7 +1109,6 @@ internal fun OpenSourceLicensesDialog(
                             text = stringResource(R.string.licenses_0bsd_body),
                             fontSize = 11.sp,
                             color = onSurfaceVariant,
-                            fontFamily = JetBrainsMonoFontFamily
                         )
                     }
                 }

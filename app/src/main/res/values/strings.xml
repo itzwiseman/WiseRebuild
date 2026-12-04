@@ -91,16 +91,16 @@
     <string name="theme_mode_system">System</string>
     <string name="accent_dynamic_label">Dynamic (Wallpaper)</string>
     <string name="accent_dynamic_subtitle">Material You</string>
-    <string name="accent_emerald_label">Verdigris</string>
-    <string name="accent_emerald_subtitle">Oxidised copper green</string>
-    <string name="accent_ocean_label">Brass</string>
-    <string name="accent_ocean_subtitle">House metal</string>
-    <string name="accent_violet_label">Cold Steel</string>
-    <string name="accent_violet_subtitle">Blue-grey machine steel</string>
-    <string name="accent_coral_label">Oxide</string>
-    <string name="accent_coral_subtitle">Rust and warning red</string>
-    <string name="accent_amber_label">Drafting Sand</string>
-    <string name="accent_amber_subtitle">Warm paper and ochre</string>
+    <string name="accent_emerald_label">System Green</string>
+    <string name="accent_emerald_subtitle">Apple green</string>
+    <string name="accent_ocean_label">System Blue</string>
+    <string name="accent_ocean_subtitle">Default iOS tint</string>
+    <string name="accent_violet_label">Indigo</string>
+    <string name="accent_violet_subtitle">Deep system indigo</string>
+    <string name="accent_coral_label">Pink</string>
+    <string name="accent_coral_subtitle">System pink</string>
+    <string name="accent_amber_label">Orange</string>
+    <string name="accent_amber_subtitle">System orange</string>
 
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Unpack</string>
@@ -268,7 +268,7 @@
     <string name="settings_theme_mode_title">Theme Mode</string>
     <string name="settings_theme_mode_subtitle">Switch between dark, light, or automatic system appearance</string>
     <string name="settings_accent_color_title">Accent Color</string>
-    <string name="settings_accent_color_subtitle">One accent metal, applied across every plate and control</string>
+    <string name="settings_accent_color_subtitle">The tint colour used across every control and highlight</string>
     <string name="settings_blur_title">Progressive Bottom &amp; Top Blur</string>
     <string name="settings_blur_subtitle">Smoothly blurs content scrolling behind the floating navigation bar and status bar</string>
     <string name="settings_swipe_tabs_title">Swipe Between Tabs</string>

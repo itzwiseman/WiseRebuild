@@ -88,7 +88,6 @@ import com.wiserebuild.app.ui.components.ExpressiveGroupedCard
 import com.wiserebuild.app.ui.components.ExpressiveShapes
 import com.wiserebuild.app.ui.components.FileViewerDialog
 import com.wiserebuild.app.ui.components.groupPositionFor
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -146,7 +145,7 @@ fun ArchiveExplorerScreen(
             title = {
                 Text(
                     text = stringResource(R.string.dialog_output_folder_title),
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.Bold
                 )
             },
             text = {
@@ -352,7 +351,7 @@ fun ArchiveExplorerScreen(
                         Text(
                             text = exploringArchiveName,
                             style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1
                         )
@@ -379,7 +378,7 @@ fun ArchiveExplorerScreen(
                             Text(
                                 text = stringResource(R.string.action_close),
                                 fontSize = 11.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -452,7 +451,7 @@ fun ArchiveExplorerScreen(
                         Text(
                             text = stringResource(R.string.explorer_batch_selected_count, selectedPaths.size),
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = onPrimaryContainer
                         )
                         Row(
@@ -462,7 +461,7 @@ fun ArchiveExplorerScreen(
                             Text(
                                 text = stringResource(R.string.explorer_invert_selection),
                                 fontSize = 12.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = onPrimaryContainer,
                                 modifier = Modifier
                                     .clickable { viewModel.invertExplorerSelection(displayedEntries) }
@@ -471,7 +470,7 @@ fun ArchiveExplorerScreen(
                             Text(
                                 text = stringResource(R.string.explorer_clear_search_cd),
                                 fontSize = 12.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = primary,
                                 modifier = Modifier.clickable { viewModel.clearExplorerSelection() }
                             )
@@ -534,7 +533,7 @@ fun ArchiveExplorerScreen(
                                     Text(
                                         text = stringResource(R.string.explorer_root_crumb),
                                         color = if (currentFolderPath.isEmpty()) onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontWeight = FontWeight.ExtraBold,
+                                        fontWeight = FontWeight.Bold,
                                         fontSize = 12.sp,
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                     )
@@ -554,7 +553,7 @@ fun ArchiveExplorerScreen(
                                         Text(
                                             text = seg,
                                             color = if (target == currentFolderPath) onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontWeight = FontWeight.ExtraBold,
+                                            fontWeight = FontWeight.Bold,
                                             fontSize = 12.sp,
                                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                         )
@@ -601,7 +600,7 @@ fun ArchiveExplorerScreen(
                                     stringResource(R.string.explorer_select_all_count, selectableFilesInView.size)
                                 },
                                 fontSize = 11.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = if (allVisibleSelected) onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -722,7 +721,7 @@ fun ArchiveExplorerScreen(
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Text(
                                                 text = entry.name,
-                                                fontWeight = FontWeight.ExtraBold,
+                                                fontWeight = FontWeight.Bold,
                                                 fontSize = 14.sp,
                                                 color = MaterialTheme.colorScheme.onSurface,
                                                 maxLines = 1,
@@ -757,7 +756,6 @@ fun ArchiveExplorerScreen(
                                                 Text(
                                                     text = entry.crcHex,
                                                     fontSize = 10.sp,
-                                                    fontFamily = JetBrainsMonoFontFamily,
                                                     color = primary
                                                 )
                                             }
@@ -791,7 +789,6 @@ fun ArchiveExplorerScreen(
                                                     else -> "DEFLATE"
                                                 },
                                                 fontSize = 9.sp,
-                                                fontFamily = JetBrainsMonoFontFamily,
                                                 fontWeight = FontWeight.Bold,
                                                 color = primary,
                                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -890,7 +887,7 @@ private fun ExplorerExtractionFeedbackBanner(
                                 )
                             },
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = if (status == ExtractionStatus.COMPLETED) onPrimaryContainer else onSecondaryContainer
                         )
                         if (isExplorerExtracting && extractionProgress.currentFileName.isNotEmpty()) {
@@ -918,7 +915,7 @@ private fun ExplorerExtractionFeedbackBanner(
                     Text(
                         text = stringResource(R.string.explorer_view_files_button),
                         fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = onPrimary,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                     )

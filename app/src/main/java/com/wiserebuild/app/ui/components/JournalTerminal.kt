@@ -146,7 +146,7 @@ fun JournalTerminal(
                     Text(
                         text = stringResource(R.string.journal_terminal_title),
                         style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
@@ -272,7 +272,7 @@ fun JournalTerminal(
                             stringResource(R.string.journal_terminal_expand)
                         },
                         style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = if (isExpanded) primaryColor else onSurfaceVariantColor
                     )
                 }

@@ -3,94 +3,162 @@ package com.wiserebuild.app.ui.theme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Wise Rebuild — "bench instrument" palette.
+ * Wise Rebuild — "native sheet" palette.
  *
- * Deliberately not a Material You pastel set. The ground is ink, the accents are metal
- * and signal colours, and the neutral ramp is stepped hard enough that panels read as
- * separate physical plates rather than soft cards floating on one surface.
+ * Mirrors the iOS system colour vocabulary rather than Material's tonal ramp: one true
+ * background, two raised backgrounds, three label weights, one hairline separator, and a
+ * small set of vivid system tints. Surfaces are distinguished by elevation and translucency,
+ * never by tinting the ground.
+ *
+ * Light and dark are first-class: iOS ships both and expects the same structural contrast in
+ * each, so every role has a paired value rather than being derived from one another.
  */
 
-// ── Ground ────────────────────────────────────────────────────────────────────
-val BenchInk = Color(0xFF08090B)          // app background, darkest
-val BenchPlate = Color(0xFF0E1013)        // primary surface plate
-val BenchPanel = Color(0xFF14171B)        // raised panel
-val BenchPanelHigh = Color(0xFF1B1F25)    // controls, inputs
-val BenchPanelHighest = Color(0xFF232830) // hover / pressed wells
+// ── Dark: system backgrounds ──────────────────────────────────────────────────
+val IOSBackgroundDark = Color(0xFF000000)        // systemBackground
+val IOSBackgroundSecondaryDark = Color(0xFF1C1C1E) // secondarySystemBackground
+val IOSBackgroundTertiaryDark = Color(0xFF2C2C2E)  // tertiarySystemBackground
+val IOSBackgroundElevatedDark = Color(0xFF3A3A3C)  // quaternary, popovers
 
-// ── Hairlines ─────────────────────────────────────────────────────────────────
-val BenchHairline = Color(0xFF2C323B)
-val BenchHairlineSoft = Color(0xFF1E232A)
+// ── Dark: labels ──────────────────────────────────────────────────────────────
+val IOSLabelDark = Color(0xFFFFFFFF)             // label
+val IOSLabelSecondaryDark = Color(0xFFEBEBF5)    // secondaryLabel @ 60%
+val IOSLabelTertiaryDark = Color(0xFF8E8E93)     // tertiaryLabel @ 30%
+val IOSLabelQuaternaryDark = Color(0xFF48484A)
 
-// ── Metals & signals ──────────────────────────────────────────────────────────
-val Brass = Color(0xFFE3B25C)
-val BrassDim = Color(0xFF8A6524)
-val BrassWash = Color(0xFF3A2C12)
+// ── Dark: separators ──────────────────────────────────────────────────────────
+val IOSSeparatorDark = Color(0xFF38383A)         // opaqueSeparator
+val IOSSeparatorSoftDark = Color(0xFF2C2C2E)     // separator @ 29%
 
-val SignalTeal = Color(0xFF5FD1C0)
-val SignalTealDim = Color(0xFF1F5E56)
+// ── Light: system backgrounds ─────────────────────────────────────────────────
+val IOSBackgroundLight = Color(0xFFFFFFFF)       // systemBackground
+val IOSBackgroundSecondaryLight = Color(0xFFF2F2F7) // secondarySystemBackground
+val IOSBackgroundTertiaryLight = Color(0xFFFFFFFF)
+val IOSBackgroundElevatedLight = Color(0xFFFFFFFF)
 
-val OxideRed = Color(0xFFE4644F)
-val OxideWash = Color(0xFF3D1B16)
+// ── Light: labels ─────────────────────────────────────────────────────────────
+val IOSLabelLight = Color(0xFF000000)
+val IOSLabelSecondaryLight = Color(0xFF3C3C43)   // secondaryLabel @ 60%
+val IOSLabelTertiaryLight = Color(0xFF8E8E93)
+val IOSLabelQuaternaryLight = Color(0xFFC7C7CC)
 
-val BoneText = Color(0xFFE8E4DC)          // warm off-white, not blue-white
-val BoneMuted = Color(0xFF9AA0A8)
-val BoneFaint = Color(0xFF6B727C)
+// ── Light: separators ─────────────────────────────────────────────────────────
+val IOSSeparatorLight = Color(0xFFC6C6C8)
+val IOSSeparatorSoftLight = Color(0xFFE5E5EA)
 
-// ── Light mode: drafting paper ────────────────────────────────────────────────
-val PaperGround = Color(0xFFF2EFE7)
-val PaperPlate = Color(0xFFFAF8F2)
-val PaperPanel = Color(0xFFEDE9DF)
-val PaperPanelHigh = Color(0xFFE2DDD1)
-val PaperPanelHighest = Color(0xFFD6D0C2)
+// ── System tints (dark / light) ───────────────────────────────────────────────
+val IOSBlueDark = Color(0xFF0A84FF)
+val IOSBlueLight = Color(0xFF007AFF)
 
-val PaperHairline = Color(0xFFB9B2A2)
-val PaperHairlineSoft = Color(0xFFD2CCBE)
+val IOSGreenDark = Color(0xFF30D158)
+val IOSGreenLight = Color(0xFF34C759)
 
-val BrassInk = Color(0xFF8A5F12)
-val BrassInkDim = Color(0xFFB98C3E)
-val BrassInkPaper = Color(0xFFF0DDB8)
+val IOSIndigoDark = Color(0xFF5E5CE6)
+val IOSIndigoLight = Color(0xFF5856D6)
 
-val TealInk = Color(0xFF0F6B5F)
-val OxideInk = Color(0xFFB03A24)
+val IOSPinkDark = Color(0xFFFF375F)
+val IOSPinkLight = Color(0xFFFF2D55)
 
-val InkText = Color(0xFF14171B)
-val InkMuted = Color(0xFF4A5058)
-val InkFaint = Color(0xFF6E757E)
+val IOSOrangeDark = Color(0xFFFF9F0A)
+val IOSOrangeLight = Color(0xFFFF9500)
+
+val IOSRedDark = Color(0xFFFF453A)
+val IOSRedLight = Color(0xFFFF3B30)
+
+val IOSYellowDark = Color(0xFFFFD60A)
+val IOSYellowLight = Color(0xFFFFCC00)
+
+val IOSTealDark = Color(0xFF64D2FF)
+val IOSTeallight = Color(0xFF5AC8FA)
+
+/** Fill colours used behind grouped rows and controls, matching iOS's subtle greys. */
+val IOSFillDark = Color(0xFF1C1C1E)
+val IOSFillSecondaryDark = Color(0xFF2C2C2E)
+val IOSFillLight = Color(0xFFF2F2F7)
+val IOSFillSecondaryLight = Color(0xFFE5E5EA)
+
+/** Translucent bar material, composited over content by the dock and nav bars. */
+val IOSBarMaterialDark = Color(0xF21C1C1E)
+val IOSBarMaterialLight = Color(0xF2F9F9F9)
+
+// ── Legacy symbol names ───────────────────────────────────────────────────────
+// These were the "bench instrument" vocabulary. They are kept as aliases so no call site
+// has to change when the house style does — the value moves, the name does not.
+val BenchInk = IOSBackgroundDark
+val BenchPlate = IOSBackgroundSecondaryDark
+val BenchPanel = IOSBackgroundSecondaryDark
+val BenchPanelHigh = IOSBackgroundTertiaryDark
+val BenchPanelHighest = IOSBackgroundElevatedDark
+
+val BenchHairline = IOSSeparatorDark
+val BenchHairlineSoft = IOSSeparatorSoftDark
+
+val Brass = IOSBlueDark
+val BrassDim = Color(0xFF0A5CBF)
+val BrassWash = Color(0xFF0A2540)
+
+val SignalTeal = IOSGreenDark
+val SignalTealDim = Color(0xFF0E3B1C)
+
+val OxideRed = IOSRedDark
+val OxideWash = Color(0xFF3D0F0C)
+
+val BoneText = IOSLabelDark
+val BoneMuted = IOSLabelTertiaryDark
+val BoneFaint = IOSLabelQuaternaryDark
+
+val PaperGround = IOSBackgroundSecondaryLight
+val PaperPlate = IOSBackgroundLight
+val PaperPanel = IOSBackgroundSecondaryLight
+val PaperPanelHigh = Color(0xFFE5E5EA)
+val PaperPanelHighest = Color(0xFFD1D1D6)
+
+val PaperHairline = IOSSeparatorLight
+val PaperHairlineSoft = IOSSeparatorSoftLight
+
+val BrassInk = IOSBlueLight
+val BrassInkDim = Color(0xFF5AC8FA)
+val BrassInkPaper = Color(0xFFD6E9FF)
+
+val TealInk = IOSGreenLight
+val OxideInk = IOSRedLight
+
+val InkText = IOSLabelLight
+val InkMuted = IOSLabelTertiaryLight
+val InkFaint = IOSLabelQuaternaryLight
 
 // ── Backwards-compatible tonal ramp ───────────────────────────────────────────
-// These names are referenced by Theme.kt only; kept so the scheme builders read the
-// same regardless of which accent is selected.
 val ExpressiveSurfaceLowest = BenchInk
 val ExpressiveSurfaceDim = BenchPlate
 val ExpressiveSurfaceContainerLow = BenchPanel
 val ExpressiveSurfaceContainer = BenchPanelHigh
 val ExpressiveSurfaceContainerHigh = BenchPanelHighest
-val ExpressiveSurfaceContainerHighest = Color(0xFF2B313A)
+val ExpressiveSurfaceContainerHighest = Color(0xFF48484A)
 
 val ExpressiveMintPrimary = SignalTeal
-val ExpressiveMintOnPrimary = Color(0xFF04211D)
+val ExpressiveMintOnPrimary = Color(0xFF04210D)
 val ExpressiveMintContainer = SignalTealDim
-val ExpressiveMintOnContainer = Color(0xFFCFF7F0)
+val ExpressiveMintOnContainer = Color(0xFFD3F9DF)
 
 val ExpressiveCyanSecondary = SignalTeal
-val ExpressiveCyanOnSecondary = Color(0xFF04211D)
+val ExpressiveCyanOnSecondary = Color(0xFF04210D)
 val ExpressiveCyanContainer = SignalTealDim
-val ExpressiveCyanOnContainer = Color(0xFFCFF7F0)
+val ExpressiveCyanOnContainer = Color(0xFFD3F9DF)
 
 val ExpressiveVioletTertiary = Brass
-val ExpressiveVioletOnTertiary = Color(0xFF1F1608)
+val ExpressiveVioletOnTertiary = Color(0xFF001F3F)
 val ExpressiveVioletContainer = BrassWash
-val ExpressiveVioletOnContainer = Color(0xFFF6E3BE)
+val ExpressiveVioletOnContainer = Color(0xFFD6E9FF)
 
 val ExpressiveCoralPrimary = OxideRed
 val ExpressiveCoralOnPrimary = Color(0xFF2A0B06)
 val ExpressiveCoralContainer = OxideWash
 val ExpressiveCoralOnContainer = Color(0xFFFFDAD2)
 
-val ExpressiveAmber = Brass
-val ExpressiveAmberOnPrimary = Color(0xFF1F1608)
-val ExpressiveAmberContainer = BrassWash
-val ExpressiveAmberOnContainer = Color(0xFFF6E3BE)
+val ExpressiveAmber = IOSOrangeDark
+val ExpressiveAmberOnPrimary = Color(0xFF231A08)
+val ExpressiveAmberContainer = Color(0xFF3E2A08)
+val ExpressiveAmberOnContainer = Color(0xFFFFE8C2)
 
 val ExpressiveRoseError = OxideRed
 val ExpressiveRoseContainer = OxideWash
@@ -104,14 +172,14 @@ val Slate700 = ExpressiveSurfaceContainerHigh
 val Slate600 = ExpressiveSurfaceContainerHighest
 val Slate400 = BoneMuted
 val Slate200 = BoneText
-val Slate50 = Color(0xFFF7F5EF)
+val Slate50 = Color(0xFFF2F2F7)
 
-val CyanPrimary = SignalTeal
-val CyanPrimaryDark = Color(0xFF0F6B5F)
-val CyanGlow = Color(0xFFCFF7F0)
-val EmeraldSuccess = SignalTeal
-val EmeraldDark = Color(0xFF0F6B5F)
-val AmberAccent = Brass
-val AmberGlow = Color(0xFFF6E3BE)
-val VioletAccent = Brass
-val RoseError = OxideRed
+val CyanPrimary = IOSBlueDark
+val CyanPrimaryDark = IOSBlueLight
+val CyanGlow = Color(0xFFD6E9FF)
+val EmeraldSuccess = IOSGreenDark
+val EmeraldDark = IOSGreenLight
+val AmberAccent = IOSOrangeDark
+val AmberGlow = Color(0xFFFFE8C2)
+val VioletAccent = IOSIndigoDark
+val RoseError = IOSRedDark

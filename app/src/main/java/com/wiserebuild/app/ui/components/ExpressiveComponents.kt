@@ -59,7 +59,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -143,24 +142,26 @@ object ExpressiveMotion {
  * Shared pre-allocated shapes to eliminate per-composition RoundedCornerShape allocations.
  */
 object ExpressiveShapes {
-    // Near-square by design: a file tool should read as machined plate, not as a chat bubble.
-    val HeroCard = RoundedCornerShape(8.dp)
-    val CardOuter = RoundedCornerShape(6.dp)
-    val CardMedium = RoundedCornerShape(6.dp)
-    val CardInner = RoundedCornerShape(4.dp)
-    val RowItem = RoundedCornerShape(4.dp)
-    val SubItem = RoundedCornerShape(3.dp)
-    val IconBox = RoundedCornerShape(3.dp)
-    val Small = RoundedCornerShape(2.dp)
-    val IconBadge = RoundedCornerShape(2.dp)
-    val Badge = RoundedCornerShape(2.dp)
+    // Apple's corner vocabulary: small controls at 10, grouped cells at 12, cards at 16,
+    // sheets at 26. Nothing here is a pill — pills are reserved for controls that are
+    // genuinely capsule-shaped (segmented controls, switches, the search field).
+    val HeroCard = RoundedCornerShape(20.dp)
+    val CardOuter = RoundedCornerShape(16.dp)
+    val CardMedium = RoundedCornerShape(14.dp)
+    val CardInner = RoundedCornerShape(12.dp)
+    val RowItem = RoundedCornerShape(12.dp)
+    val SubItem = RoundedCornerShape(10.dp)
+    val IconBox = RoundedCornerShape(10.dp)
+    val Small = RoundedCornerShape(8.dp)
+    val IconBadge = RoundedCornerShape(6.dp)
+    val Badge = RoundedCornerShape(6.dp)
 
     // Pre-allocated Grouped Card Shapes (zero Dp-animation recomposition overhead during scroll)
-    val GroupSingle = RoundedCornerShape(6.dp)
-    val GroupSelected = RoundedCornerShape(4.dp)
-    val GroupTop = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 2.dp, bottomEnd = 2.dp)
-    val GroupMiddle = RoundedCornerShape(2.dp)
-    val GroupBottom = RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
+    val GroupSingle = RoundedCornerShape(12.dp)
+    val GroupSelected = RoundedCornerShape(10.dp)
+    val GroupTop = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
+    val GroupMiddle = RoundedCornerShape(0.dp)
+    val GroupBottom = RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomStart = 12.dp, bottomEnd = 12.dp)
 }
 
 enum class ExpressiveGroupPosition {
@@ -182,18 +183,24 @@ fun groupPositionFor(index: Int, totalCount: Int): ExpressiveGroupPosition {
 /**
  * Material 3 Expressive 8-Lobe Clover/Scallop Shape.
  */
+/**
+ * iOS squircle.
+ *
+ * Not a rounded rectangle — a superellipse, |x/a|^n + |y/b|^n = 1 with n = 5, which is the
+ * curve Apple uses for app icons and grouped content. The difference is invisible at 4 dp and
+ * obvious at 44 dp, which is why a rounded rect never looks quite like an iOS icon.
+ */
 val ExpressiveCloverShape: Shape = GenericShape { size, _ ->
-    val cx = size.width / 2f
-    val cy = size.height / 2f
-    val baseRadius = minOf(cx, cy) * 0.88f
-    val waveAmp = minOf(cx, cy) * 0.10f
-    val lobes = 8
-    val steps = 64
+    val a = size.width / 2f
+    val b = size.height / 2f
+    val exponent = 2f / 5f
+    val steps = 72
     for (i in 0..steps) {
-        val theta = (i.toFloat() / steps) * 2.0 * PI
-        val r = baseRadius + waveAmp * cos(lobes * theta).toFloat()
-        val x = cx + r * cos(theta).toFloat()
-        val y = cy + r * sin(theta).toFloat()
+        val t = (i.toFloat() / steps) * 2.0 * PI
+        val c = cos(t).toFloat()
+        val s = sin(t).toFloat()
+        val x = a + a * (if (c < 0f) -1f else 1f) * (kotlin.math.abs(c).pow(exponent))
+        val y = b + b * (if (s < 0f) -1f else 1f) * (kotlin.math.abs(s).pow(exponent))
         if (i == 0) moveTo(x, y) else lineTo(x, y)
     }
     close()
@@ -289,8 +296,7 @@ fun ExpressiveCleanHeader(
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.ExtraBold,
+                style = MaterialTheme.typography.displaySmall,
                 color = onSurface
             )
             if (badgeText.isNotEmpty()) {
@@ -298,7 +304,7 @@ fun ExpressiveCleanHeader(
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(accentColor.copy(alpha = 0.14f))
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                        .padding(horizontal = 9.dp, vertical = 3.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -306,14 +312,12 @@ fun ExpressiveCleanHeader(
                         imageVector = badgeIcon,
                         contentDescription = null,
                         tint = accentColor,
-                        modifier = Modifier.size(12.dp)
+                        modifier = Modifier.size(11.dp)
                     )
                     Text(
                         text = badgeText,
                         style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = accentColor,
-                        letterSpacing = 0.6.sp
+                        color = accentColor
                     )
                 }
             }
@@ -328,7 +332,8 @@ fun ExpressiveCleanHeader(
 }
 
 /**
- * Material 3 Expressive Section Header with optional count pill.
+ * Grouped-table section header, iOS style: 13 pt, secondary label, sentence case, 16 dp
+ * inset. No bold, no uppercase — Apple stopped shouting section headers years ago.
  */
 @Composable
 fun ExpressiveSectionHeader(
@@ -341,7 +346,7 @@ fun ExpressiveSectionHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 4.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 6.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -351,23 +356,20 @@ fun ExpressiveSectionHeader(
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.onSurface
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (!countText.isNullOrEmpty()) {
                 Box(
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(accentColor.copy(alpha = 0.15f))
-                        .padding(horizontal = 9.dp, vertical = 2.dp)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .padding(horizontal = 7.dp, vertical = 1.dp)
                 ) {
                     Text(
                         text = countText,
                         style = MaterialTheme.typography.labelSmall,
-                        fontFamily = JetBrainsMonoFontFamily,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = accentColor
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -419,21 +421,19 @@ fun ExpressiveBentoTile(
         modifier = modifier
             .clip(ExpressiveShapes.RowItem)
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(horizontal = 12.dp, vertical = 12.dp)
+            .padding(horizontal = 14.dp, vertical = 12.dp)
     ) {
         Text(
             text = label,
-            fontSize = 11.sp,
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(3.dp))
         Text(
             text = value,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.ExtraBold,
-            fontFamily = JetBrainsMonoFontFamily,
+            style = MaterialTheme.typography.titleMedium,
             color = accentColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -453,7 +453,7 @@ fun ExpressiveMorphButton(
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
     enabled: Boolean = true,
-    height: Dp = 62.dp,
+    height: Dp = 52.dp,
     modifier: Modifier = Modifier
 ) {
     val view = LocalView.current
@@ -492,8 +492,7 @@ fun ExpressiveMorphButton(
         Column(horizontalAlignment = if (icon != null) Alignment.Start else Alignment.CenterHorizontally) {
             Text(
                 text = text,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.ExtraBold,
+                style = MaterialTheme.typography.labelLarge,
                 color = fg,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -501,8 +500,8 @@ fun ExpressiveMorphButton(
             if (!subtitle.isNullOrEmpty()) {
                 Text(
                     text = subtitle,
-                    fontSize = 11.sp,
-                    color = fg.copy(alpha = 0.84f),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = fg.copy(alpha = 0.8f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -522,7 +521,7 @@ fun ExpressiveWaveProgressIndicator(
     activeColor: Color = MaterialTheme.colorScheme.primary,
     trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
     @Suppress("UNUSED_PARAMETER") isWaveAnimated: Boolean = false,
-    height: Dp = 14.dp
+    height: Dp = 6.dp
 ) {
     val animatedProgressState = animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
@@ -540,7 +539,15 @@ fun ExpressiveWaveProgressIndicator(
         val w = size.width
         val h = size.height
         val radius = CornerRadius(h / 2f, h / 2f)
-        val gapPx = 4.dp.toPx()
+
+        // Continuous track with the fill laid over it — no gap. iOS never splits a
+        // progress bar into two pills.
+        drawRoundRect(
+            color = trackColor,
+            topLeft = Offset.Zero,
+            size = Size(w, h),
+            cornerRadius = radius
+        )
 
         val activeWidth = (w * currentProgress).coerceIn(0f, w)
         if (activeWidth > 1f) {
@@ -548,17 +555,6 @@ fun ExpressiveWaveProgressIndicator(
                 color = activeColor,
                 topLeft = Offset.Zero,
                 size = Size(activeWidth, h),
-                cornerRadius = radius
-            )
-        }
-
-        val trackLeft = if (activeWidth > 1f) (activeWidth + gapPx).coerceAtMost(w) else 0f
-        val trackWidth = (w - trackLeft).coerceAtLeast(0f)
-        if (trackWidth > 1f) {
-            drawRoundRect(
-                color = trackColor,
-                topLeft = Offset(trackLeft, 0f),
-                size = Size(trackWidth, h),
                 cornerRadius = radius
             )
         }

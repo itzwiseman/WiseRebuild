@@ -12,19 +12,24 @@ by xevrion. The extraction engine is theirs. The interface is not.
 
 ## What this fork changes
 
-**A different design language — "bench instrument".**
+**A different design language — iOS system sheet.**
 
 | | Upstream | Wise Rebuild |
 |---|---|---|
-| Ground | blue-slate, soft gradients | ink black, flat plates |
-| Accent | cyan / mint | brass, with verdigris as the "done" signal |
-| Corners | 12–44 dp, pill nav | 2–8 dp, square rail |
-| Type | sans throughout | heavy sans for statements, monospace for every number |
-| Navigation | floating pill dock, circular companion button | full-width bolted rail, hairline dividers, sliding underline |
-| Motion | bouncy springs, scale-morph | short mechanical slides, no overshoot |
+| Ground | blue-slate, soft gradients | true black / `#F2F2F7` grouped, flat |
+| Accent | cyan / mint | the iOS system tints — blue, green, indigo, pink, orange |
+| Corners | 12–44 dp, pill nav | 10 / 12 / 16 / 20 / 28 dp, squircle icons |
+| Type | sans throughout | Apple's text scale (34 / 28 / 22 / 20 / 17 / 15 / 13 / 11) |
+| Navigation | floating pill dock, circular companion button | 49 dp tab bar, translucent material, tint-only selection |
+| Motion | bouncy springs, scale-morph | critically damped springs, `FastOutSlowIn` |
 
 Every corner radius in the app now comes from one scale (`ExpressiveShapes` and
 `BenchShapes`), so changing the house style is a two-file edit rather than a hunt.
+
+Colour is split into paired light and dark roles rather than derived from one ramp, because
+iOS treats both modes as first-class and expects the same structural contrast in each. Icons
+use a true superellipse (`|x/a|⁵ + |y/b|⁵ = 1`), not a rounded rectangle — the difference is
+invisible at 4 dp and obvious at 44 dp.
 
 **Hardening carried over from review.**
 

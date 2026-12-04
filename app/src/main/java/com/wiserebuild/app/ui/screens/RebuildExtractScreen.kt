@@ -184,7 +184,6 @@ import com.wiserebuild.app.ui.components.HapticUtil
 import com.wiserebuild.app.ui.components.JournalTerminal
 import com.wiserebuild.app.ui.components.StorageGauge
 import com.wiserebuild.app.ui.components.groupPositionFor
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -666,7 +665,7 @@ fun RebuildExtractScreen(
             title = {
                 Text(
                     text = stringResource(R.string.dialog_persistent_folder_extract_title),
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.Bold
                 )
             },
             text = {
@@ -877,7 +876,7 @@ fun RebuildExtractScreen(
                             Text(
                                 text = stringResource(R.string.dialog_inplace_confirm_title),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -1099,7 +1098,7 @@ fun RebuildExtractScreen(
                                     Text(
                                         text = cardTitle,
                                         style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.ExtraBold,
+                                        fontWeight = FontWeight.Bold,
                                         color = cardFg,
                                         modifier = Modifier.testTag("recovery_card_title_$idx")
                                     )
@@ -1289,7 +1288,7 @@ fun RebuildExtractScreen(
                             Text(
                                 text = summary.fileName,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -1510,7 +1509,7 @@ fun RebuildExtractScreen(
                                             Text(
                                                 text = stringResource(R.string.verify_quick_check_label),
                                                 style = MaterialTheme.typography.labelMedium,
-                                                fontWeight = FontWeight.ExtraBold,
+                                                fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
                                             Text(
@@ -1618,7 +1617,7 @@ fun RebuildExtractScreen(
                                             Text(
                                                 text = stringResource(R.string.verify_full_verify_label),
                                                 style = MaterialTheme.typography.labelMedium,
-                                                fontWeight = FontWeight.ExtraBold,
+                                                fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
                                             Text(
@@ -1863,7 +1862,7 @@ fun RebuildExtractScreen(
                 Text(
                     text = stringResource(R.string.extract_method_header),
                     style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(horizontal = 2.dp)
                 )
@@ -1921,7 +1920,7 @@ fun RebuildExtractScreen(
                         Text(
                             text = stringResource(R.string.extract_method_inplace_title),
                             style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(3.dp))
@@ -1980,7 +1979,7 @@ fun RebuildExtractScreen(
                         Text(
                             text = stringResource(R.string.extract_method_standard_title),
                             style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(3.dp))
@@ -2067,7 +2066,7 @@ fun RebuildExtractScreen(
                             Column {
                                 Text(
                                     text = stringResource(R.string.extract_low_storage_warning_title),
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onErrorContainer
                                 )
@@ -2131,7 +2130,7 @@ fun RebuildExtractScreen(
                         Column {
                             Text(
                                 text = stringResource(R.string.extract_insufficient_storage_both_title),
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
@@ -2172,7 +2171,7 @@ fun RebuildExtractScreen(
                         Column {
                             Text(
                                 text = stringResource(R.string.extract_unknown_saf_capacity_title),
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
@@ -2232,7 +2231,7 @@ fun RebuildExtractScreen(
                                     Text(
                                         text = formattedDestinationPath,
                                         style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.ExtraBold,
+                                        fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
@@ -2278,8 +2277,7 @@ fun RebuildExtractScreen(
                                     StorageHelper.formatBytes(summary.standardPeakSpaceRequired)
                                 },
                                 style = MaterialTheme.typography.titleMedium,
-                                fontFamily = JetBrainsMonoFontFamily,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = if (isRebuildMode) primary else MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -2578,7 +2576,7 @@ fun RebuildExtractScreen(
                                     Column {
                                         Text(
                                             text = folder.name,
-                                            fontWeight = FontWeight.ExtraBold,
+                                            fontWeight = FontWeight.Bold,
                                             fontSize = 13.sp,
                                             color = MaterialTheme.colorScheme.onSurface,
                                             maxLines = 1,
@@ -2591,7 +2589,6 @@ fun RebuildExtractScreen(
                                                 displayItemCount
                                             ),
                                             fontSize = 10.sp,
-                                            fontFamily = JetBrainsMonoFontFamily,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
@@ -2628,7 +2625,7 @@ fun RebuildExtractScreen(
                                                 Text(
                                                     text = stringResource(R.string.extract_folder_pack_button),
                                                     fontSize = 10.sp,
-                                                    fontWeight = FontWeight.ExtraBold,
+                                                    fontWeight = FontWeight.Bold,
                                                     color = onSecondaryContainer
                                                 )
                                             }
@@ -2690,7 +2687,7 @@ fun RebuildExtractScreen(
                                                 Text(
                                                     text = stringResource(R.string.extract_folder_collapse),
                                                     fontSize = 10.sp,
-                                                    fontWeight = FontWeight.ExtraBold,
+                                                    fontWeight = FontWeight.Bold,
                                                     color = onPrimaryContainer
                                                 )
                                             }
@@ -3029,7 +3026,7 @@ fun RebuildExtractScreen(
                             Column {
                                 Text(
                                     text = file.name,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                     color = if (isSelected) onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
                                     maxLines = 1,
@@ -3045,7 +3042,6 @@ fun RebuildExtractScreen(
                                 Text(
                                     text = "$formattedArchiveBytes • ${stringResource(detectedFormat.labelResId)}",
                                     fontSize = 10.sp,
-                                    fontFamily = JetBrainsMonoFontFamily,
                                     color = if (isSelected) onPrimaryContainer.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
@@ -3227,7 +3223,7 @@ private fun ExtractionErrorCard(
                     Column {
                         Text(
                             text = stringResource(R.string.extract_error_title),
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
@@ -3402,7 +3398,7 @@ private fun LiveExtractionHudCard(
                                     stringResource(R.string.extract_hud_standard_title)
                                 }
                             },
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             fontSize = 14.sp
                         )
@@ -3428,8 +3424,7 @@ private fun LiveExtractionHudCard(
                 Text(
                     text = "${(animatedOverall * 100f).toInt()}%",
                     style = MaterialTheme.typography.headlineSmall,
-                    fontFamily = JetBrainsMonoFontFamily,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
                     color = primary
                 )
             }
@@ -3459,7 +3454,6 @@ private fun LiveExtractionHudCard(
                 Text(
                     text = "${progress.completedEntries}/${progress.totalEntries} • ${StorageHelper.formatBytes(progress.bytesExtracted)}",
                     fontSize = 11.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -3515,7 +3509,6 @@ private fun LiveExtractionHudCard(
                         Text(
                             text = "${StorageHelper.formatBytes(progress.bytesPerSecond)}/s",
                             fontSize = 11.sp,
-                            fontFamily = JetBrainsMonoFontFamily,
                             fontWeight = FontWeight.Bold,
                             color = onSecondaryContainer
                         )
@@ -3529,8 +3522,7 @@ private fun LiveExtractionHudCard(
                             StorageHelper.formatBytes(effectiveReclaimedBytes)
                         ),
                         fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontFamily = JetBrainsMonoFontFamily,
+                        fontWeight = FontWeight.Bold,
                         color = primary
                     )
                 }
@@ -3558,7 +3550,6 @@ private fun LiveExtractionHudCard(
                             },
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
-                            fontFamily = JetBrainsMonoFontFamily,
                             color = if (progress.isCrcValid) onPrimaryContainer else MaterialTheme.colorScheme.onErrorContainer
                         )
                     }
@@ -3618,7 +3609,7 @@ private fun ExtractionCompletedCard(
                         Text(
                             text = stringResource(R.string.extract_completed_title),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
@@ -3637,7 +3628,6 @@ private fun ExtractionCompletedCard(
                                 )
                             },
                             fontSize = 11.sp,
-                            fontFamily = JetBrainsMonoFontFamily,
                             color = primary
                         )
                     }
@@ -4006,7 +3996,7 @@ private fun ExtractedDirectoryTreeNodeRow(
                                     Text(
                                         text = subfolder.name,
                                         fontSize = 12.sp,
-                                        fontWeight = FontWeight.ExtraBold,
+                                        fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
@@ -4019,7 +4009,6 @@ private fun ExtractedDirectoryTreeNodeRow(
                                     Text(
                                         text = subMeta,
                                         fontSize = 10.sp,
-                                        fontFamily = JetBrainsMonoFontFamily,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
@@ -4139,7 +4128,6 @@ private fun ExtractedDirectoryTreeNodeRow(
                                     Text(
                                         text = "$formattedSize • ${extUpper.ifEmpty { defaultFileType }}",
                                         fontSize = 10.sp,
-                                        fontFamily = JetBrainsMonoFontFamily,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
@@ -4171,7 +4159,7 @@ private fun ExtractedDirectoryTreeNodeRow(
                                         Text(
                                             text = stringResource(R.string.extract_file_open_button),
                                             fontSize = 9.sp,
-                                            fontWeight = FontWeight.ExtraBold,
+                                            fontWeight = FontWeight.Bold,
                                             color = onPrimaryContainer
                                         )
                                     }
@@ -4194,7 +4182,6 @@ private fun ExpressivePillBadge(text: String, container: Color, content: Color) 
         Text(
             text = text,
             fontSize = 10.sp,
-            fontFamily = JetBrainsMonoFontFamily,
             fontWeight = FontWeight.Bold,
             color = content,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
@@ -4288,7 +4275,7 @@ fun DiagnosticLogDialog(
                             Text(
                                 text = stringResource(R.string.dialog_diagnostics_title),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
@@ -4384,7 +4371,6 @@ fun DiagnosticLogDialog(
                 Text(
                     text = stringResource(R.string.dialog_diagnostics_journal_header, effectiveLogs.size),
                     fontSize = 11.sp,
-                    fontFamily = JetBrainsMonoFontFamily,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

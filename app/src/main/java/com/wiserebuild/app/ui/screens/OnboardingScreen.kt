@@ -105,7 +105,6 @@ import com.wiserebuild.app.ui.components.ExpressiveCloverIcon
 import com.wiserebuild.app.ui.components.ExpressiveMotion
 import com.wiserebuild.app.ui.components.LanguagePickerDialog
 import com.wiserebuild.app.ui.components.HapticUtil
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 
 private const val TOTAL_ONBOARDING_STEPS = 4
 
@@ -254,7 +253,6 @@ fun OnboardingScreen(
                         Text(
                             text = "${currentStep + 1} / $TOTAL_ONBOARDING_STEPS",
                             fontSize = 11.sp,
-                            fontFamily = JetBrainsMonoFontFamily,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -393,7 +391,7 @@ fun OnboardingScreen(
                         ) {
                             Text(
                                 text = stringResource(R.string.action_next),
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -418,7 +416,7 @@ fun OnboardingScreen(
                         ) {
                             Text(
                                 text = stringResource(R.string.action_get_started),
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -473,7 +471,7 @@ private fun OnboardingWelcomeStep(
             Text(
                 text = stringResource(R.string.onboarding_welcome_title),
                 style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
@@ -637,7 +635,7 @@ private fun OnboardingWhatIsWiseRebuildStep() {
         Text(
             text = stringResource(R.string.onboarding_what_is_title),
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
 
@@ -744,7 +742,7 @@ private fun OnboardingPermissionsAndDestinationStep(
             Text(
                 text = stringResource(R.string.onboarding_permissions_title),
                 style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
@@ -802,7 +800,7 @@ private fun OnboardingPermissionsAndDestinationStep(
                             Text(
                                 text = stringResource(R.string.onboarding_notifications_title),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
@@ -916,7 +914,7 @@ private fun OnboardingPermissionsAndDestinationStep(
                             Text(
                                 text = stringResource(R.string.settings_all_files_access_title),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
@@ -1023,7 +1021,7 @@ private fun OnboardingPermissionsAndDestinationStep(
                         Text(
                             text = stringResource(R.string.onboarding_destination_title),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.ExtraBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
@@ -1119,7 +1117,7 @@ private fun OnboardingAppearanceStep(
             Text(
                 text = stringResource(R.string.onboarding_appearance_title),
                 style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
@@ -1192,7 +1190,7 @@ private fun OnboardingAppearanceStep(
                                 Text(
                                     text = displayTitle,
                                     style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.ExtraBold,
+                                    fontWeight = FontWeight.Bold,
                                     color = if (isSelected) {
                                         MaterialTheme.colorScheme.onPrimaryContainer
                                     } else {
@@ -1264,7 +1262,7 @@ private fun OnboardingFeatureRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(

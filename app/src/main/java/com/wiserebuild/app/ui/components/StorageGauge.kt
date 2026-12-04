@@ -41,9 +41,8 @@ import com.wiserebuild.app.R
 import com.wiserebuild.app.data.StorageHelper
 import com.wiserebuild.app.model.PreExtractionStoragePlan
 import com.wiserebuild.app.model.StoragePlannerRecommendation
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 
-private val SavingsEmeraldColor = Color(0xFF5FD1C0)
+private val SavingsEmeraldColor = Color(0xFF30D158)
 
 @Composable
 fun StorageGauge(
@@ -123,7 +122,7 @@ fun StorageGauge(
             Text(
                 text = stringResource(R.string.storage_gauge_title),
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
@@ -226,8 +225,7 @@ fun StorageGauge(
             Text(
                 text = if (isRebuildMode) savedBytesFormatted else "0 B",
                 style = MaterialTheme.typography.titleMedium,
-                fontFamily = JetBrainsMonoFontFamily,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 color = if (isRebuildMode) SavingsEmeraldColor else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
@@ -372,8 +370,7 @@ private fun PeakComparisonBox(
         Text(
             text = value,
             fontSize = 18.sp,
-            fontFamily = JetBrainsMonoFontFamily,
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = valueColor
         )
     }
@@ -397,7 +394,6 @@ private fun StorageBreakdownRow(
         Text(
             text = value,
             style = MaterialTheme.typography.bodyMedium,
-            fontFamily = JetBrainsMonoFontFamily,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )

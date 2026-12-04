@@ -73,7 +73,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.wiserebuild.app.R
 import com.wiserebuild.app.model.AppLanguage
-import com.wiserebuild.app.ui.theme.JetBrainsMonoFontFamily
 
 private val PickerDialogShape = RoundedCornerShape(28.dp)
 private val SearchFieldShape = RoundedCornerShape(18.dp)
@@ -243,7 +242,7 @@ fun LanguagePickerDialog(
                             Text(
                                 text = stringResource(R.string.language_picker_title),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.Bold,
                                 color = onSurface
                             )
                             Text(
@@ -406,7 +405,6 @@ fun LanguagePickerDialog(
                                             Text(
                                                 text = codeBadge,
                                                 fontSize = 10.sp,
-                                                fontFamily = JetBrainsMonoFontFamily,
                                                 fontWeight = FontWeight.Bold,
                                                 color = if (isSelected) onPrimaryContainer else onSurfaceVariant
                                             )

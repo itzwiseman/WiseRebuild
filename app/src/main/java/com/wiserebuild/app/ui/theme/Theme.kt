@@ -35,18 +35,18 @@ import com.wiserebuild.app.model.AppLanguage
 import com.wiserebuild.app.model.AppThemeMode
 
 /**
- * Shape scale: near-square.
+ * Shape scale — Apple's corner vocabulary.
  *
- * A tool that eats files should not look like a messaging app. Corners are 2–8 dp, enough
- * to soften a hit target without turning every surface into a lozenge. Nothing rounder
- * than 12 dp exists in this system.
+ * iOS is not uniformly round: small controls sit at 10 dp, grouped list cells at 12 dp,
+ * cards and sheets at 16–28 dp, and anything taller than it is wide becomes a capsule.
+ * These five steps cover all of it.
  */
 val BenchShapes = Shapes(
-    extraSmall = RoundedCornerShape(2.dp),
-    small = RoundedCornerShape(4.dp),
-    medium = RoundedCornerShape(6.dp),
-    large = RoundedCornerShape(8.dp),
-    extraLarge = RoundedCornerShape(12.dp)
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(28.dp)
 )
 
 /** Accent description consumed by the scheme builders. */
@@ -61,56 +61,56 @@ private data class Accent(
 )
 
 private fun accentFor(palette: AppAccentPalette): Accent = when (palette) {
-    // Brass — the house accent. Warm metal against cold ink.
+    // System Blue — the default tint.
     AppAccentPalette.OCEAN,
     AppAccentPalette.DYNAMIC -> Accent(
-        darkPrimary = Brass,
-        darkOnPrimary = Color(0xFF1F1608),
-        darkContainer = BrassWash,
-        darkOnContainer = Color(0xFFF6E3BE),
-        lightPrimary = BrassInk,
-        lightContainer = BrassInkPaper,
-        lightOnContainer = Color(0xFF3A2A0A)
+        darkPrimary = IOSBlueDark,
+        darkOnPrimary = Color(0xFFFFFFFF),
+        darkContainer = Color(0xFF0A2540),
+        darkOnContainer = Color(0xFFD6E9FF),
+        lightPrimary = IOSBlueLight,
+        lightContainer = Color(0xFFD6E9FF),
+        lightOnContainer = Color(0xFF00305C)
     )
-    // Verdigris — oxidised copper, the "done" colour promoted to accent.
+    // System Green.
     AppAccentPalette.EMERALD -> Accent(
-        darkPrimary = SignalTeal,
-        darkOnPrimary = Color(0xFF04211D),
-        darkContainer = SignalTealDim,
-        darkOnContainer = Color(0xFFCFF7F0),
-        lightPrimary = TealInk,
-        lightContainer = Color(0xFFCDE9E3),
-        lightOnContainer = Color(0xFF08322C)
+        darkPrimary = IOSGreenDark,
+        darkOnPrimary = Color(0xFF00210D),
+        darkContainer = Color(0xFF0E3B1C),
+        darkOnContainer = Color(0xFFD3F9DF),
+        lightPrimary = IOSGreenLight,
+        lightContainer = Color(0xFFD3F9DF),
+        lightOnContainer = Color(0xFF00210D)
     )
-    // Cold steel.
+    // System Indigo.
     AppAccentPalette.VIOLET -> Accent(
-        darkPrimary = Color(0xFF9DB6D6),
-        darkOnPrimary = Color(0xFF0C1725),
-        darkContainer = Color(0xFF243449),
-        darkOnContainer = Color(0xFFDCE8F7),
-        lightPrimary = Color(0xFF3B587C),
-        lightContainer = Color(0xFFD3E0F0),
-        lightOnContainer = Color(0xFF152436)
+        darkPrimary = IOSIndigoDark,
+        darkOnPrimary = Color(0xFFFFFFFF),
+        darkContainer = Color(0xFF23225C),
+        darkOnContainer = Color(0xFFE0DFFF),
+        lightPrimary = IOSIndigoLight,
+        lightContainer = Color(0xFFE0DFFF),
+        lightOnContainer = Color(0xFF1B1A4B)
     )
-    // Oxide — the warning colour, deliberately allowed as an accent.
+    // System Pink.
     AppAccentPalette.CORAL -> Accent(
-        darkPrimary = OxideRed,
-        darkOnPrimary = Color(0xFF2A0B06),
-        darkContainer = OxideWash,
-        darkOnContainer = Color(0xFFFFDAD2),
-        lightPrimary = OxideInk,
-        lightContainer = Color(0xFFF3D2CA),
-        lightOnContainer = Color(0xFF3A1109)
+        darkPrimary = IOSPinkDark,
+        darkOnPrimary = Color(0xFFFFFFFF),
+        darkContainer = Color(0xFF4A0D1C),
+        darkOnContainer = Color(0xFFFFD9E0),
+        lightPrimary = IOSPinkLight,
+        lightContainer = Color(0xFFFFD9E0),
+        lightOnContainer = Color(0xFF4A0D1C)
     )
-    // Sand — drafting paper heat.
+    // System Orange.
     AppAccentPalette.AMBER -> Accent(
-        darkPrimary = Color(0xFFE8C27E),
-        darkOnPrimary = Color(0xFF231A08),
-        darkContainer = Color(0xFF3E3118),
-        darkOnContainer = Color(0xFFF8E8C8),
-        lightPrimary = Color(0xFF7A5A16),
-        lightContainer = Color(0xFFF0E2C2),
-        lightOnContainer = Color(0xFF332405)
+        darkPrimary = IOSOrangeDark,
+        darkOnPrimary = Color(0xFF2B1600),
+        darkContainer = Color(0xFF3E2A08),
+        darkOnContainer = Color(0xFFFFE8C2),
+        lightPrimary = IOSOrangeLight,
+        lightContainer = Color(0xFFFFE8C2),
+        lightOnContainer = Color(0xFF2B1600)
     )
 }
 
@@ -121,34 +121,34 @@ private fun buildDarkScheme(accent: Accent): ColorScheme {
         onPrimary = accent.darkOnPrimary,
         primaryContainer = accent.darkContainer,
         onPrimaryContainer = accent.darkOnContainer,
-        secondary = SignalTeal,
-        onSecondary = Color(0xFF04211D),
-        secondaryContainer = SignalTealDim,
-        onSecondaryContainer = Color(0xFFCFF7F0),
-        tertiary = Brass,
-        onTertiary = Color(0xFF1F1608),
-        tertiaryContainer = BrassWash,
-        onTertiaryContainer = Color(0xFFF6E3BE),
-        background = BenchInk,
-        onBackground = BoneText,
-        surface = BenchPlate,
-        onSurface = BoneText,
-        surfaceVariant = BenchPanelHigh,
-        onSurfaceVariant = BoneMuted,
-        surfaceContainerLowest = BenchInk,
-        surfaceContainerLow = BenchPanel,
-        surfaceContainer = BenchPanelHigh,
-        surfaceContainerHigh = BenchPanelHighest,
-        surfaceContainerHighest = Color(0xFF2B313A),
+        secondary = IOSGreenDark,
+        onSecondary = Color(0xFF00210D),
+        secondaryContainer = Color(0xFF0E3B1C),
+        onSecondaryContainer = Color(0xFFD3F9DF),
+        tertiary = IOSOrangeDark,
+        onTertiary = Color(0xFF2B1600),
+        tertiaryContainer = Color(0xFF3E2A08),
+        onTertiaryContainer = Color(0xFFFFE8C2),
+        background = IOSBackgroundDark,
+        onBackground = IOSLabelDark,
+        surface = IOSBackgroundSecondaryDark,
+        onSurface = IOSLabelDark,
+        surfaceVariant = IOSBackgroundTertiaryDark,
+        onSurfaceVariant = IOSLabelTertiaryDark,
+        surfaceContainerLowest = IOSBackgroundDark,
+        surfaceContainerLow = IOSBackgroundSecondaryDark,
+        surfaceContainer = IOSBackgroundSecondaryDark,
+        surfaceContainerHigh = IOSBackgroundTertiaryDark,
+        surfaceContainerHighest = IOSBackgroundElevatedDark,
         surfaceTint = primary,
-        outline = BenchHairline,
-        outlineVariant = BenchHairlineSoft,
-        error = OxideRed,
-        onError = Color(0xFF2A0B06),
-        errorContainer = OxideWash,
+        outline = IOSSeparatorDark,
+        outlineVariant = IOSSeparatorSoftDark,
+        error = IOSRedDark,
+        onError = Color(0xFFFFFFFF),
+        errorContainer = Color(0xFF3D0F0C),
         onErrorContainer = Color(0xFFFFDAD2),
-        inverseSurface = BoneText,
-        inverseOnSurface = BenchInk,
+        inverseSurface = IOSLabelDark,
+        inverseOnSurface = IOSBackgroundDark,
         scrim = Color(0xFF000000)
     )
 }
@@ -157,37 +157,37 @@ private fun buildLightScheme(accent: Accent): ColorScheme {
     val primary = accent.lightPrimary
     return lightColorScheme(
         primary = primary,
-        onPrimary = Color(0xFFFFFBF2),
+        onPrimary = Color(0xFFFFFFFF),
         primaryContainer = accent.lightContainer,
         onPrimaryContainer = accent.lightOnContainer,
-        secondary = TealInk,
+        secondary = IOSGreenLight,
         onSecondary = Color(0xFFFFFFFF),
-        secondaryContainer = Color(0xFFCDE9E3),
-        onSecondaryContainer = Color(0xFF08322C),
-        tertiary = BrassInk,
+        secondaryContainer = Color(0xFFD3F9DF),
+        onSecondaryContainer = Color(0xFF00210D),
+        tertiary = IOSOrangeLight,
         onTertiary = Color(0xFFFFFFFF),
-        tertiaryContainer = BrassInkPaper,
-        onTertiaryContainer = Color(0xFF3A2A0A),
-        background = PaperGround,
-        onBackground = InkText,
-        surface = PaperPlate,
-        onSurface = InkText,
-        surfaceVariant = PaperPanelHigh,
-        onSurfaceVariant = InkMuted,
-        surfaceContainerLowest = PaperPlate,
-        surfaceContainerLow = PaperPanel,
-        surfaceContainer = PaperPanelHigh,
-        surfaceContainerHigh = PaperPanelHighest,
-        surfaceContainerHighest = Color(0xFFCBC4B4),
+        tertiaryContainer = Color(0xFFFFE8C2),
+        onTertiaryContainer = Color(0xFF2B1600),
+        background = IOSBackgroundSecondaryLight,
+        onBackground = IOSLabelLight,
+        surface = IOSBackgroundLight,
+        onSurface = IOSLabelLight,
+        surfaceVariant = IOSBackgroundSecondaryLight,
+        onSurfaceVariant = IOSLabelTertiaryLight,
+        surfaceContainerLowest = IOSBackgroundLight,
+        surfaceContainerLow = IOSBackgroundSecondaryLight,
+        surfaceContainer = IOSBackgroundSecondaryLight,
+        surfaceContainerHigh = Color(0xFFE5E5EA),
+        surfaceContainerHighest = Color(0xFFD1D1D6),
         surfaceTint = primary,
-        outline = PaperHairline,
-        outlineVariant = PaperHairlineSoft,
-        error = OxideInk,
+        outline = IOSSeparatorLight,
+        outlineVariant = IOSSeparatorSoftLight,
+        error = IOSRedLight,
         onError = Color(0xFFFFFFFF),
-        errorContainer = Color(0xFFF3D2CA),
+        errorContainer = Color(0xFFFFDAD2),
         onErrorContainer = Color(0xFF3A1109),
-        inverseSurface = InkText,
-        inverseOnSurface = PaperPlate,
+        inverseSurface = IOSLabelLight,
+        inverseOnSurface = IOSBackgroundLight,
         scrim = Color(0xFF000000)
     )
 }
@@ -259,40 +259,39 @@ fun WiseRebuildTheme(
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
         if (useDynamic) {
+            // Material You supplies the tint; the surfaces are pinned back to the system
+            // greys so the sheet structure survives whatever wallpaper the user picked.
             if (isDark) {
-                // Keep the wallpaper hue but force the bench's ink ground back underneath it,
-                // otherwise Material You hands back a light-grey surface and the whole
-                // instrument look collapses.
                 val dyn = dynamicDarkColorScheme(context)
                 dyn.copy(
-                    background = BenchInk,
-                    surface = BenchPlate,
-                    surfaceContainerLowest = BenchInk,
-                    surfaceContainerLow = BenchPanel,
-                    surfaceContainer = BenchPanelHigh,
-                    surfaceContainerHigh = BenchPanelHighest,
-                    surfaceContainerHighest = Color(0xFF2B313A),
-                    onBackground = BoneText,
-                    onSurface = BoneText,
-                    onSurfaceVariant = BoneMuted,
-                    outline = BenchHairline,
-                    outlineVariant = BenchHairlineSoft
+                    background = IOSBackgroundDark,
+                    surface = IOSBackgroundSecondaryDark,
+                    surfaceContainerLowest = IOSBackgroundDark,
+                    surfaceContainerLow = IOSBackgroundSecondaryDark,
+                    surfaceContainer = IOSBackgroundSecondaryDark,
+                    surfaceContainerHigh = IOSBackgroundTertiaryDark,
+                    surfaceContainerHighest = IOSBackgroundElevatedDark,
+                    onBackground = IOSLabelDark,
+                    onSurface = IOSLabelDark,
+                    onSurfaceVariant = IOSLabelTertiaryDark,
+                    outline = IOSSeparatorDark,
+                    outlineVariant = IOSSeparatorSoftDark
                 )
             } else {
                 val dyn = dynamicLightColorScheme(context)
                 dyn.copy(
-                    background = PaperGround,
-                    surface = PaperPlate,
-                    surfaceContainerLowest = PaperPlate,
-                    surfaceContainerLow = PaperPanel,
-                    surfaceContainer = PaperPanelHigh,
-                    surfaceContainerHigh = PaperPanelHighest,
-                    surfaceContainerHighest = Color(0xFFCBC4B4),
-                    onBackground = InkText,
-                    onSurface = InkText,
-                    onSurfaceVariant = InkMuted,
-                    outline = PaperHairline,
-                    outlineVariant = PaperHairlineSoft
+                    background = IOSBackgroundSecondaryLight,
+                    surface = IOSBackgroundLight,
+                    surfaceContainerLowest = IOSBackgroundLight,
+                    surfaceContainerLow = IOSBackgroundSecondaryLight,
+                    surfaceContainer = IOSBackgroundSecondaryLight,
+                    surfaceContainerHigh = Color(0xFFE5E5EA),
+                    surfaceContainerHighest = Color(0xFFD1D1D6),
+                    onBackground = IOSLabelLight,
+                    onSurface = IOSLabelLight,
+                    onSurfaceVariant = IOSLabelTertiaryLight,
+                    outline = IOSSeparatorLight,
+                    outlineVariant = IOSSeparatorSoftLight
                 )
             }
         } else {
@@ -341,4 +340,5 @@ fun BenchTheme(
 ) = WiseRebuildTheme(themeMode, accentPalette, appLanguage, content)
 
 /** Convenience for the few places that need to lerp toward the plate colour. */
-internal fun Color.onPlate(alpha: Float = 0.08f): Color = lerp(BenchPlate, this, alpha)
+internal fun Color.onPlate(alpha: Float = 0.08f): Color =
+    lerp(IOSBackgroundSecondaryDark, this, alpha)

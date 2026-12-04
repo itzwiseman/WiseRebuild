@@ -29,8 +29,6 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
@@ -39,7 +37,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -1165,7 +1162,7 @@ private fun ExpressiveActionTile(
                 fontSize = 9.5.sp,
                 letterSpacing = 0.5.sp
             ),
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = contentColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -1328,7 +1325,7 @@ private fun AnimatedExtractionFloatingControls(
                             fontSize = 9.5.sp,
                             letterSpacing = 0.5.sp
                         ),
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = if (pauseActionEnabled) PauseBlueContent else PauseBlueContent.copy(alpha = 0.65f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1403,7 +1400,7 @@ private fun StopExtractionConfirmationDialog(
         title = {
             Text(
                 text = stringResource(R.string.stop_extraction_dialog_title),
-                fontWeight = FontWeight.ExtraBold
+                fontWeight = FontWeight.Bold
             )
         },
         text = {
@@ -1580,7 +1577,7 @@ private fun ExpressiveProgressStopTile(
                 fontSize = 9.5.sp,
                 letterSpacing = 0.5.sp
             ),
-            fontWeight = FontWeight.ExtraBold,
+            fontWeight = FontWeight.Bold,
             color = contentColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -1589,14 +1586,18 @@ private fun ExpressiveProgressStopTile(
 }
 
 /**
- * Essentials-inspired Morphing Floating Bottom Dock.
+ * iOS-style tab bar, bolted to the bottom of the window.
  *
- * Key 120Hz Architecture:
- * - Constant outer pill geometry (296.dp x 60.dp; 284.dp inner track = 100.dp active + 4 * 46.dp inactive).
- * - `pagerState.currentPageOffsetFraction` is read ONLY inside the `Layout` measure/placement phase and
- *   `drawBehind` canvas phase—NEVER in the `@Composable` body.
- * - All 5 tab icons and labels remain permanently mounted so swiping across tabs causes ZERO recompositions
- *   and ZERO mid-swipe Text paragraph layout allocations.
+ * Structure follows UIKit's `UITabBar`: a 49 dp content row on a translucent material, a
+ * hairline separator along the top, five evenly distributed slots (four pager tabs plus
+ * Settings), and no selection indicator of any kind — selection is carried purely by tint,
+ * which is how iOS does it.
+ *
+ * The settings slot is a full tab-bar item rather than a floating button, so the bar reads
+ * as one continuous control. It does not participate in the pager; it opens an overlay.
+ *
+ * `pagerState.currentPageOffsetFraction` is read only inside `derivedStateOf`, so a swipe
+ * across four tabs produces four colour animations and no layout passes.
  */
 @Composable
 private fun RebuildFloatingBottomDock(
@@ -1608,12 +1609,11 @@ private fun RebuildFloatingBottomDock(
     onCompanionButtonClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val railColor = MaterialTheme.colorScheme.surfaceContainerLow
-    val hairline = MaterialTheme.colorScheme.outlineVariant
-    val activeColor = MaterialTheme.colorScheme.primary
-    val idleContent = MaterialTheme.colorScheme.onSurfaceVariant
+    val barMaterial = MaterialTheme.colorScheme.surfaceContainerLow
+    val separator = MaterialTheme.colorScheme.outlineVariant
+    val tint = MaterialTheme.colorScheme.primary
+    val idleTint = MaterialTheme.colorScheme.onSurfaceVariant
 
-    // Only updates once when crossing the 50% midpoint between tabs (zero per-frame recomposition).
     val nearestTabIndex by remember {
         derivedStateOf {
             (pagerState.currentPage + pagerState.currentPageOffsetFraction)
@@ -1625,53 +1625,50 @@ private fun RebuildFloatingBottomDock(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(railColor)
+            .background(barMaterial)
     ) {
-        // Top hairline: the rail is bolted to the bottom of the workspace, not floating above it.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(1.dp)
-                .background(hairline)
+                .height(0.5.dp)
+                .background(separator)
         )
 
         AnimatedContent(
             targetState = dockMode,
             transitionSpec = {
-                (fadeIn(tween(140)) + slideInVertically(initialOffsetY = { it / 2 }, animationSpec = tween(140)))
-                    .togetherWith(fadeOut(tween(110)))
-                    .using(SizeTransform(clip = false))
+                fadeIn(tween(180)) togetherWith fadeOut(tween(140))
             },
-            label = "dock_mode_morph"
+            label = "tab_bar_mode"
         ) { mode ->
             when (mode) {
                 DockOverlayMode.SETTINGS, DockOverlayMode.SPACE_LAB -> {
                     val isLab = mode == DockOverlayMode.SPACE_LAB
-                    Row(
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(60.dp)
-                            .padding(horizontal = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            .height(49.dp)
                     ) {
-                        BenchSquareButton(
-                            icon = Icons.AutoMirrored.Filled.ArrowBack,
+                        // Back chevron sits flush left, iOS nav-bar position.
+                        TabBarChevron(
+                            onClick = onBackFromOverlay,
                             contentDescription = if (isLab) {
                                 stringResource(R.string.nav_back_to_settings)
                             } else {
                                 stringResource(R.string.nav_back_to_workspace)
                             },
-                            onClick = onBackFromOverlay,
-                            testTag = if (isLab) "lab_back_to_settings_button" else "settings_back_button"
+                            testTag = if (isLab) "lab_back_to_settings_button" else "settings_back_button",
+                            tint = tint,
+                            modifier = Modifier
+                                .align(Alignment.CenterStart)
+                                .padding(start = 8.dp)
                         )
-
                         Text(
-                            text = stringResource(if (isLab) R.string.nav_space_lab else R.string.nav_settings)
-                                .uppercase(),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = activeColor,
-                            modifier = Modifier.weight(1f)
+                            text = stringResource(if (isLab) R.string.nav_space_lab else R.string.nav_settings),
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            modifier = Modifier.align(Alignment.Center)
                         )
                     }
                 }
@@ -1680,77 +1677,30 @@ private fun RebuildFloatingBottomDock(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(64.dp),
+                            .height(49.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        BoxWithConstraints(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .drawBehind {
-                                    val count = PagerDockTabs.size
-                                    val slot = size.width / count
-                                    val fractional = (pagerState.currentPage + pagerState.currentPageOffsetFraction)
-                                        .coerceIn(0f, (count - 1).toFloat())
-                                    val isRtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
-                                    val centerX = if (isRtl) {
-                                        size.width - (fractional + 0.5f) * slot
-                                    } else {
-                                        (fractional + 0.5f) * slot
-                                    }
-                                    val markerWidth = slot * 0.34f
-                                    drawLine(
-                                        color = activeColor,
-                                        start = Offset(centerX - markerWidth / 2f, size.height - 1f),
-                                        end = Offset(centerX + markerWidth / 2f, size.height - 1f),
-                                        strokeWidth = 3.dp.toPx(),
-                                        cap = StrokeCap.Square
-                                    )
-                                }
-                        ) {
-                            Row(modifier = Modifier.fillMaxSize()) {
-                                PagerDockTabs.forEachIndexed { index, spec ->
-                                    val isNearest = index == nearestTabIndex
-                                    val tint by animateColorAsState(
-                                        targetValue = if (isNearest) activeColor else idleContent,
-                                        animationSpec = ExpressiveMotion.TabTintSpring,
-                                        label = "rail_tab_tint"
-                                    )
-                                    DockTabItem(
-                                        spec = spec,
-                                        isSelected = isNearest,
-                                        tintColor = tint,
-
-                                        onClick = { onTabSelected(index, spec) },
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                    )
-                                    if (index != PagerDockTabs.lastIndex) {
-                                        Box(
-                                            modifier = Modifier
-                                                .width(1.dp)
-                                                .height(22.dp)
-                                                .background(hairline)
-                                                .align(Alignment.CenterVertically)
-                                        )
-                                    }
-                                }
-                            }
+                        PagerDockTabs.forEachIndexed { index, spec ->
+                            TabBarItem(
+                                icon = if (index == nearestTabIndex) spec.selectedIcon else spec.unselectedIcon,
+                                label = stringResource(spec.titleResId),
+                                selected = index == nearestTabIndex,
+                                selectedTint = tint,
+                                idleTint = idleTint,
+                                testTag = spec.testTag,
+                                onClick = { onTabSelected(index, spec) },
+                                modifier = Modifier.weight(1f)
+                            )
                         }
-
-                        Box(
-                            modifier = Modifier
-                                .width(1.dp)
-                                .height(64.dp)
-                                .background(hairline)
-                        )
-
-                        BenchSquareButton(
+                        TabBarItem(
                             icon = Icons.Default.Settings,
-                            contentDescription = stringResource(R.string.nav_settings),
+                            label = stringResource(R.string.nav_settings),
+                            selected = false,
+                            selectedTint = tint,
+                            idleTint = idleTint,
+                            testTag = "top_settings_button",
                             onClick = onCompanionButtonClick,
-                            testTag = "top_settings_button"
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
@@ -1760,58 +1710,33 @@ private fun RebuildFloatingBottomDock(
 }
 
 /**
- * Square, hairline-bordered control used by the rail. No circles anywhere in this system.
- */
-@Composable
-private fun BenchSquareButton(
-    icon: ImageVector,
-    contentDescription: String,
-    onClick: () -> Unit,
-    testTag: String,
-    active: Boolean = false
-) {
-    val bg = if (active) MaterialTheme.colorScheme.primary else Color.Transparent
-    val tint = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-    Box(
-        modifier = Modifier
-            .size(48.dp)
-            .background(bg)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant)
-            .clickable(role = Role.Button, onClick = onClick)
-            .testTag(testTag),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = contentDescription,
-            tint = tint,
-            modifier = Modifier.size(19.dp)
-        )
-    }
-}
-
-/**
- * Single tab slot in the bench rail.
+ * One tab-bar slot: 25 dp glyph over a 10 pt label, stacked and centred.
  *
- * Icon and label are both always mounted; selection is carried by tint and weight only, so a
- * swipe across four tabs costs four colour animations and zero layout passes.
+ * Both children stay mounted regardless of selection; only the tint animates. That is what
+ * keeps a four-tab swipe free of text relayout.
  */
 @Composable
-private fun DockTabItem(
-    spec: DockTabSpec,
-    isSelected: Boolean,
-    tintColor: Color,
-
+private fun TabBarItem(
+    icon: ImageVector,
+    label: String,
+    selected: Boolean,
+    selectedTint: Color,
+    idleTint: Color,
+    testTag: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val localizedTitle = stringResource(spec.titleResId)
+    val tint by animateColorAsState(
+        targetValue = if (selected) selectedTint else idleTint,
+        animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing),
+        label = "tab_bar_tint"
+    )
     Column(
         modifier = modifier
-            .testTag(spec.testTag)
+            .fillMaxHeight()
+            .testTag(testTag)
             .clickable(
-                interactionSource = interactionSource,
+                interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 role = Role.Tab,
                 onClick = onClick
@@ -1820,19 +1745,52 @@ private fun DockTabItem(
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
-            imageVector = if (isSelected) spec.selectedIcon else spec.unselectedIcon,
-            contentDescription = localizedTitle,
-            tint = tintColor,
-            modifier = Modifier.size(18.dp)
+            imageVector = icon,
+            contentDescription = label,
+            tint = tint,
+            modifier = Modifier.size(25.dp)
         )
-        Spacer(modifier = Modifier.height(3.dp))
+        Spacer(modifier = Modifier.height(2.dp))
         Text(
-            text = localizedTitle.uppercase(),
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-            color = tintColor,
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = tint,
             maxLines = 1,
-            softWrap = false
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+/**
+ * Nav-bar back chevron. A bare glyph with a 44 dp hit target, matching iOS's tap geometry —
+ * no background, no border, no ripple.
+ */
+@Composable
+private fun TabBarChevron(
+    onClick: () -> Unit,
+    contentDescription: String,
+    testTag: String,
+    tint: Color,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .size(44.dp)
+            .testTag(testTag)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Button,
+                onClick = onClick
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = contentDescription,
+            tint = tint,
+            modifier = Modifier.size(22.dp)
         )
     }
 }
