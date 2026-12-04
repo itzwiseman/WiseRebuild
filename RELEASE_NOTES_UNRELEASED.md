@@ -47,7 +47,7 @@ Japanese · Korean · Chinese (Simplified) · Chinese (Traditional) · Indonesia
 
 Use **Standard Extraction** when preserving your original archive is essential. Not every format, encryption method, or storage provider supports in-place extraction or recovery.
 
-Archive extraction and verification work offline. Internet access is used only for optional GitHub update checks and downloads. See the [README safety notes](https://github.com/biplov13b/Wise Rebuild#safety--limitations) and [full changelog](https://github.com/biplov13b/Wise Rebuild/blob/main/CHANGELOG.md).
+Archive extraction and verification work offline. Internet access is used only for optional GitHub update checks and downloads. See the [README safety notes](https://github.com/itzwiseman/WiseRebuild#safety--limitations) and [full changelog](https://github.com/itzwiseman/WiseRebuild/blob/main/CHANGELOG.md).
 
 ## 📦 Installation & Update
 

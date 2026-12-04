@@ -36,7 +36,7 @@ Because Wise Rebuild parses untrusted archive files and performs in-place filesy
 
 If Private Vulnerability Reporting is enabled on this repository, please submit your report directly via GitHub:
 
-- Go to the [**Security** tab of `biplov13b/Wise Rebuild`](https://github.com/biplov13b/Wise Rebuild/security/advisories/new) and click **"Report a vulnerability"**.
+- Go to the [**Security** tab of `itzwiseman/WiseRebuild`](https://github.com/itzwiseman/WiseRebuild/security/advisories/new) and click **"Report a vulnerability"**.
 
 ### Fallback Contact
 

@@ -6,9 +6,9 @@ Thank you for your interest in contributing to **WiseRebuild**. This guide outli
 
 ## Reporting Bugs & Requesting Features
 
-- **Bug Reports:** Open a [Bug Report](https://github.com/biplov13b/WiseRebuild/issues/new?template=bug_report.yml) with clear reproduction steps, device/Android version details, archive format and size, extraction mode (`Standard Mode` or `Rebuild Mode`), and any relevant logs.
+- **Bug Reports:** Open a [Bug Report](https://github.com/itzwiseman/WiseRebuild/issues/new?template=bug_report.yml) with clear reproduction steps, device/Android version details, archive format and size, extraction mode (`Standard Mode` or `Rebuild Mode`), and any relevant logs.
   - **Privacy & Security Warning:** Never attach private archives, personal files, passwords, or sensitive data to public issues.
-- **Feature Requests:** Open a [Feature Request](https://github.com/biplov13b/WiseRebuild/issues/new?template=feature_request.yml) describing the use case, the problem it solves, and the proposed behavior.
+- **Feature Requests:** Open a [Feature Request](https://github.com/itzwiseman/WiseRebuild/issues/new?template=feature_request.yml) describing the use case, the problem it solves, and the proposed behavior.
 - **Security Vulnerabilities:** Do **not** open a public issue for security or data-loss vulnerabilities. Follow the instructions in [SECURITY.md](SECURITY.md).
 
 ---

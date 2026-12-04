@@ -1,6 +1,38 @@
 # Changelog
 
-Notable user-facing changes are recorded here. For technical history, see [Git commits](https://github.com/biplov13b/Wise Rebuild/compare/v1.0.1...main).
+Notable user-facing changes are recorded here. For technical history, see [Git commits](https://github.com/itzwiseman/WiseRebuild/commits/main).
+
+## [1.0.0] — 2026-12-04
+
+First Wise Rebuild build. The extraction engine, recovery journal, and archive parsers are
+KaiHatch's; everything below is the fork.
+
+### Changed
+- **Interface rebuilt in the iOS system idiom.** True black / `#F2F2F7` grouped backgrounds,
+  Apple's text scale (34 / 28 / 22 / 20 / 17 / 15 / 13 / 11), 10–28 dp corners, and a 49 dp
+  tab bar with tint-only selection in place of the floating pill dock.
+- **Accent picker is now the iOS system tints** — blue, green, indigo, pink, orange — with
+  paired light and dark values instead of one ramp.
+- Icons use a true superellipse rather than a rounded rectangle.
+- Monospace is gone from the UI; it survives only in the I/O console and the hex viewer.
+- New launcher and splash icon: white tray-and-arrow on flat system blue.
+
+### Added
+- `AppIdentity.kt` — one file owns the repository, release, and contact URLs, so a fork only
+  has to edit one place.
+- Versioned CI releases. Every push to `main` stamps `versionCode` and `versionName` from the
+  run number, publishes `v1.0.<run>`, and prunes releases past the newest five. This is what
+  makes the in-app updater able to see and install a newer build.
+
+### Fixed
+- `allowBackup` was `true` while the resume journal stores the archive password in cleartext.
+  Backups are now off and both extraction-rule files exclude every domain.
+- The signing config failed the build on a clean checkout when no keystore was present. It now
+  degrades to AGP's generated debug key.
+
+### Security
+- See `SECURITY.md`. The cleartext journal is the known remaining item; it is excluded from
+  backup but still readable by anything with root or a device image.
 
 ## [v1.1.0] — 2026-11-23
 
@@ -38,4 +70,4 @@ Notable user-facing changes are recorded here. For technical history, see [Git c
 
 ## [v1.0.1] — 2026-11-02
 
-First public Wise Rebuild release. See the [v1.0.1 release notes](https://github.com/biplov13b/Wise Rebuild/releases/tag/v1.0.1).
+First public Wise Rebuild release. See the [v1.0.1 release notes](https://github.com/itzwiseman/WiseRebuild/releases/tag/v1.0.1).

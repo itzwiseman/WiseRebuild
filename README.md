@@ -4,6 +4,21 @@ An Android archive extractor built around **in-place extraction** — the archiv
 as it unpacks, so peak storage is closer to the largest single entry than to the whole
 archive.
 
+[![Build APK](https://github.com/itzwiseman/WiseRebuild/actions/workflows/latest-apk.yml/badge.svg)](https://github.com/itzwiseman/WiseRebuild/actions/workflows/latest-apk.yml)
+[![Latest APK](https://img.shields.io/github/v/release/itzwiseman/WiseRebuild?label=APK&sort=semver)](https://github.com/itzwiseman/WiseRebuild/releases/latest)
+
+## Install
+
+Download the newest build and open it on the phone:
+
+```
+https://github.com/itzwiseman/WiseRebuild/releases/latest/download/WiseRebuild-latest.apk
+```
+
+That URL never changes — it always resolves to the latest release. Requires Android 7.0
+(API 24) or newer. The build is debug-signed, so it installs over earlier builds of itself
+but not over a differently-signed copy; uninstall once if you switch sources.
+
 Wise Rebuild is a fork of [KaiHatch](https://github.com/biplov13b/KaiHatch) by Biplov Biswas,
 which in turn ports the extraction model of [HatchZip](https://github.com/Fabiannez/HatchZip)
 by xevrion. The extraction engine is theirs. The interface is not.
@@ -94,14 +109,22 @@ release APK if no upload key is present.
 ### Build on GitHub instead
 
 Push to `main` and you are done. `.github/workflows/latest-apk.yml` builds a debug APK and
-publishes it to a rolling pre-release, so the download URL never changes:
+publishes it as a versioned release, so both URLs are stable:
 
 ```
-https://github.com/<owner>/<repo>/releases/download/latest/WiseRebuild-latest.apk
+newest, always current:
+https://github.com/<owner>/<repo>/releases/latest/download/WiseRebuild-latest.apk
+
+a specific build:
+https://github.com/<owner>/<repo>/releases/download/v1.0.<run>/WiseRebuild-latest.apk
 ```
 
-A signed, versioned release is a separate manual workflow (`release-apk.yml`) that needs four
-signing secrets. See `docs/RELEASING.md`.
+Each build stamps `versionCode` and `versionName` from the workflow run number, which is what
+lets the in-app updater see a newer version and install it over the running one. Releases
+older than the newest five are pruned automatically.
+
+A signed, versioned release for distribution is a separate manual workflow (`release-apk.yml`)
+that needs four signing secrets. See `docs/RELEASING.md`.
 
 ---
 

@@ -190,7 +190,7 @@ Before publishing the draft release to users:
 
 Once you have verified the APK on a real device:
 
-1. Go to **https://github.com/biplov13b/WiseRebuild/releases**.
+1. Go to **https://github.com/itzwiseman/WiseRebuild/releases**.
 2. Click **Edit** on the draft release (`WiseRebuild v1.0`).
 3. Review the release title, release notes, and attached assets (`WiseRebuild-v1.0.apk` and `WiseRebuild-v1.0.apk.sha256`).
 4. Click **Publish release**.
