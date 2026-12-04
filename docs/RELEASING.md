@@ -32,7 +32,7 @@ keytool -genkeypair `
   -keyalg RSA `
   -keysize 4096 `
   -validity 10000 `
-  -dname "CN=Biplov Biswas, OU=WiseRebuild, O=Biplov, C=IN"
+  -dname "CN=Wise Rebuild, OU=Android, O=WiseRebuild, C=IN"
 ```
 
 ### Linux / macOS
@@ -49,7 +49,7 @@ keytool -genkeypair \
   -keyalg RSA \
   -keysize 4096 \
   -validity 10000 \
-  -dname "CN=Biplov Biswas, OU=WiseRebuild, O=Biplov, C=IN"
+  -dname "CN=Wise Rebuild, OU=Android, O=WiseRebuild, C=IN"
 ```
 
 When prompted:

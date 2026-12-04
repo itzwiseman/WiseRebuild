@@ -69,7 +69,7 @@ Run a specific test class:
 ## Project Structure & Conventions
 
 - **Language & UI:** 100% Kotlin and Jetpack Compose with Material 3 (`com.wiserebuild.app.ui.*`).
-- **Package Structure (`app/src/main/java/com/biplov/wiserebuild/`):**
+- **Package Structure (`app/src/main/java/com/wiserebuild/app/`):**
   - `engine/` — Core archive parsing (`ZipParser`), extraction (`WiseRebuildEngine`), compression (`RebuildCompressEngine`), I/O buffering (`CommonsCompressBufferStrategy`), and storage simulation (`SpaceLabEngine`).
   - `data/` — Storage Access Framework (SAF) helpers, POSIX file descriptor integration (`StorageHelper`), crash recovery journals (`ResumeJournalManager`), history persistence (`HistoryRepository`), and foreground job execution (`ArchiveJobRunner`, `ArchiveForegroundService`).
   - `model/` — Immutable data models for archive metadata, extraction/compression progress, and theme preferences.

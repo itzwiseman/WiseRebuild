@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security Vulnerability Report
-    url: https://github.com/biplov13b/WiseRebuild/blob/main/SECURITY.md
-    about: Please do not report security or data-corruption vulnerabilities in public issues. Follow SECURITY.md for private disclosure.
-  - name: WiseRebuild Telegram Channel
-    url: https://t.me/WiseRebuild
-    about: Join the official WiseRebuild Telegram channel for project updates and community announcements.
+    url: https://github.com/itzwiseman/WiseRebuild/security/advisories/new
+    about: Please do not report security or data-corruption vulnerabilities in public issues. Use private vulnerability reporting instead.
+  - name: Source, Releases, and Issue Tracker
+    url: https://github.com/itzwiseman/WiseRebuild
+    about: Source code, APK downloads, and the issue tracker all live here.

@@ -44,7 +44,7 @@ internal object JournalSecretBox {
     @Synchronized
     private fun key(): SecretKey {
         cachedKey?.let { return it }
-        val store = KeyStore.getInstance(KEYSTORE).apply { load(null) }
+        val store = KeyStore.getInstance(KEYSTORE).apply { load(null as KeyStore.LoadStoreParameter?) }
         val existing = (store.getEntry(KEY_ALIAS, null) as? KeyStore.SecretKeyEntry)?.secretKey
         val key = existing ?: run {
             val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE)
