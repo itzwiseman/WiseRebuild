@@ -284,7 +284,7 @@ fun SettingsAboutCard(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Developer
+        // Licence line
         Text(
             text = stringResource(R.string.about_developer_name),
             style = MaterialTheme.typography.titleMedium,
@@ -340,7 +340,9 @@ fun SettingsAboutCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 36.dp)
+                    // Clear of the 28 dp GitHub mark at the start and the 18 dp link icon at the
+                    // end: 16 dp box padding + 28 dp icon + 2 dp gutter.
+                    .padding(horizontal = 46.dp)
                     .align(Alignment.Center),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
