@@ -1,0 +1,142 @@
+name: Latest APK
+
+# The one-step path: push to main, and a downloadable APK appears at a stable URL.
+# No secrets, no manual workflow dispatch, no release drafting.
+#
+#   https://github.com/<owner>/<repo>/releases/download/latest/WiseRebuild-latest.apk
+#
+# The build is debug-signed. It installs fine and it updates fine as long as the debug
+# keystore is the same one every run, which is why the keystore is cached below. If the
+# cache is ever evicted, the next APK is signed with a new key and Android will refuse to
+# update over the old one — uninstall once, then updates resume.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: latest-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and publish latest APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+
+      - name: Install Android SDK components
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      # Stable debug key so consecutive builds can update each other in place.
+      - name: Restore debug keystore
+        id: keystore-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: debug.keystore
+          key: wiserebuild-debug-keystore-v1
+
+      - name: Generate debug keystore if absent
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair \
+              -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Save debug keystore
+        if: steps.keystore-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: debug.keystore
+          key: wiserebuild-debug-keystore-v1
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Stage APK and checksum
+        run: |
+          set -euo pipefail
+          SRC=$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)
+          if [ -z "$SRC" ] || [ ! -f "$SRC" ]; then
+            echo "::error::No debug APK produced under app/build/outputs/apk/debug/."
+            exit 1
+          fi
+
+          OUT="${RUNNER_TEMP}/latest"
+          mkdir -p "$OUT"
+          cp "$SRC" "$OUT/WiseRebuild-latest.apk"
+
+          (
+            cd "$OUT"
+            sha256sum WiseRebuild-latest.apk > WiseRebuild-latest.apk.sha256
+            cat WiseRebuild-latest.apk.sha256
+          )
+
+          echo "APK_PATH=${OUT}/WiseRebuild-latest.apk" >> "$GITHUB_ENV"
+          echo "SHA_PATH=${OUT}/WiseRebuild-latest.apk.sha256" >> "$GITHUB_ENV"
+
+      - name: Verify APK signature
+        run: |
+          APKSIGNER="${ANDROID_HOME}/build-tools/36.0.0/apksigner"
+          if [ ! -x "$APKSIGNER" ]; then
+            APKSIGNER=$(find "${ANDROID_HOME}/build-tools" -name apksigner | sort -V | tail -n 1)
+          fi
+          "$APKSIGNER" verify --verbose --print-certs "$APK_PATH"
+
+      - name: Publish to rolling "latest" pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          NOTES="${RUNNER_TEMP}/notes.md"
+          cat <<EOF > "$NOTES"
+          Rolling build of main, debug-signed.
+
+          Commit: ${GITHUB_SHA}
+          Built: $(date -u '+%Y-%m-%d %H:%M UTC')
+
+          Download WiseRebuild-latest.apk below. Verify against the .sha256 if you like.
+          EOF
+
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest "$APK_PATH" "$SHA_PATH" --clobber
+            gh release edit latest --notes-file "$NOTES"
+          else
+            gh release create latest "$APK_PATH" "$SHA_PATH" \
+              --target "${GITHUB_SHA}" \
+              --title "Latest build" \
+              --notes-file "$NOTES" \
+              --prerelease
+          fi
