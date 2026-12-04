@@ -324,7 +324,7 @@
     <string name="about_developer_name">Open source · Apache 2.0</string>
     <string name="about_project_description">An independent Android project built around smarter archive handling.</string>
     <string name="about_support_title">Support Development</string>
-    <string name="about_support_subtitle">Star or contribute on GitHub</string>
+    <string name="about_support_subtitle">github.com/itzwiseman/WiseRebuild</string>
     <string name="about_support_cd">Support Development: open the project on GitHub</string>
     <string name="about_opens_in_browser_cd">Opens in browser</string>
     <string name="about_licenses_title">Open-source licenses</string>
