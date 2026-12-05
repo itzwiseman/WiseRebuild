@@ -896,10 +896,10 @@ class ExampleRobolectricTest {
         settingsPrefs.edit().clear().commit()
         historyPrefs.edit().clear().commit()
 
-        // 1. Fresh install defaults to System Default language and Oceanic Sky accent without marking onboarding complete
+        // 1. Fresh install defaults to System Default language and the Signal accent without marking onboarding complete
         val freshVm = RebuildViewModel(app)
         assertEquals(com.wiserebuild.app.model.AppLanguage.SYSTEM, freshVm.appLanguage.value)
-        assertEquals(AppAccentPalette.OCEAN, freshVm.accentPalette.value)
+        assertEquals(AppAccentPalette.SIGNAL, freshVm.accentPalette.value)
         assertEquals(false, freshVm.hasCompletedOnboarding.value)
 
         // 2. Persisting English language updates StateFlow, SharedPreferences, and wrapped Context configuration

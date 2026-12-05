@@ -259,6 +259,11 @@ object ArchiveSalvageEngine {
         try {
             while (true) {
                 if (!shouldContinue()) return null
+                // The last entry in a file has nothing behind it, so the buffer that fed it is
+                // fully consumed by the time its final block ends: needsInput() is true while
+                // finished() is also true. Asking for input first made the walk look past the
+                // declared compressed size and drop the entry. The end of the stream wins.
+                if (inflater.finished()) break
                 if (inflater.needsInput()) {
                     if (header.compressedSize > 0L && position >= header.dataStart + header.compressedSize) return null
                     val want = compressedBuffer.size
@@ -285,14 +290,12 @@ object ArchiveSalvageEngine {
                     if (producedTotal > MAX_ENTRY_BYTES) return null
                     continue
                 }
-                if (inflater.finished()) {
-                    bytesConsumed = inflater.bytesRead
-                    break
-                }
+                if (inflater.finished()) break
                 if (inflater.needsDictionary()) return null
                 if (inflater.needsInput()) continue
                 return null
             }
+            bytesConsumed = inflater.bytesRead
         } catch (_: Exception) {
             return null
         } finally {
