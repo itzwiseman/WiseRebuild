@@ -16,6 +16,10 @@ What changed for the person using the app. Internal work is not listed here — 
   head is visible between whole-entry updates.
 - In rebuild mode the progress card now shows the archive **draining**: the bytes still on disk
   against the bytes it started with, live.
+- **Rescue** on a broken archive. When a ZIP will not open because its central directory is
+  damaged or truncated, the error card offers to rebuild it from the local file headers — every
+  entry is re-read, checked against its own CRC, and written to a fresh ZIP. The damaged file is
+  only ever read. Encrypted and unverifiable entries are counted and skipped rather than copied.
 
 ### Changed
 - Display type is now Sora, bundled with the app, used for every title and heading; body copy

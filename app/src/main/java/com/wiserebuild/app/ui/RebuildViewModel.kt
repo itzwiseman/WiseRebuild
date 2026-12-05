@@ -1489,6 +1489,7 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
                     file.name,
                     detail
                 )
+                _salvageCandidate.value = file
                 val matchingPending = _pendingResumeStates.value.firstOrNull {
                     it.archivePath == file.absolutePath || it.archiveName == file.name
                 }
@@ -1538,6 +1539,7 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         }
         _selectedArchiveFile.value = null
         _selectedSafUri.value = uri
+        _salvageCandidate.value = null
         selectJob = viewModelScope.launch {
             try {
                 // When direct filesystem access is permitted (e.g., optional All Files Access granted)
