@@ -3,7 +3,7 @@
 What changed for the person using the app. Internal work is not listed here — for that, see
 [Git commits](https://github.com/itzwiseman/WiseRebuild/commits/main).
 
-## Unreleased
+## 1.1.0 — 2026-12-05
 
 ### Changed
 - New look: warm neutral surfaces, rounder cards, heavier titles — the Xiaomi HyperOS
