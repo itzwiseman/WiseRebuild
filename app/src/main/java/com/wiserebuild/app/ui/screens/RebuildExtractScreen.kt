@@ -169,6 +169,8 @@ import com.wiserebuild.app.model.VerificationStatus
 import com.wiserebuild.app.ui.CompletedExtractionTarget
 import com.wiserebuild.app.ui.RebuildViewModel
 import com.wiserebuild.app.ui.ScreenTab
+import com.wiserebuild.app.ui.components.ArchiveByteTape
+import com.wiserebuild.app.ui.components.ArchiveDrainStrip
 import com.wiserebuild.app.ui.components.ArchivePreviewerDialog
 import com.wiserebuild.app.ui.components.ExpressiveBentoTile
 import com.wiserebuild.app.ui.components.ExpressiveCleanHeader
@@ -179,7 +181,6 @@ import com.wiserebuild.app.ui.components.ExpressiveMorphButton
 import com.wiserebuild.app.ui.components.ExpressiveMotion
 import com.wiserebuild.app.ui.components.ExpressiveSectionHeader
 import com.wiserebuild.app.ui.components.ExpressiveShapes
-import com.wiserebuild.app.ui.components.ExpressiveWaveProgressIndicator
 import com.wiserebuild.app.ui.components.FileViewerDialog
 import com.wiserebuild.app.ui.components.HapticUtil
 import com.wiserebuild.app.ui.components.JournalTerminal
@@ -3478,12 +3479,10 @@ private fun LiveExtractionHudCard(
                 )
             }
             Spacer(modifier = Modifier.height(6.dp))
-            ExpressiveWaveProgressIndicator(
+            ArchiveByteTape(
                 progress = progress.overallProgressFraction,
                 activeColor = primary,
                 trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                isWaveAnimated = !isPausedOrPausing,
-                height = 14.dp,
                 modifier = Modifier.testTag("in_app_overall_progress_bar")
             )
 
@@ -3504,6 +3503,28 @@ private fun LiveExtractionHudCard(
                 )
             } else {
                 progress.bytesReclaimed
+            }
+
+            if (isRebuildMode && progress.originalArchiveBytes > 0L) {
+                Spacer(modifier = Modifier.height(10.dp))
+                ArchiveDrainStrip(
+                    originalBytes = progress.originalArchiveBytes,
+                    currentBytes = effectiveDiskBytes,
+                    activeColor = primary,
+                    trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    modifier = Modifier.testTag("archive_drain_strip")
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(
+                        R.string.extract_hud_drain_format,
+                        StorageHelper.formatBytes(progress.originalArchiveBytes),
+                        StorageHelper.formatBytes(effectiveDiskBytes)
+                    ),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
 
             Row(

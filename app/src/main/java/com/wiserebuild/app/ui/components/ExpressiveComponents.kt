@@ -562,3 +562,106 @@ fun ExpressiveWaveProgressIndicator(
         }
     }
 }
+
+/**
+ * Segmented byte tape: the archive's progress as a row of cells rather than one smooth pill.
+ *
+ * The cell boundary is the point. A smooth bar tells you roughly how far along extraction is;
+ * a tape tells you where the head sits, the way a magnetic tape does, and the partial cell
+ * keeps the head visible between whole-entry updates. Forty cells keeps the gaps legible on a
+ * 360 dp screen and lets one cell stand for a predictable slice of the run.
+ */
+@Composable
+fun ArchiveByteTape(
+    progress: Float,
+    modifier: Modifier = Modifier,
+    activeColor: Color = MaterialTheme.colorScheme.primary,
+    trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    segmentCount: Int = 40,
+    height: Dp = 16.dp
+) {
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress.coerceIn(0f, 1f),
+        animationSpec = ExpressiveMotion.ProgressSpring,
+        label = "byte_tape"
+    )
+
+    Canvas(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(height)
+    ) {
+        val gap = 2.dp.toPx()
+        val segmentWidth = ((size.width - gap * (segmentCount - 1)) / segmentCount).coerceAtLeast(1f)
+        val corner = CornerRadius(2.dp.toPx(), 2.dp.toPx())
+        val head = animatedProgress * segmentCount
+
+        repeat(segmentCount) { index ->
+            val left = index * (segmentWidth + gap)
+            drawRoundRect(
+                color = trackColor,
+                topLeft = Offset(left, 0f),
+                size = Size(segmentWidth, size.height),
+                cornerRadius = corner
+            )
+            val fill = (head - index).coerceIn(0f, 1f)
+            if (fill > 0.001f) {
+                drawRoundRect(
+                    color = activeColor,
+                    topLeft = Offset(left, 0f),
+                    size = Size(segmentWidth * fill, size.height),
+                    cornerRadius = corner
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The archive shrinking as it is consumed. Track is the size on disk when extraction began;
+ * the filled portion is what is still there. The bar only shortens in in-place mode, which is
+ * exactly the thing worth watching.
+ */
+@Composable
+fun ArchiveDrainStrip(
+    originalBytes: Long,
+    currentBytes: Long,
+    modifier: Modifier = Modifier,
+    activeColor: Color = MaterialTheme.colorScheme.primary,
+    trackColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    height: Dp = 8.dp
+) {
+    val fraction = if (originalBytes > 0L) {
+        (currentBytes.toFloat() / originalBytes.toFloat()).coerceIn(0f, 1f)
+    } else {
+        1f
+    }
+    val animatedFraction by animateFloatAsState(
+        targetValue = fraction,
+        animationSpec = ExpressiveMotion.ProgressSpring,
+        label = "archive_drain"
+    )
+
+    Canvas(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(height)
+            .clip(CircleShape)
+    ) {
+        drawRoundRect(
+            color = trackColor,
+            topLeft = Offset.Zero,
+            size = Size(size.width, size.height),
+            cornerRadius = CornerRadius(size.height / 2f, size.height / 2f)
+        )
+        val remaining = (size.width * animatedFraction).coerceIn(0f, size.width)
+        if (remaining > 1f) {
+            drawRoundRect(
+                color = activeColor,
+                topLeft = Offset.Zero,
+                size = Size(remaining, size.height),
+                cornerRadius = CornerRadius(size.height / 2f, size.height / 2f)
+            )
+        }
+    }
+}

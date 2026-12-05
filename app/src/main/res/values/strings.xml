@@ -444,6 +444,7 @@
     <string name="extract_hud_prefix_active">ACTIVE</string>
     <string name="extract_hud_preparing">Preparing...</string>
     <string name="extract_hud_freed_format">+%1$s freed</string>
+    <string name="extract_hud_drain_format">Archive %1$s → %2$s on disk</string>
     <string name="extract_hud_crc_ok">CRC32 OK</string>
     <string name="extract_hud_crc_err">CRC ERR</string>
     <string name="extract_completed_title">Unpack Complete</string>
