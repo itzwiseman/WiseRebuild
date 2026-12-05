@@ -171,7 +171,7 @@ fun SettingsScreen(
                 )
             )
         } else {
-            if (isDark) Color(0xFF0A84FF) else Color(0xFF007AFF)
+            if (isDark) Color(0xFF4C8DFF) else Color(0xFF3482FF)
         }
     }
 
@@ -1266,11 +1266,11 @@ private fun swatchColorFor(
     dynamicPrimary: Color
 ): Color = when (palette) {
     AppAccentPalette.DYNAMIC -> dynamicPrimary
-    AppAccentPalette.EMERALD -> if (isDark) Color(0xFF30D158) else Color(0xFF34C759)
-    AppAccentPalette.OCEAN -> if (isDark) Color(0xFF0A84FF) else Color(0xFF007AFF)
-    AppAccentPalette.VIOLET -> if (isDark) Color(0xFF5E5CE6) else Color(0xFF5856D6)
-    AppAccentPalette.CORAL -> if (isDark) Color(0xFFFF375F) else Color(0xFFFF2D55)
-    AppAccentPalette.AMBER -> if (isDark) Color(0xFFFF9F0A) else Color(0xFFFF9500)
+    AppAccentPalette.EMERALD -> if (isDark) Color(0xFF34C77B) else Color(0xFF00B96B)
+    AppAccentPalette.OCEAN -> if (isDark) Color(0xFF4C8DFF) else Color(0xFF3482FF)
+    AppAccentPalette.VIOLET -> if (isDark) Color(0xFF7B7BFF) else Color(0xFF5B5BD6)
+    AppAccentPalette.CORAL -> if (isDark) Color(0xFFFF6482) else Color(0xFFFF4D6A)
+    AppAccentPalette.AMBER -> if (isDark) Color(0xFFFFA033) else Color(0xFFFF8A00)
 }
 
 @Composable

@@ -35,17 +35,17 @@ import com.wiserebuild.app.model.AppLanguage
 import com.wiserebuild.app.model.AppThemeMode
 
 /**
- * Shape scale — Apple's corner vocabulary.
+ * Shape scale — Miuix corner vocabulary.
  *
- * iOS is not uniformly round: small controls sit at 10 dp, grouped list cells at 12 dp,
- * cards and sheets at 16–28 dp, and anything taller than it is wide becomes a capsule.
- * These five steps cover all of it.
+ * HyperOS is rounder than the platform default and rounder than Material You: fields and chips
+ * sit at 14 dp, cards at 20 dp, sheets at 28 dp, and only true capsules stay pill-shaped. The
+ * five steps here cover every control in the app.
  */
 val BenchShapes = Shapes(
-    extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
     extraLarge = RoundedCornerShape(28.dp)
 )
 
@@ -61,28 +61,28 @@ private data class Accent(
 )
 
 private fun accentFor(palette: AppAccentPalette): Accent = when (palette) {
-    // System Blue — the default tint.
+    // Hyper Blue — the default tint.
     AppAccentPalette.OCEAN,
     AppAccentPalette.DYNAMIC -> Accent(
         darkPrimary = IOSBlueDark,
         darkOnPrimary = Color(0xFFFFFFFF),
-        darkContainer = Color(0xFF0A2540),
-        darkOnContainer = Color(0xFFD6E9FF),
+        darkContainer = Color(0xFF10233F),
+        darkOnContainer = Color(0xFFD8E6FF),
         lightPrimary = IOSBlueLight,
-        lightContainer = Color(0xFFD6E9FF),
-        lightOnContainer = Color(0xFF00305C)
+        lightContainer = Color(0xFFD8E6FF),
+        lightOnContainer = Color(0xFF00224D)
     )
-    // System Green.
+    // Mint green.
     AppAccentPalette.EMERALD -> Accent(
         darkPrimary = IOSGreenDark,
         darkOnPrimary = Color(0xFF00210D),
-        darkContainer = Color(0xFF0E3B1C),
-        darkOnContainer = Color(0xFFD3F9DF),
+        darkContainer = Color(0xFF0E3B25),
+        darkOnContainer = Color(0xFFD3F9E4),
         lightPrimary = IOSGreenLight,
-        lightContainer = Color(0xFFD3F9DF),
+        lightContainer = Color(0xFFD3F9E4),
         lightOnContainer = Color(0xFF00210D)
     )
-    // System Indigo.
+    // Violet.
     AppAccentPalette.VIOLET -> Accent(
         darkPrimary = IOSIndigoDark,
         darkOnPrimary = Color(0xFFFFFFFF),
@@ -92,17 +92,17 @@ private fun accentFor(palette: AppAccentPalette): Accent = when (palette) {
         lightContainer = Color(0xFFE0DFFF),
         lightOnContainer = Color(0xFF1B1A4B)
     )
-    // System Pink.
+    // Rose.
     AppAccentPalette.CORAL -> Accent(
         darkPrimary = IOSPinkDark,
         darkOnPrimary = Color(0xFFFFFFFF),
-        darkContainer = Color(0xFF4A0D1C),
+        darkContainer = Color(0xFF4A1220),
         darkOnContainer = Color(0xFFFFD9E0),
         lightPrimary = IOSPinkLight,
         lightContainer = Color(0xFFFFD9E0),
         lightOnContainer = Color(0xFF4A0D1C)
     )
-    // System Orange.
+    // Amber.
     AppAccentPalette.AMBER -> Accent(
         darkPrimary = IOSOrangeDark,
         darkOnPrimary = Color(0xFF2B1600),
@@ -129,17 +129,17 @@ private fun buildDarkScheme(accent: Accent): ColorScheme {
         onTertiary = Color(0xFF2B1600),
         tertiaryContainer = Color(0xFF3E2A08),
         onTertiaryContainer = Color(0xFFFFE8C2),
-        background = IOSBackgroundDark,
+        background = MiuixBackgroundDark,
         onBackground = IOSLabelDark,
-        surface = IOSBackgroundSecondaryDark,
+        surface = MiuixSurfaceDark,
         onSurface = IOSLabelDark,
-        surfaceVariant = IOSBackgroundTertiaryDark,
+        surfaceVariant = MiuixSurfaceRaisedDark,
         onSurfaceVariant = IOSLabelTertiaryDark,
-        surfaceContainerLowest = IOSBackgroundDark,
-        surfaceContainerLow = IOSBackgroundSecondaryDark,
-        surfaceContainer = IOSBackgroundSecondaryDark,
-        surfaceContainerHigh = IOSBackgroundTertiaryDark,
-        surfaceContainerHighest = IOSBackgroundElevatedDark,
+        surfaceContainerLowest = Color(0xFF0A0A0A),
+        surfaceContainerLow = MiuixSurfaceDark,
+        surfaceContainer = MiuixSurfaceRaisedDark,
+        surfaceContainerHigh = MiuixSurfaceHighDark,
+        surfaceContainerHighest = MiuixSurfaceHighestDark,
         surfaceTint = primary,
         outline = IOSSeparatorDark,
         outlineVariant = IOSSeparatorSoftDark,
@@ -168,17 +168,17 @@ private fun buildLightScheme(accent: Accent): ColorScheme {
         onTertiary = Color(0xFFFFFFFF),
         tertiaryContainer = Color(0xFFFFE8C2),
         onTertiaryContainer = Color(0xFF2B1600),
-        background = IOSBackgroundSecondaryLight,
+        background = MiuixBackgroundLight,
         onBackground = IOSLabelLight,
-        surface = IOSBackgroundLight,
+        surface = MiuixSurfaceLight,
         onSurface = IOSLabelLight,
-        surfaceVariant = IOSBackgroundSecondaryLight,
+        surfaceVariant = MiuixSurfaceRaisedLight,
         onSurfaceVariant = IOSLabelTertiaryLight,
-        surfaceContainerLowest = IOSBackgroundLight,
-        surfaceContainerLow = IOSBackgroundSecondaryLight,
-        surfaceContainer = IOSBackgroundSecondaryLight,
-        surfaceContainerHigh = Color(0xFFE5E5EA),
-        surfaceContainerHighest = Color(0xFFD1D1D6),
+        surfaceContainerLowest = MiuixSurfaceLight,
+        surfaceContainerLow = MiuixSurfaceLight,
+        surfaceContainer = MiuixSurfaceRaisedLight,
+        surfaceContainerHigh = MiuixSurfaceHighLight,
+        surfaceContainerHighest = MiuixSurfaceHighestLight,
         surfaceTint = primary,
         outline = IOSSeparatorLight,
         outlineVariant = IOSSeparatorSoftLight,
@@ -259,18 +259,18 @@ fun WiseRebuildTheme(
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
         if (useDynamic) {
-            // Material You supplies the tint; the surfaces are pinned back to the system
-            // greys so the sheet structure survives whatever wallpaper the user picked.
+            // Material You supplies the tint; the surfaces are pinned back to the Miuix greys
+            // so the card-on-ground structure survives whatever wallpaper the user picked.
             if (isDark) {
                 val dyn = dynamicDarkColorScheme(context)
                 dyn.copy(
-                    background = IOSBackgroundDark,
-                    surface = IOSBackgroundSecondaryDark,
-                    surfaceContainerLowest = IOSBackgroundDark,
-                    surfaceContainerLow = IOSBackgroundSecondaryDark,
-                    surfaceContainer = IOSBackgroundSecondaryDark,
-                    surfaceContainerHigh = IOSBackgroundTertiaryDark,
-                    surfaceContainerHighest = IOSBackgroundElevatedDark,
+                    background = MiuixBackgroundDark,
+                    surface = MiuixSurfaceDark,
+                    surfaceContainerLowest = Color(0xFF0A0A0A),
+                    surfaceContainerLow = MiuixSurfaceDark,
+                    surfaceContainer = MiuixSurfaceRaisedDark,
+                    surfaceContainerHigh = MiuixSurfaceHighDark,
+                    surfaceContainerHighest = MiuixSurfaceHighestDark,
                     onBackground = IOSLabelDark,
                     onSurface = IOSLabelDark,
                     onSurfaceVariant = IOSLabelTertiaryDark,
@@ -280,13 +280,13 @@ fun WiseRebuildTheme(
             } else {
                 val dyn = dynamicLightColorScheme(context)
                 dyn.copy(
-                    background = IOSBackgroundSecondaryLight,
-                    surface = IOSBackgroundLight,
-                    surfaceContainerLowest = IOSBackgroundLight,
-                    surfaceContainerLow = IOSBackgroundSecondaryLight,
-                    surfaceContainer = IOSBackgroundSecondaryLight,
-                    surfaceContainerHigh = Color(0xFFE5E5EA),
-                    surfaceContainerHighest = Color(0xFFD1D1D6),
+                    background = MiuixBackgroundLight,
+                    surface = MiuixSurfaceLight,
+                    surfaceContainerLowest = MiuixSurfaceLight,
+                    surfaceContainerLow = MiuixSurfaceLight,
+                    surfaceContainer = MiuixSurfaceRaisedLight,
+                    surfaceContainerHigh = MiuixSurfaceHighLight,
+                    surfaceContainerHighest = MiuixSurfaceHighestLight,
                     onBackground = IOSLabelLight,
                     onSurface = IOSLabelLight,
                     onSurfaceVariant = IOSLabelTertiaryLight,

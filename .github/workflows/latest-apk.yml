@@ -2,18 +2,17 @@ name: Build APK
 
 # Push to main and a downloadable APK appears, with no secrets and no manual dispatch.
 #
-# Two URLs, both stable:
+# One stable URL, always current:
 #
-#   newest build, always current:
-#   https://github.com/<owner>/<repo>/releases/latest/download/WiseRebuild-latest.apk
+#   https://github.com/<owner>/<repo>/releases/download/debug/WiseRebuild-latest.apk
 #
-#   any specific build, immutable:
-#   https://github.com/<owner>/<repo>/releases/download/v1.0.<run>/WiseRebuild-latest.apk
+# This workflow owns exactly one GitHub Release, on the tag `debug`, and overwrites its assets
+# on every push. That keeps the releases page to two entries — the signed official release and
+# this one — instead of a growing list of builds nobody should be choosing between.
 #
-# Each build publishes a *versioned* release rather than reusing a rolling tag. That is what
-# makes the in-app updater work: it calls /releases/latest (which ignores pre-releases),
-# parses the tag as a version, and only offers an update when that version is numerically
-# higher than the installed one. A rolling `latest` tag parses as 0 and would never trigger.
+# The `debug` release is flagged **pre-release**. That matters twice over: `/releases/latest`
+# keeps resolving to the signed official release, and the in-app updater (which ignores
+# pre-releases) never offers a debug build to someone running a stable install.
 #
 # The build is debug-signed. It installs and updates fine as long as the debug keystore is
 # the same every run, which is why the keystore is cached below. If the cache is evicted, the
@@ -32,10 +31,6 @@ permissions:
 concurrency:
   group: build-apk
   cancel-in-progress: true
-
-env:
-  # Releases older than this are pruned after each successful publish.
-  KEEP_RELEASES: 5
 
 jobs:
   build:
@@ -139,16 +134,23 @@ jobs:
           fi
           "$APKSIGNER" verify --verbose --print-certs "$APK_PATH"
 
-      - name: Publish versioned release
+      - name: Point the debug tag at this commit
+        run: |
+          set -euo pipefail
+          git tag -f debug "${GITHUB_SHA}"
+          git push --force origin refs/tags/debug
+
+      - name: Publish development pre-release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
 
-          TAG="v${VERSION}"
+          TAG="debug"
           NOTES="${RUNNER_TEMP}/notes.md"
           cat <<EOF > "$NOTES"
-          Debug-signed build of \`main\`.
+          Development build of \`main\`, rebuilt on every push. **Debug-signed** — treat it as a
+          preview, not as the release you keep.
 
           | | |
           |---|---|
@@ -156,32 +158,24 @@ jobs:
           | Commit | \`${GITHUB_SHA}\` |
           | Built | $(date -u '+%Y-%m-%d %H:%M UTC') |
 
-          **Newest build, stable URL:**
-          https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/WiseRebuild-latest.apk
-
+          Download: \`WiseRebuild-latest.apk\` below.
           Verify against \`WiseRebuild-latest.apk.sha256\` if you like.
+
+          Stable, signed builds live at
+          https://github.com/${GITHUB_REPOSITORY}/releases/latest
           EOF
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            # Re-run of the same build number: replace the assets in place.
+            # The development release is a single rolling entry: assets replaced in place.
             gh release upload "$TAG" "$APK_PATH" "$SHA_PATH" --clobber
-            gh release edit "$TAG" --notes-file "$NOTES"
+            gh release edit "$TAG" \
+              --title "Wise Rebuild ${VERSION} (development)" \
+              --notes-file "$NOTES" \
+              --prerelease
           else
             gh release create "$TAG" "$APK_PATH" "$SHA_PATH" \
               --target "${GITHUB_SHA}" \
-              --title "Wise Rebuild ${VERSION}" \
-              --notes-file "$NOTES"
+              --title "Wise Rebuild ${VERSION} (development)" \
+              --notes-file "$NOTES" \
+              --prerelease
           fi
-
-      - name: Prune old releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh release list --limit 100 --json tagName --jq '.[].tagName' \
-            | tail -n +$((KEEP_RELEASES + 1)) \
-            | while read -r old; do
-                [ -n "$old" ] || continue
-                echo "pruning $old"
-                gh release delete "$old" --yes --cleanup-tag || true
-              done

@@ -91,16 +91,16 @@
     <string name="theme_mode_system">System</string>
     <string name="accent_dynamic_label">Dynamic (Wallpaper)</string>
     <string name="accent_dynamic_subtitle">Material You</string>
-    <string name="accent_emerald_label">System Green</string>
-    <string name="accent_emerald_subtitle">Apple green</string>
-    <string name="accent_ocean_label">System Blue</string>
-    <string name="accent_ocean_subtitle">Default iOS tint</string>
+    <string name="accent_emerald_label">Green</string>
+    <string name="accent_emerald_subtitle">Signature green</string>
+    <string name="accent_ocean_label">Blue</string>
+    <string name="accent_ocean_subtitle">Default tint</string>
     <string name="accent_violet_label">Indigo</string>
-    <string name="accent_violet_subtitle">Deep system indigo</string>
+    <string name="accent_violet_subtitle">Deep indigo</string>
     <string name="accent_coral_label">Pink</string>
-    <string name="accent_coral_subtitle">System pink</string>
+    <string name="accent_coral_subtitle">Vivid pink</string>
     <string name="accent_amber_label">Orange</string>
-    <string name="accent_amber_subtitle">System orange</string>
+    <string name="accent_amber_subtitle">Warm orange</string>
 
     <!-- Bottom Dock & Navigation -->
     <string name="nav_unpack">Unpack</string>

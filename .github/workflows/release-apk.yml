@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       version_tag:
-        description: 'Release version tag (must start with v and match versionName in app/build.gradle.kts, e.g., v1.0)'
+        description: 'Release version tag (must start with v and match versionName in app/build.gradle.kts, e.g., v1.0.0)'
         required: true
         type: string
-        default: 'v1.0'
+        default: 'v1.0.0'
       prerelease:
         description: 'Mark draft release as a pre-release'
         required: false
@@ -90,8 +90,10 @@ jobs:
           echo "VERSION_TAG=${INPUT_TAG}" >> "$GITHUB_ENV"
           echo "VERSION_NAME=${GRADLE_VERSION_NAME}" >> "$GITHUB_ENV"
           echo "VERSION_CODE=${GRADLE_VERSION_CODE}" >> "$GITHUB_ENV"
-          echo "APK_FILENAME=WiseRebuild-${INPUT_TAG}.apk" >> "$GITHUB_ENV"
-          echo "SHA256_FILENAME=WiseRebuild-${INPUT_TAG}.apk.sha256" >> "$GITHUB_ENV"
+          # The asset name is deliberately stable: /releases/latest/download/WiseRebuild-latest.apk
+          # then resolves to the newest signed build without users having to know the version.
+          echo "APK_FILENAME=WiseRebuild-latest.apk" >> "$GITHUB_ENV"
+          echo "SHA256_FILENAME=WiseRebuild-latest.apk.sha256" >> "$GITHUB_ENV"
 
       - name: Set up Java 17
         uses: actions/setup-java@v5

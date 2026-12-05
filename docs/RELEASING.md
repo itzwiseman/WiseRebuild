@@ -4,6 +4,19 @@ This guide walks the repository maintainer through generating a permanent Androi
 
 ---
 
+## 0. How the two release channels work
+
+There are exactly two things a user can download, and they are deliberately different:
+
+| Channel | Workflow | GitHub flag | URL |
+| :--- | :--- | :--- | :--- |
+| Development build | `latest-apk.yml` (every push) | pre-release | `/releases/tag/debug` |
+| Official release | `release-apk.yml` (manual) | latest | `/releases/latest` |
+
+A pre-release never becomes `latest`, so the rolling `debug` entry can be replaced on every push without ever being offered to a user as the stable download. The in-app updater also ignores pre-releases, which means a stable install is never offered a debug build. Keep this split: if a debug build is ever published without `--prerelease`, `/releases/latest` starts pointing at an unsigned-for-release APK and users get a version they cannot update over.
+
+---
+
 ## 1. Critical Signing Key Warning
 
 > **IMPORTANT — Keep Your Release Keystore Permanent and Backed Up:**
@@ -117,16 +130,16 @@ defaultConfig {
     minSdk = 24
     targetSdk = 36
     versionCode = 1
-    versionName = "1.0"
+    versionName = "1.0.0"
 }
 ```
 
 For each new release:
 1. Increment `versionCode` by at least `+1` (must always be a strictly increasing integer so Android permits upgrading over older installations).
-2. Update `versionName` (for example, `"1.0"` for `v1.0`, `"1.1"` for `v1.1`).
+2. Update `versionName` (for example, `"1.0.0"` for `v1.0.0`, `"1.1.0"` for `v1.1.0`).
 3. Commit and push the version bump to `main`.
 
-> **Note:** The release workflow automatically checks that the `version_tag` input (such as `v1.0`) matches `versionName` (`"1.0"`) in `app/build.gradle.kts` and fails early if they do not match or if the tag/release already exists.
+> **Note:** The release workflow automatically checks that the `version_tag` input (such as `v1.0.0`) matches `versionName` (`"1.0.0"`) in `app/build.gradle.kts` and fails early if they do not match or if the tag/release already exists.
 
 ---
 
@@ -134,7 +147,7 @@ For each new release:
 
 1. Open the repository on GitHub and go to **Actions → Release Signed WiseRebuild APK**.
 2. Click **Run workflow** on the `main` branch.
-3. Enter the **Release version tag** (for example, `v1.0`).
+3. Enter the **Release version tag** (for example, `v1.0.0`).
 4. Leave **Mark draft release as a pre-release** unchecked for stable releases (or check it for beta/RC builds).
 5. Click **Run workflow**.
 
@@ -142,10 +155,10 @@ What the workflow does automatically:
 - Validates that all four signing secrets are present and non-empty.
 - Verifies that `version_tag` matches `versionName` in `app/build.gradle.kts` and does not overwrite an existing Git tag or GitHub Release.
 - Decodes `ANDROID_KEYSTORE_BASE64` into temporary runner storage (`$RUNNER_TEMP`), builds and signs the release APK via `./gradlew :app:assembleRelease --stacktrace`, and deletes the temporary keystore in an `always()` cleanup step.
-- Renames the signed APK to `WiseRebuild-<version_tag>.apk` (e.g., `WiseRebuild-v1.0.apk`).
+- Renames the signed APK to `WiseRebuild-latest.apk` so the download URL stays stable across versions.
 - Verifies the cryptographic APK signature (`v1`/`v2`/`v3`) using Android SDK `apksigner verify --verbose --print-certs`.
-- Generates `WiseRebuild-<version_tag>.apk.sha256`.
-- Uploads both files as workflow artifacts and creates a **Draft GitHub Release** containing `WiseRebuild-<version_tag>.apk` and `WiseRebuild-<version_tag>.apk.sha256`.
+- Generates `WiseRebuild-latest.apk.sha256`.
+- Uploads both files as workflow artifacts and creates a **Draft GitHub Release** containing `WiseRebuild-latest.apk` and `WiseRebuild-latest.apk.sha256`.
 
 ---
 
@@ -154,20 +167,20 @@ What the workflow does automatically:
 Before publishing the draft release to users:
 
 1. Open the draft release under **GitHub → Releases** (or download the `WiseRebuild-Release-<version_tag>` workflow artifact).
-2. Download both `WiseRebuild-v1.0.apk` and `WiseRebuild-v1.0.apk.sha256`.
+2. Download both `WiseRebuild-latest.apk` and `WiseRebuild-latest.apk.sha256`.
 3. Verify the SHA-256 checksum:
    - **Windows PowerShell:**
      ```powershell
-     Get-FileHash .\WiseRebuild-v1.0.apk -Algorithm SHA256
-     Get-Content .\WiseRebuild-v1.0.apk.sha256
+     Get-FileHash .\WiseRebuild-latest.apk -Algorithm SHA256
+     Get-Content .\WiseRebuild-latest.apk.sha256
      ```
    - **Linux / macOS:**
      ```bash
-     sha256sum --check WiseRebuild-v1.0.apk.sha256
+     sha256sum --check WiseRebuild-latest.apk.sha256
      ```
 4. Verify the signing certificate with `apksigner`:
    ```bash
-   apksigner verify --verbose --print-certs WiseRebuild-v1.0.apk
+   apksigner verify --verbose --print-certs WiseRebuild-latest.apk
    ```
    Confirm that the printed `Signer #1 certificate SHA-256 digest` matches your permanent release keystore fingerprint.
 
@@ -175,14 +188,14 @@ Before publishing the draft release to users:
 
 ## 8. Install and Test on a Real Android Device
 
-1. Copy `WiseRebuild-v1.0.apk` to a physical Android device (or install via `adb install -r WiseRebuild-v1.0.apk`).
+1. Copy `WiseRebuild-latest.apk` to a physical Android device (or install via `adb install -r WiseRebuild-latest.apk`).
 2. If a previous signed release is already installed, verify that the new APK installs cleanly as an **in-place update** without requiring uninstall.
 3. Smoke-test core flows:
    - First-launch onboarding and theme selection
    - Persistent folder permission grant in Settings
    - Standard Mode and Rebuild Mode extraction on a sample `.zip` archive
    - Pack Studio archive creation
-   - About section links (GitHub, Email, Telegram, Ko-fi, Open-source licenses)
+   - About section GitHub link and Open-source licenses
 
 ---
 
@@ -192,6 +205,6 @@ Once you have verified the APK on a real device:
 
 1. Go to **https://github.com/itzwiseman/WiseRebuild/releases**.
 2. Click **Edit** on the draft release (`WiseRebuild v1.0`).
-3. Review the release title, release notes, and attached assets (`WiseRebuild-v1.0.apk` and `WiseRebuild-v1.0.apk.sha256`).
+3. Review the release title, release notes, and attached assets (`WiseRebuild-latest.apk` and `WiseRebuild-latest.apk.sha256`).
 4. Click **Publish release**.
-5. Once published, GitHub automatically creates the tag (`v1.0`) and makes the signed APK available at the official download link referenced in `README.md`.
+5. Once published, GitHub creates the tag (`v1.0`) and, because the release is not marked pre-release, moves `latest` to it — so `https://github.com/itzwiseman/WiseRebuild/releases/latest/download/WiseRebuild-latest.apk` serves this build.

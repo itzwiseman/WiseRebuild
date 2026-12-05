@@ -1,144 +1,91 @@
 # Wise Rebuild
 
-An Android archive extractor built around **in-place extraction** — the archive is consumed
-as it unpacks, so peak storage is closer to the largest single entry than to the whole
+An Android archive extractor that unpacks an archive **in place** — it consumes the archive as
+it extracts, so you need room for the files, not for the files *and* the archive.
+
+If your phone has 2 GB free and you want to open a 1 GB ZIP holding 3 GB of photos, the
+ordinary answer is "not enough space." Wise Rebuild works backwards through the file, writes
+each entry out, verifies it, and only then trims the part of the archive it has already
+consumed. Peak storage ends up near the size of the largest single file instead of the whole
 archive.
 
-[![Build APK](https://github.com/itzwiseman/WiseRebuild/actions/workflows/latest-apk.yml/badge.svg)](https://github.com/itzwiseman/WiseRebuild/actions/workflows/latest-apk.yml)
-[![Latest APK](https://img.shields.io/github/v/release/itzwiseman/WiseRebuild?label=APK&sort=semver)](https://github.com/itzwiseman/WiseRebuild/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/itzwiseman/WiseRebuild?label=release&sort=semver)](https://github.com/itzwiseman/WiseRebuild/releases/latest)
+[![Build](https://github.com/itzwiseman/WiseRebuild/actions/workflows/latest-apk.yml/badge.svg)](https://github.com/itzwiseman/WiseRebuild/actions/workflows/latest-apk.yml)
 
 ## Install
 
-Download the newest build and open it on the phone:
+- **Release build** — [download the latest release](https://github.com/itzwiseman/WiseRebuild/releases/latest).
+- **Development build** — [the pre-release](https://github.com/itzwiseman/WiseRebuild/releases/tag/debug)
+  is rebuilt from `main` on every push. Newer, occasionally rougher.
 
-```
-https://github.com/itzwiseman/WiseRebuild/releases/latest/download/WiseRebuild-latest.apk
-```
+Android 7.0 (API 24) or newer. Release builds are signed with a stable key, so they update in
+place. Development builds are debug-signed — newer, occasionally rougher, and they will not
+install over a release build without uninstalling once. Pick one channel and stay on it.
 
-That URL never changes — it always resolves to the latest release. Requires Android 7.0
-(API 24) or newer. The build is debug-signed, so it installs over earlier builds of itself
-but not over a differently-signed copy; uninstall once if you switch sources.
+## What it does
 
-Wise Rebuild is inspired by the progressive in-place extraction concept demonstrated by
-[HatchZip](https://github.com/Fabiannez/HatchZip) by xevrion. It is an independent Android
-implementation — the idea is shared, the code and the interface are its own.
+**Extract without doubling your storage.** Rebuild mode chews the archive from the end and
+frees the space as it goes. A 4 GB archive of 6 GB of files fits in a phone that could never
+hold both.
 
----
+**Survive a crash mid-extract.** Every completed file is logged with its CRC32 before the
+archive is trimmed, and the journal is flushed to disk first. Kill the app, lose power, run out
+of battery — reopening it resumes from the last verified entry instead of starting over or
+leaving you with a half-written folder.
 
-## Design language — iOS system sheet
+**Know before you start.** The planner reads the archive, works out what the extraction will
+cost, and tells you whether rebuild mode is safe on the free space you actually have.
 
-| | |
-|---|---|
-| Ground | true black / `#F2F2F7` grouped, flat |
-| Accent | the iOS system tints — blue, green, indigo, pink, orange |
-| Corners | 10 / 12 / 16 / 20 / 28 dp, squircle icons |
-| Type | Apple's text scale (34 / 28 / 22 / 20 / 17 / 15 / 13 / 11) |
-| Navigation | 49 dp tab bar, translucent material, tint-only selection |
-| Motion | critically damped springs, `FastOutSlowIn` |
+**Standard extraction when the archive matters.** Not every job should destroy its source.
+Standard mode leaves the archive untouched and behaves the way you expect.
 
-Every corner radius in the app now comes from one scale (`ExpressiveShapes` and
-`BenchShapes`), so changing the house style is a two-file edit rather than a hunt.
-
-Colour is split into paired light and dark roles rather than derived from one ramp, because
-iOS treats both modes as first-class and expects the same structural contrast in each. Icons
-use a true superellipse (`|x/a|⁵ + |y/b|⁵ = 1`), not a rounded rectangle — the difference is
-invisible at 4 dp and obvious at 44 dp.
-
-**Hardening.**
-
-- `allowBackup` is off, and the archive password in the resume journal is sealed with an
-  AES-256-GCM key that never leaves the Android Keystore. The journal still has to be readable
-  after a crash for a resume to work, but a copied journal file opens to nothing without that
-  key — which is also why a resume on another device asks for the password again.
-- Backup and device-transfer rules exclude every domain explicitly.
-- Repository identity lives in one file (`AppIdentity.kt`) instead of being scattered through
-  the updater and the About card.
-
----
+**Everything else you reach for.** Archive preview before extracting, a file browser, a hex
+viewer, compression, extraction history, dark and light themes, five accent colours, and 30+
+languages.
 
 ## How in-place extraction works
 
-Ordinary extraction needs room for the archive **and** everything inside it. A 1 GB archive
-holding 2 GB of files wants roughly 2 GB free before you start.
+1. Read the archive index and check that the destination can seek, write at an offset, truncate,
+   and `fsync`.
+2. Work backwards from the last entry.
+3. Extract an entry and verify its CRC32.
+4. Flush the output, then commit a recovery checkpoint to disk.
+5. Only then cut the consumed region off the source archive.
 
-Wise Rebuild processes eligible entries in reverse physical order:
+Steps 4 and 5 in that order are the whole safety story. Because the checkpoint is durable
+before anything is destroyed, a crash at any point leaves a journal that says exactly which
+regions are gone and which files were verified — enough to resume, or to rebuild a working
+archive from what remains.
 
-1. Read the archive index, check that the destination provider supports seekable
-   read-write, positional writes, truncation, and `fsync`.
-2. Work backwards from the end of the file.
-3. Extract an entry, verify its CRC32, `fsync` the output.
-4. Commit a recovery checkpoint to disk and `fsync` the journal.
-5. Only then truncate the consumed region off the source archive.
+**Rebuild mode is destructive.** The source archive is progressively shrunk and cannot be
+restored in full. That is the trade: the space back, the archive gone. Standard mode exists for
+when the archive matters more.
 
-The ordering in steps 4–5 is the whole safety story. If the process dies at any point, the
-journal describes exactly which regions have been destroyed and which outputs were verified,
-so recovery can either resume or rebuild a usable ZIP from what remains.
-
-**This mode is destructive.** The original archive is progressively shrunk and cannot be
-recreated in full. Standard mode exists for when the archive matters more than the space.
-
-### Supported
+## Supported formats
 
 | Format | Standard | In-place |
 |---|---|---|
-| ZIP / ZIP64 / JAR / APK | yes | yes (STORED and DEFLATE) |
+| ZIP / ZIP64 / JAR / APK | yes | yes (stored and deflate) |
 | TAR (uncompressed) | yes | yes |
 | 7z (non-solid) | yes | yes* |
 | 7z (solid) | yes | no |
 | TAR.GZ / TGZ / GZ | yes | no |
 
-\* depends on archive layout and destination provider capability.
+\* depends on the archive layout and what the destination supports. Encrypted ZIP and 7z
+archives are supported; the password is kept in memory and sealed with a device-bound key if
+the journal has to store it for a resume.
 
----
+## Privacy
 
-## Build
+No account, no analytics, no network calls except the update check. The app never uploads a
+file name, a path, or an archive. Backup is disabled so extraction journals — which describe
+your file layout — never leave the device.
 
-Requirements: JDK 17+, Android SDK with API 36, Android Studio or Gradle 9.
+## Credits
 
-```bash
-./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest
-```
+Inspired by the progressive in-place extraction concept demonstrated by
+[HatchZip](https://github.com/Fabiannez/HatchZip) by xevrion. Wise Rebuild is an independent
+Android implementation.
 
-Release signing reads `KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` from
-the environment and falls back to `my-upload-key.jks` in the project root. Neither keystore is
-committed, so a clean checkout builds debug with AGP's generated key and produces an unsigned
-release APK if no upload key is present.
-
-### Build on GitHub instead
-
-Push to `main` and you are done. `.github/workflows/latest-apk.yml` builds a debug APK and
-publishes it as a versioned release, so both URLs are stable:
-
-```
-newest, always current:
-https://github.com/<owner>/<repo>/releases/latest/download/WiseRebuild-latest.apk
-
-a specific build:
-https://github.com/<owner>/<repo>/releases/download/v1.0.<run>/WiseRebuild-latest.apk
-```
-
-Each build stamps `versionCode` and `versionName` from the workflow run number, which is what
-lets the in-app updater see a newer version and install it over the running one. Releases
-older than the newest five are pruned automatically.
-
-A signed, versioned release for distribution is a separate manual workflow (`release-apk.yml`)
-that needs four signing secrets. See `docs/RELEASING.md`.
-
----
-
-## Before publishing your own build
-
-1. Set `REPO_OWNER` and `REPO_NAME` in `app/src/main/java/com/wiserebuild/app/AppIdentity.kt`.
-   The updater validates the APK's SHA-256, package id, versionCode, and signing certificate,
-   but it still trusts the named repository to publish the right file.
-2. Generate your own signing key. Android refuses to update an installed app whose signing
-   certificate changed, so a key you do not own will strand every existing install.
-3. Bump `versionCode` in `app/build.gradle.kts` for every release.
-
----
-
-## Credits and licence
-
-Inspired by xevrion's HatchZip. Licensed under the Apache License 2.0 — the full attribution
-record for every component and prior work lives in `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+Apache License 2.0. The full attribution record for the project and every bundled library is in
+`NOTICE` and `THIRD_PARTY_NOTICES.md`.

@@ -42,7 +42,7 @@ import com.wiserebuild.app.data.StorageHelper
 import com.wiserebuild.app.model.PreExtractionStoragePlan
 import com.wiserebuild.app.model.StoragePlannerRecommendation
 
-private val SavingsEmeraldColor = Color(0xFF30D158)
+private val SavingsEmeraldColor = Color(0xFF34C77B)
 
 @Composable
 fun StorageGauge(

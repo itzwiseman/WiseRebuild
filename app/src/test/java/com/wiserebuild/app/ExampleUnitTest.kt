@@ -564,9 +564,9 @@ class ExampleUnitTest {
         )
         assertTrue(com.wiserebuild.app.model.AppLanguage.filterByQuery("nonexistent_lang").isEmpty())
 
-        assertEquals("System Blue", com.wiserebuild.app.model.AppAccentPalette.OCEAN.label)
-        assertEquals("Default iOS tint", com.wiserebuild.app.model.AppAccentPalette.OCEAN.subtitle)
-        assertEquals("Apple green", com.wiserebuild.app.model.AppAccentPalette.EMERALD.subtitle)
+        assertEquals("Blue", com.wiserebuild.app.model.AppAccentPalette.OCEAN.label)
+        assertEquals("Default tint", com.wiserebuild.app.model.AppAccentPalette.OCEAN.subtitle)
+        assertEquals("Signature green", com.wiserebuild.app.model.AppAccentPalette.EMERALD.subtitle)
     }
 
     @Test

@@ -7,18 +7,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
- * Wise Rebuild typography — Apple's text-style scale.
+ * Wise Rebuild typography — miuix text scale.
  *
- * One proportional sans for everything, sized in the steps iOS actually uses (34 / 28 / 22 /
- * 20 / 17 / 16 / 15 / 13 / 12 / 11). The negative tracking on the large sizes and the tiny
- * positive tracking on captions are what make the ramp read as a system face rather than as
- * default Android text scaled up.
+ * HyperOS sets its hierarchy with weight and tight tracking more than with size: titles are
+ * heavy, body copy sits at 15–16 pt with open leading, and captions stay small and quiet. The
+ * steps below follow that: 32 / 28 / 22 / 20 / 17 / 15 / 13 / 11, bold from headline up,
+ * negative tracking on everything larger than body.
  *
- * SF Pro itself is not redistributable, so [SystemSans] resolves to the platform sans, which
- * on Android is Roboto. It is metrically close enough that the scale holds.
+ * MiSans itself is not redistributable, so [SystemSans] resolves to the platform sans, which on
+ * Android is Roboto. It holds the same generous x-height, so the scale reads the same.
  *
  * Monospace survives only where a value has to line up in a column — the I/O console and the
- * recovery journal. It is not part of the text scale any more.
+ * recovery journal. It is not part of the text scale.
  */
 
 val SystemSans = FontFamily.SansSerif
@@ -29,7 +29,7 @@ val SpaceGroteskFontFamily = SystemSans
 val PlusJakartaFontFamily = SystemSans
 
 val Typography = Typography(
-    // Large Title — 34 pt
+    // Page title — 34 pt
     displayLarge = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.Bold,
@@ -37,7 +37,7 @@ val Typography = Typography(
         lineHeight = 41.sp,
         letterSpacing = 0.37.sp
     ),
-    // Title 1 — 28 pt
+    // Screen title — 28 pt
     displayMedium = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.Bold,
@@ -45,7 +45,7 @@ val Typography = Typography(
         lineHeight = 34.sp,
         letterSpacing = 0.36.sp
     ),
-    // Title 2 — 22 pt
+    // Sheet title — 22 pt
     displaySmall = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.Bold,
@@ -53,39 +53,39 @@ val Typography = Typography(
         lineHeight = 28.sp,
         letterSpacing = 0.35.sp
     ),
-    // Title 3 — 20 pt
+    // Section heading — 20 pt
     headlineLarge = TextStyle(
         fontFamily = SystemSans,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 25.sp,
         letterSpacing = 0.38.sp
     ),
-    // Title 3 semibold, used for section headers
+    // Section heading, used for group headers
     headlineMedium = TextStyle(
         fontFamily = SystemSans,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 25.sp,
         letterSpacing = 0.38.sp
     ),
-    // Headline — 17 pt semibold
+    // Bar title — 17 pt bold
     headlineSmall = TextStyle(
         fontFamily = SystemSans,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontSize = 17.sp,
         lineHeight = 22.sp,
         letterSpacing = (-0.41).sp
     ),
-    // Title 3 at row scale
+    // Large row title — 20 pt
     titleLarge = TextStyle(
         fontFamily = SystemSans,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 25.sp,
         letterSpacing = 0.38.sp
     ),
-    // Headline — the standard row title
+    // Standard row title — 17 pt
     titleMedium = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.SemiBold,
@@ -93,7 +93,7 @@ val Typography = Typography(
         lineHeight = 22.sp,
         letterSpacing = (-0.41).sp
     ),
-    // Subheadline semibold — dense rows
+    // Dense row title — 15 pt
     titleSmall = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.SemiBold,
@@ -101,7 +101,7 @@ val Typography = Typography(
         lineHeight = 20.sp,
         letterSpacing = (-0.24).sp
     ),
-    // Body — 17 pt
+    // Long-form body — 17 pt
     bodyLarge = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.Normal,
@@ -109,7 +109,7 @@ val Typography = Typography(
         lineHeight = 22.sp,
         letterSpacing = (-0.41).sp
     ),
-    // Subheadline — 15 pt, the workhorse
+    // Workhorse body — 15 pt
     bodyMedium = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.Normal,
@@ -117,7 +117,7 @@ val Typography = Typography(
         lineHeight = 20.sp,
         letterSpacing = (-0.24).sp
     ),
-    // Footnote — 13 pt
+    // Secondary body — 13 pt
     bodySmall = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.Normal,
@@ -125,7 +125,7 @@ val Typography = Typography(
         lineHeight = 18.sp,
         letterSpacing = (-0.08).sp
     ),
-    // Callout medium — button labels
+    // Button label — 16 pt
     labelLarge = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.Medium,
@@ -133,7 +133,7 @@ val Typography = Typography(
         lineHeight = 21.sp,
         letterSpacing = (-0.32).sp
     ),
-    // Footnote medium — control labels
+    // Control label — 13 pt
     labelMedium = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.Medium,
@@ -141,7 +141,7 @@ val Typography = Typography(
         lineHeight = 18.sp,
         letterSpacing = (-0.08).sp
     ),
-    // Caption 2 — 11 pt, tab bar labels
+    // Caption — 11 pt, tab bar labels
     labelSmall = TextStyle(
         fontFamily = SystemSans,
         fontWeight = FontWeight.Medium,

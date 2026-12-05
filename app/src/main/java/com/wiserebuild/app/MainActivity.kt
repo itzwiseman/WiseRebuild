@@ -102,6 +102,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -1586,15 +1587,15 @@ private fun ExpressiveProgressStopTile(
 }
 
 /**
- * iOS-style tab bar, bolted to the bottom of the window.
+ * Floating tab bar, Apple-style glass on a Miuix shell.
  *
- * Structure follows UIKit's `UITabBar`: a 49 dp content row on a translucent material, a
- * hairline separator along the top, five evenly distributed slots (four pager tabs plus
- * Settings), and no selection indicator of any kind — selection is carried purely by tint,
- * which is how iOS does it.
+ * The shape and behaviour follow the modern iOS tab bar: a capsule that hovers above the
+ * content instead of being welded to the window edge, translucent enough that a scrolling
+ * list shows through, a hairline edge, a soft drop shadow, five evenly distributed slots, and
+ * selection carried purely by tint — no underline, no pill behind the icon.
  *
- * The settings slot is a full tab-bar item rather than a floating button, so the bar reads
- * as one continuous control. It does not participate in the pager; it opens an overlay.
+ * The settings slot is a full tab-bar item rather than a floating button, so the bar reads as
+ * one continuous control. It does not participate in the pager; it opens an overlay.
  *
  * `pagerState.currentPageOffsetFraction` is read only inside `derivedStateOf`, so a swipe
  * across four tabs produces four colour animations and no layout passes.
@@ -1603,16 +1604,19 @@ private fun ExpressiveProgressStopTile(
 private fun RebuildFloatingBottomDock(
     pagerState: PagerState,
     dockMode: DockOverlayMode,
-    @Suppress("UNUSED_PARAMETER") isBlurEnabled: Boolean,
+    isBlurEnabled: Boolean,
     onTabSelected: (Int, DockTabSpec) -> Unit,
     onBackFromOverlay: () -> Unit,
     onCompanionButtonClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val barMaterial = MaterialTheme.colorScheme.surfaceContainerLow
-    val separator = MaterialTheme.colorScheme.outlineVariant
+    val glass = barMaterial.copy(alpha = if (isBlurEnabled) 0.86f else 0.98f)
+    val edge = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (isBlurEnabled) 0.55f else 0.8f)
     val tint = MaterialTheme.colorScheme.primary
     val idleTint = MaterialTheme.colorScheme.onSurfaceVariant
+
+    val barShape = RoundedCornerShape(28.dp)
 
     val nearestTabIndex by remember {
         derivedStateOf {
@@ -1624,16 +1628,13 @@ private fun RebuildFloatingBottomDock(
 
     Column(
         modifier = modifier
-            .fillMaxWidth()
-            .background(barMaterial)
+            .padding(horizontal = 10.dp)
+            .shadow(elevation = 14.dp, shape = barShape, clip = false, ambientColor = Color.Black, spotColor = Color.Black)
+            .clip(barShape)
+            .background(glass, barShape)
+            .border(1.dp, edge, barShape)
+            .padding(horizontal = 6.dp, vertical = 4.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(0.5.dp)
-                .background(separator)
-        )
-
         AnimatedContent(
             targetState = dockMode,
             transitionSpec = {
@@ -1649,7 +1650,7 @@ private fun RebuildFloatingBottomDock(
                             .fillMaxWidth()
                             .height(49.dp)
                     ) {
-                        // Back chevron sits flush left, iOS nav-bar position.
+                        // Back chevron sits flush to the leading edge, the platform nav-bar position.
                         TabBarChevron(
                             onClick = onBackFromOverlay,
                             contentDescription = if (isLab) {
@@ -1763,8 +1764,8 @@ private fun TabBarItem(
 }
 
 /**
- * Nav-bar back chevron. A bare glyph with a 44 dp hit target, matching iOS's tap geometry —
- * no background, no border, no ripple.
+ * Nav-bar back chevron. A bare glyph with a 44 dp hit target — the platform minimum touch
+ * geometry. No background, no border, no ripple.
  */
 @Composable
 private fun TabBarChevron(

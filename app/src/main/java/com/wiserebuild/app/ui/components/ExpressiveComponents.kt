@@ -144,26 +144,26 @@ object ExpressiveMotion {
  * Shared pre-allocated shapes to eliminate per-composition RoundedCornerShape allocations.
  */
 object ExpressiveShapes {
-    // Apple's corner vocabulary: small controls at 10, grouped cells at 12, cards at 16,
-    // sheets at 26. Nothing here is a pill — pills are reserved for controls that are
-    // genuinely capsule-shaped (segmented controls, switches, the search field).
-    val HeroCard = RoundedCornerShape(20.dp)
-    val CardOuter = RoundedCornerShape(16.dp)
-    val CardMedium = RoundedCornerShape(14.dp)
-    val CardInner = RoundedCornerShape(12.dp)
-    val RowItem = RoundedCornerShape(12.dp)
-    val SubItem = RoundedCornerShape(10.dp)
-    val IconBox = RoundedCornerShape(10.dp)
-    val Small = RoundedCornerShape(8.dp)
-    val IconBadge = RoundedCornerShape(6.dp)
-    val Badge = RoundedCornerShape(6.dp)
+    // Miuix corner vocabulary: chips and fields at 14, cards at 20, hero cards at 24, sheets
+    // at 28. Nothing here is a pill — pills are reserved for controls that are genuinely
+    // capsule-shaped (segmented controls, switches, the search field).
+    val HeroCard = RoundedCornerShape(24.dp)
+    val CardOuter = RoundedCornerShape(20.dp)
+    val CardMedium = RoundedCornerShape(18.dp)
+    val CardInner = RoundedCornerShape(16.dp)
+    val RowItem = RoundedCornerShape(16.dp)
+    val SubItem = RoundedCornerShape(14.dp)
+    val IconBox = RoundedCornerShape(14.dp)
+    val Small = RoundedCornerShape(12.dp)
+    val IconBadge = RoundedCornerShape(10.dp)
+    val Badge = RoundedCornerShape(10.dp)
 
     // Pre-allocated Grouped Card Shapes (zero Dp-animation recomposition overhead during scroll)
-    val GroupSingle = RoundedCornerShape(12.dp)
-    val GroupSelected = RoundedCornerShape(10.dp)
-    val GroupTop = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
+    val GroupSingle = RoundedCornerShape(16.dp)
+    val GroupSelected = RoundedCornerShape(14.dp)
+    val GroupTop = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
     val GroupMiddle = RoundedCornerShape(0.dp)
-    val GroupBottom = RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomStart = 12.dp, bottomEnd = 12.dp)
+    val GroupBottom = RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomStart = 16.dp, bottomEnd = 16.dp)
 }
 
 enum class ExpressiveGroupPosition {
@@ -186,11 +186,11 @@ fun groupPositionFor(index: Int, totalCount: Int): ExpressiveGroupPosition {
  * Material 3 Expressive 8-Lobe Clover/Scallop Shape.
  */
 /**
- * iOS squircle.
+ * Squircle.
  *
- * Not a rounded rectangle — a superellipse, |x/a|^n + |y/b|^n = 1 with n = 5, which is the
- * curve Apple uses for app icons and grouped content. The difference is invisible at 4 dp and
- * obvious at 44 dp, which is why a rounded rect never looks quite like an iOS icon.
+ * Not a rounded rectangle — a superellipse, |x/a|^n + |y/b|^n = 1 with n = 5. It is the
+ * curve Miuix uses for icons and grouped content, and the difference from a rounded rect is
+ * invisible at 4 dp and obvious at 44 dp.
  */
 val ExpressiveCloverShape: Shape = GenericShape { size, _ ->
     val a = size.width / 2f
@@ -334,8 +334,8 @@ fun ExpressiveCleanHeader(
 }
 
 /**
- * Grouped-table section header, iOS style: 13 pt, secondary label, sentence case, 16 dp
- * inset. No bold, no uppercase — Apple stopped shouting section headers years ago.
+ * Grouped-list section header, Miuix style: 13 pt, secondary label, sentence case, 16 dp
+ * inset. No bold, no uppercase — the hierarchy is carried by the label colour.
  */
 @Composable
 fun ExpressiveSectionHeader(
@@ -542,7 +542,7 @@ fun ExpressiveWaveProgressIndicator(
         val h = size.height
         val radius = CornerRadius(h / 2f, h / 2f)
 
-        // Continuous track with the fill laid over it — no gap. iOS never splits a
+        // Continuous track with the fill laid over it — no gap. Miuix never splits a
         // progress bar into two pills.
         drawRoundRect(
             color = trackColor,
