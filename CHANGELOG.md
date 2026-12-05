@@ -3,7 +3,7 @@
 What changed for the person using the app. Internal work is not listed here — for that, see
 [Git commits](https://github.com/itzwiseman/WiseRebuild/commits/main).
 
-## Unreleased
+## 1.2.0 — 2026-12-05
 
 ### Added
 - Sharing several archives at once now works. They queue up: the first opens for review, and
