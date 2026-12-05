@@ -9,6 +9,12 @@ What changed for the person using the app. Internal work is not listed here — 
 - Sharing several archives at once now works. They queue up: the first opens for review, and
   after one Extract tap the rest run on their own with the same folder and mode. Stop ends the
   batch and discards what is left, and picking a different archive by hand does the same.
+- The explorer can unpack a selection. Tick entries in an archive and the selection bar now
+  carries an **Unpack N** action that extracts only those, in standard mode, leaving the rest
+  of the archive alone.
+- Archives inside archives open. Tap a `.zip`, `.7z`, `.tar`, `.apk` or `.jar` entry and the
+  explorer descends into it through a cached copy; a **Parent archive** crumb walks back out
+  without touching the outer file.
 
 ### Fixed
 - RAR is gone from the create picker, the share sheet, and the open-with list. It was offered
