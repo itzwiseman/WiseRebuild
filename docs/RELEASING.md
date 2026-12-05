@@ -17,6 +17,8 @@ Deleting the pre-release indirection keeps the releases page honest: a user open
 
 **Signing note.** `v1.1.15` was built by `latest-apk.yml` and is therefore debug-signed — there is no release keystore in Actions yet. When the first release-key-signed build ships, Android sees a different certificate and requires one uninstall before updates resume on the new key.
 
+**Publishing without a keystore.** Until those secrets exist, `latest-apk.yml` also accepts a manual `official_version` input: dispatch it with `1.1.15` and it builds the same debug-signed APK, stamps that `versionName`, and publishes or replaces the `v1.1.15` release with `latest` set. That is the path used to ship the new launcher icon into 1.1.15 without minting a new version. Once signing secrets are configured, use `release-apk.yml` instead — it produces the properly signed build.
+
 ---
 
 ## 1. Critical Signing Key Warning

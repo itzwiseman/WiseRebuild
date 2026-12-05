@@ -2,8 +2,8 @@
 <!--
    Adaptive icon background.
 
-   Flat system blue, no gradient. iOS app icons read as a single saturated plate; a gradient
-   here would fight the flat surfaces the rest of the app now uses.
+   Flat system blue, no gradient. The launcher mask supplies the shape; this layer only
+   supplies the plate the white W sits on.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"

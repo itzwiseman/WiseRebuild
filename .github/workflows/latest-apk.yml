@@ -21,13 +21,22 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      official_version:
+        description: 'Publish this build as the official release under this versionName (e.g. 1.1.15). Leave empty for a development artifact.'
+        required: false
+        default: ''
+        type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-apk
   cancel-in-progress: true
+
+env:
+  REQUESTED_VERSION: ${{ github.event.inputs.official_version }}
 
 jobs:
   build:
@@ -72,9 +81,21 @@ jobs:
             echo "::error::Could not parse versionName from app/build.gradle.kts."
             exit 1
           fi
+
+          REQUESTED="${REQUESTED_VERSION:-}"
+          if [ -n "$REQUESTED" ]; then
+            if ! printf '%s' "$REQUESTED" | grep -Eq '^[0-9]+\.[0-9]+(\.[0-9]+)?$'; then
+              echo "::error::official_version '${REQUESTED}' is not a version number such as 1.1.15."
+              exit 1
+            fi
+            VERSION="$REQUESTED"
+          else
+            VERSION="${BASE_MM}.${GITHUB_RUN_NUMBER}"
+          fi
+
           sed -i "s/^    versionCode = [0-9]\+$/    versionCode = ${GITHUB_RUN_NUMBER}/" app/build.gradle.kts
-          sed -i "s/^    versionName = \"[^\"]*\"$/    versionName = \"${BASE_MM}.${GITHUB_RUN_NUMBER}\"/" app/build.gradle.kts
-          echo "VERSION=${BASE_MM}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+          sed -i "s/^    versionName = \"[^\"]*\"$/    versionName = \"${VERSION}\"/" app/build.gradle.kts
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
           grep -nE '^[[:space:]]+(versionCode|versionName)' app/build.gradle.kts
 
       # Stable debug key so consecutive builds can update each other in place.
@@ -152,4 +173,53 @@ jobs:
             ${{ env.SHA_PATH }}
           if-no-files-found: error
           retention-days: 30
+
+      # A manual run with `official_version` promotes the same build to the releases page:
+      # pre-release flag off, tag v<version>, asset names unchanged, `latest` moved to it.
+      # Re-running for an existing tag replaces the assets, which is how 1.1.15 gets the new
+      # launcher icon without inventing a second release.
+      - name: Publish official release
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.official_version != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "${REQUESTED_VERSION:-}" ]; then
+            echo "No official_version requested; skipping."
+            exit 0
+          fi
+          TAG="v${VERSION}"
+          NOTES="${RUNNER_TEMP}/release-notes.md"
+
+          {
+            printf '**Official release.** installs over any earlier official release.\n\n'
+            if grep -qF "## ${VERSION}" CHANGELOG.md; then
+              awk -v v="$VERSION" '
+                index($0, "## " v) == 1 { found = 1 }
+                found && /^## / && index($0, "## " v) != 1 { exit }
+                found { print }
+              ' CHANGELOG.md
+            else
+              awk '
+                /^## / { if (p++) exit }
+                p == 1 { print }
+              ' CHANGELOG.md
+            fi
+            printf '\nDownload `WiseRebuild-latest.apk` below.\n'
+          } > "$NOTES"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_PATH" "$SHA_PATH" --clobber
+            gh release edit "$TAG" \
+              --title "Wise Rebuild ${VERSION} — official release" \
+              --notes-file "$NOTES" \
+              --prerelease=false \
+              --latest
+          else
+            gh release create "$TAG" "$APK_PATH" "$SHA_PATH" \
+              --target "${GITHUB_SHA}" \
+              --title "Wise Rebuild ${VERSION} — official release" \
+              --notes-file "$NOTES" \
+              --latest
+          fi
 

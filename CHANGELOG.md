@@ -6,6 +6,8 @@ What changed for the person using the app. Internal work is not listed here — 
 ## 1.1.15 — 2026-12-05
 
 ### Changed
+- New launcher icon: a white W on the app's blue, replacing the tray-and-arrow mark. Same
+  geometry in the adaptive icon, the splash screen, and the notification icon.
 - New look: warm neutral surfaces, rounder cards, heavier titles — the Xiaomi HyperOS
   direction rather than the previous iOS-style sheet.
 - The bottom bar floats again as a capsule above the content instead of sitting flush
