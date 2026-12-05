@@ -157,22 +157,18 @@ jobs:
 
           TAG="debug"
           NOTES="${RUNNER_TEMP}/notes.md"
-          cat <<EOF > "$NOTES"
-          Development build of \`main\`, rebuilt on every push. **Debug-signed** — treat it as a
-          preview, not as the release you keep.
 
-          | | |
-          |---|---|
-          | Version | \`${VERSION}\` |
-          | Commit | \`${GITHUB_SHA}\` |
-          | Built | $(date -u '+%Y-%m-%d %H:%M UTC') |
-
-          Download: \`WiseRebuild-latest.apk\` below.
-          Verify against \`WiseRebuild-latest.apk.sha256\` if you like.
-
-          Stable, signed builds live at
-          https://github.com/${GITHUB_REPOSITORY}/releases/latest
-          EOF
+          # The release body is the newest changelog section, verbatim. No build metadata,
+          # no checksum instructions — the asset is one tap below and the changelog is the
+          # only thing a user needs to decide whether to install it.
+          {
+            printf 'Development build of `main`, rebuilt on every push.\n\n'
+            awk '
+              /^## / { if (p++) exit }
+              p == 1 { print }
+            ' CHANGELOG.md
+            printf '\nDownload `WiseRebuild-latest.apk` below.\n'
+          } > "$NOTES"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             # The development release is a single rolling entry: assets replaced in place.

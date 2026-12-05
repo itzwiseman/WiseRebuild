@@ -221,23 +221,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PRERELEASE_FLAG: ${{ inputs.prerelease && '--prerelease' || '' }}
         run: |
-          CHECKSUM_LINE=$(cat "$FINAL_SHA256_PATH")
           NOTES_FILE="${RUNNER_TEMP}/release-notes.md"
-          cat <<EOF > "$NOTES_FILE"
-          ## WiseRebuild ${VERSION_TAG}
 
-          **Application ID:** \`com.wiserebuild.app\`
-          **Version Name:** \`${VERSION_NAME}\` (\`versionCode = ${VERSION_CODE}\`)
-          **Minimum Android Version:** Android 7.0 (API 24) or newer
-
-          ### Installation
-          1. Expand **Assets** below and download **\`${APK_FILENAME}\`**.
-          2. *(Optional)* Verify integrity against **\`${SHA256_FILENAME}\`**:
-             \`\`\`text
-             ${CHECKSUM_LINE}
-             \`\`\`
-          3. Open **\`${APK_FILENAME}\`** on your Android device to install or update WiseRebuild.
-          EOF
+          # Release notes are the changelog section for this version, verbatim. Everything
+          # else — version codes, checksums, install steps — is either visible on the page
+          # already or not something a user should have to read. If the section is missing,
+          # fall back to the newest one rather than publishing an empty body.
+          {
+            if grep -qF "## ${VERSION_NAME}" CHANGELOG.md; then
+              awk -v v="$VERSION_NAME" '
+                index($0, "## " v) == 1 { found = 1 }
+                found && /^## / && index($0, "## " v) != 1 { exit }
+                found { print }
+              ' CHANGELOG.md
+            else
+              awk '
+                /^## / { if (p++) exit }
+                p == 1 { print }
+              ' CHANGELOG.md
+            fi
+            printf '\nDownload `%s` below.\n' "$APK_FILENAME"
+          } > "$NOTES_FILE"
 
           gh release create "$VERSION_TAG" \
             "$FINAL_APK_PATH" \

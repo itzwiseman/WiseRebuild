@@ -159,6 +159,7 @@ What the workflow does automatically:
 - Verifies the cryptographic APK signature (`v1`/`v2`/`v3`) using Android SDK `apksigner verify --verbose --print-certs`.
 - Generates `WiseRebuild-latest.apk.sha256`.
 - Uploads both files as workflow artifacts and creates a **Draft GitHub Release** containing `WiseRebuild-latest.apk` and `WiseRebuild-latest.apk.sha256`.
+- Writes the release body from the `CHANGELOG.md` section matching `versionName`, so the notes users read are the user-facing changelog and nothing else.
 
 ---
 
