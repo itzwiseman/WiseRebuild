@@ -61,7 +61,18 @@ private data class Accent(
 )
 
 private fun accentFor(palette: AppAccentPalette): Accent = when (palette) {
-    // Hyper Blue — the default tint.
+    // Signal — the bench tint. A technical lime on near-black, chosen so the app has a face
+    // of its own before the wallpaper gets a vote.
+    AppAccentPalette.SIGNAL -> Accent(
+        darkPrimary = Color(0xFFC8F05A),
+        darkOnPrimary = Color(0xFF1A2200),
+        darkContainer = Color(0xFF2A3410),
+        darkOnContainer = Color(0xFFE9F9BD),
+        lightPrimary = Color(0xFF4F6B00),
+        lightContainer = Color(0xFFE9F9BD),
+        lightOnContainer = Color(0xFF1A2200)
+    )
+    // Hyper Blue.
     AppAccentPalette.OCEAN,
     AppAccentPalette.DYNAMIC -> Accent(
         darkPrimary = IOSBlueDark,

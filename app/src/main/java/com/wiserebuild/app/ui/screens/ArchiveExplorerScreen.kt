@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelectAll
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -87,6 +88,7 @@ import com.wiserebuild.app.ui.components.ExpressiveCloverIcon
 import com.wiserebuild.app.ui.components.ExpressiveGroupPosition
 import com.wiserebuild.app.ui.components.ExpressiveGroupedCard
 import com.wiserebuild.app.ui.components.ExpressiveShapes
+import com.wiserebuild.app.engine.ArchiveConvertEngine
 import com.wiserebuild.app.ui.components.ArchiveXRaySheet
 import com.wiserebuild.app.ui.components.FileViewerDialog
 import com.wiserebuild.app.ui.components.groupPositionFor
@@ -125,6 +127,7 @@ fun ArchiveExplorerScreen(
     var activeEntry by remember { mutableStateOf<ZipEntryInfo?>(null) }
     var activePreview by remember { mutableStateOf<FilePreviewData?>(null) }
     var showXRay by remember { mutableStateOf(false) }
+    var showConvertDialog by remember { mutableStateOf(false) }
 
     val destinationFolderPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree()
@@ -234,6 +237,43 @@ fun ArchiveExplorerScreen(
                 }
             },
             onDismiss = { showXRay = false }
+        )
+    }
+
+    if (showConvertDialog && hasOpenedArchive) {
+        AlertDialog(
+            onDismissRequest = { showConvertDialog = false },
+            title = { Text(stringResource(R.string.explorer_convert_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = stringResource(R.string.explorer_convert_body),
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    ConvertTargetRow(
+                        title = stringResource(R.string.explorer_convert_zip_title),
+                        subtitle = stringResource(R.string.explorer_convert_zip_subtitle),
+                        onClick = {
+                            showConvertDialog = false
+                            viewModel.convertExploringArchive(ArchiveConvertEngine.TargetFormat.ZIP)
+                        }
+                    )
+                    ConvertTargetRow(
+                        title = stringResource(R.string.explorer_convert_7z_title),
+                        subtitle = stringResource(R.string.explorer_convert_7z_subtitle),
+                        onClick = {
+                            showConvertDialog = false
+                            viewModel.convertExploringArchive(ArchiveConvertEngine.TargetFormat.SEVEN_Z)
+                        }
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showConvertDialog = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
         )
     }
 
@@ -712,6 +752,34 @@ fun ArchiveExplorerScreen(
                             )
                         }
                     }
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .clickable { showConvertDialog = true }
+                            .testTag("explorer_convert_button")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.SwapHoriz,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(R.string.explorer_convert),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
                 }
 
                 if (selectableFilesInView.isNotEmpty()) {
@@ -1086,4 +1154,38 @@ private fun isNestedArchiveName(name: String): Boolean {
         lower.endsWith(".tar.gz") ||
         lower.endsWith(".tgz") ||
         lower.endsWith(".gz")
+}
+
+/**
+ * One destination format in the convert dialog. The subtitle states what the choice costs the
+ * person: a ZIP opens anywhere but is bigger, a 7z is smaller but only this app can open it.
+ */
+@Composable
+private fun ConvertTargetRow(
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit
+) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(onClick = onClick)
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+            Text(
+                text = title,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = subtitle,
+                fontSize = 11.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
 }

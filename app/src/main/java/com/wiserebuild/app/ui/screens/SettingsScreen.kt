@@ -1334,6 +1334,7 @@ private fun swatchColorFor(
     dynamicPrimary: Color
 ): Color = when (palette) {
     AppAccentPalette.DYNAMIC -> dynamicPrimary
+    AppAccentPalette.SIGNAL -> if (isDark) Color(0xFFC8F05A) else Color(0xFF4F6B00)
     AppAccentPalette.EMERALD -> if (isDark) Color(0xFF34C77B) else Color(0xFF00B96B)
     AppAccentPalette.OCEAN -> if (isDark) Color(0xFF4C8DFF) else Color(0xFF3482FF)
     AppAccentPalette.VIOLET -> if (isDark) Color(0xFF7B7BFF) else Color(0xFF5B5BD6)

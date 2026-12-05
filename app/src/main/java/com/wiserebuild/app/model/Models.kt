@@ -386,8 +386,9 @@ enum class AppAccentPalette(
     @StringRes val subtitleResId: Int
 ) {
     DYNAMIC("Dynamic (Wallpaper)", "Material You", 0xFF3482FF, R.string.accent_dynamic_label, R.string.accent_dynamic_subtitle),
+    SIGNAL("Signal", "Bench lime", 0xFFC8F05A, R.string.accent_signal_label, R.string.accent_signal_subtitle),
     EMERALD("Green", "Signature green", 0xFF00B96B, R.string.accent_emerald_label, R.string.accent_emerald_subtitle),
-    OCEAN("Blue", "Default tint", 0xFF3482FF, R.string.accent_ocean_label, R.string.accent_ocean_subtitle),
+    OCEAN("Blue", "Hyper blue", 0xFF3482FF, R.string.accent_ocean_label, R.string.accent_ocean_subtitle),
     VIOLET("Indigo", "Deep indigo", 0xFF5B5BD6, R.string.accent_violet_label, R.string.accent_violet_subtitle),
     CORAL("Pink", "Vivid pink", 0xFFFF4D6A, R.string.accent_coral_label, R.string.accent_coral_subtitle),
     AMBER("Orange", "Warm orange", 0xFFFF8A00, R.string.accent_amber_label, R.string.accent_amber_subtitle)

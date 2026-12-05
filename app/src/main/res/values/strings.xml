@@ -89,6 +89,8 @@
     <string name="theme_mode_dark">Dark</string>
     <string name="theme_mode_light">Light</string>
     <string name="theme_mode_system">System</string>
+    <string name="accent_signal_label">Signal</string>
+    <string name="accent_signal_subtitle">Bench lime</string>
     <string name="accent_dynamic_label">Dynamic (Wallpaper)</string>
     <string name="accent_dynamic_subtitle">Material You</string>
     <string name="accent_emerald_label">Green</string>
@@ -588,6 +590,13 @@
     <string name="explorer_batch_selected_count">%1$d item(s) selected for batch unpack</string>
     <string name="explorer_batch_unpack">Unpack %1$d</string>
     <string name="explorer_batch_trim">Trim %1$d</string>
+    <string name="explorer_convert">Convert</string>
+    <string name="explorer_convert_title">Convert archive</string>
+    <string name="explorer_convert_body">Entries are streamed into the new container. Nothing is unpacked to disk, and the original archive is left alone.</string>
+    <string name="explorer_convert_zip_title">ZIP</string>
+    <string name="explorer_convert_zip_subtitle">Opens in every file manager and installer. Larger.</string>
+    <string name="explorer_convert_7z_title">7z</string>
+    <string name="explorer_convert_7z_subtitle">Smaller file. Opens in this app.</string>
     <string name="explorer_parent_archive">Parent archive</string>
     <string name="explorer_invert_selection">Invert</string>
     <string name="explorer_root_crumb">root</string>

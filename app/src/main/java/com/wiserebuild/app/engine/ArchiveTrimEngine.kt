@@ -1,9 +1,9 @@
 package com.wiserebuild.app.engine
 
-import org.apache.commons.compress.archivers.zip.Zip64ExtendedInformationExtraField
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry
 import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream
 import org.apache.commons.compress.archivers.zip.ZipFile
+import org.apache.commons.compress.archivers.zip.ZipShort
 import java.io.File
 
 /**
@@ -18,6 +18,10 @@ import java.io.File
  * The source is never touched. The caller passes a destination file and replaces nothing.
  */
 object ArchiveTrimEngine {
+
+    // Zip64 extended information extra field. The constant in commons-compress is package-private,
+    // so the header id is spelled here and compared by value.
+    private val ZIP64_HEADER_ID = ZipShort(0x0001)
 
     data class TrimResult(
         val keptEntries: Int,
@@ -79,7 +83,7 @@ object ArchiveTrimEngine {
                         // Zip64 extras are stripped and rebuilt by the output stream, so copying
                         // one across would state the old sizes twice.
                         entry.extraFields?.forEach { extra ->
-                            if (extra.headerId != Zip64ExtendedInformationExtraField.HEADER_ID) {
+                            if (extra.headerId != ZIP64_HEADER_ID) {
                                 copy.addExtraField(extra)
                             }
                         }

@@ -18,6 +18,7 @@ import com.wiserebuild.app.data.IoConsoleLogStore
 import com.wiserebuild.app.data.LanguageHelper
 import com.wiserebuild.app.data.ResumeJournalManager
 import com.wiserebuild.app.data.StorageHelper
+import com.wiserebuild.app.engine.ArchiveConvertEngine
 import com.wiserebuild.app.engine.ArchiveTrimEngine
 import com.wiserebuild.app.engine.ArchiveVerifierEngine
 import com.wiserebuild.app.engine.RebuildCompressEngine
@@ -485,11 +486,11 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
     }
 
     private fun loadSavedAccentPalette(): AppAccentPalette {
-        val raw = prefs.getString("accent_palette", AppAccentPalette.OCEAN.name) ?: AppAccentPalette.OCEAN.name
+        val raw = prefs.getString("accent_palette", AppAccentPalette.SIGNAL.name) ?: AppAccentPalette.SIGNAL.name
         return try {
             AppAccentPalette.valueOf(raw)
         } catch (_: Exception) {
-            AppAccentPalette.OCEAN
+            AppAccentPalette.SIGNAL
         }
     }
 
@@ -3293,6 +3294,98 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
      * failure at any point leaves the original archive exactly as it was. Compressed bytes are
      * copied raw, so the cost is the surviving data, not a full decompress.
      */
+    /**
+     * Re-wraps the browsed archive in a different container without unpacking it to disk.
+     *
+     * The point is 7z: Android has no native 7z support, so the app can turn a .7z into a .zip
+     * that every file manager and installer opens, or the other way for people who want the
+     * smaller file. Entries stream from one decoder into the other encoder.
+     */
+    fun convertExploringArchive(target: ArchiveConvertEngine.TargetFormat) {
+        val summary = _archiveSummary.value ?: return
+        val app = getApplication<Application>()
+        val sourceFile = _exploringArchive.value
+        val sourceUri = _exploringSafUri.value
+        if (sourceFile == null && sourceUri == null) return
+
+        if (summary.format == ArchiveFormat.RAR) {
+            appendConsoleLines(
+                listOf("[Convert] RAR has no decoder in this app, so it cannot be converted."),
+                flushImmediately = true
+            )
+            return
+        }
+
+        val cleanBase = summary.fileName
+            .removeSuffix(".tar.gz")
+            .removeSuffix(".tgz")
+            .removeSuffix(".7z")
+            .removeSuffix(".apk")
+            .removeSuffix(".zip")
+            .removeSuffix(".tar")
+            .ifEmpty { "archive" }
+        val outputName = "${cleanBase}_converted.${target.extension}"
+        val treeUri = _grantedFolder.value?.let { Uri.parse(it.uriString) }
+
+        viewModelScope.launch {
+            appendConsoleLines(
+                listOf("[Convert] Streaming '${summary.fileName}' into $outputName…"),
+                flushImmediately = true
+            )
+            val outcome = withContext(Dispatchers.IO) {
+                runCatching {
+                    val localSource = if (sourceFile != null && sourceFile.exists()) {
+                        sourceFile
+                    } else {
+                        val temp = File(StorageHelper.getTempDir(app), "convert_source.${summary.format.extension}")
+                        app.contentResolver.openInputStream(sourceUri!!)?.use { input ->
+                            temp.outputStream().use { output -> input.copyTo(output) }
+                        } ?: error("The archive could not be opened for reading.")
+                        temp
+                    }
+                    val prepared = StorageHelper.prepareArchiveTargetInGrantedFolder(app, treeUri, outputName)
+                    val result = ArchiveConvertEngine.convert(
+                        source = localSource,
+                        sourceFormat = summary.format.name,
+                        target = prepared.workingFile,
+                        targetFormat = target,
+                        password = _archivePassword.value.ifEmpty { null }
+                    )
+                    if (prepared.requiresSafStreamOnFinish) {
+                        val docUri = prepared.documentUri
+                            ?: error("No destination document to write into.")
+                        if (!StorageHelper.exportFileToUri(app, prepared.workingFile, docUri)) {
+                            error("Could not write the converted archive into the selected folder.")
+                        }
+                        StorageHelper.cleanupCompressionFile(
+                            context = app,
+                            file = prepared.workingFile,
+                            reason = "convert_finished",
+                            forceUnregister = true
+                        )
+                    }
+                    if (localSource != sourceFile) localSource.delete()
+                    result to outputName
+                }
+            }
+            outcome.onSuccess { (result, name) ->
+                appendConsoleLines(
+                    listOf(
+                        "[Convert] '$name' written — ${result.entriesWritten} entries, " +
+                            "${StorageHelper.formatBytes(result.bytesWritten)}."
+                    ),
+                    flushImmediately = true
+                )
+                refreshLocalFiles()
+            }.onFailure { error ->
+                appendConsoleLines(
+                    listOf("[Convert] Failed: ${error.message ?: "unknown error"}"),
+                    flushImmediately = true
+                )
+            }
+        }
+    }
+
     fun trimSelectedExplorerEntriesToNewArchive() {
         val selected = _selectedExplorerPaths.value
         if (selected.isEmpty()) return
