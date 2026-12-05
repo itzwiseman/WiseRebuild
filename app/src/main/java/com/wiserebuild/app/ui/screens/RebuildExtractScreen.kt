@@ -60,6 +60,7 @@ import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.AudioFile
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.ui.text.input.ImeAction
@@ -454,6 +455,7 @@ fun RebuildExtractScreen(
     val selectedFile by viewModel.selectedArchiveFile.collectAsStateWithLifecycle()
     val selectedSafUri by viewModel.selectedSafUri.collectAsStateWithLifecycle()
     val archiveSummary by viewModel.archiveSummary.collectAsStateWithLifecycle()
+    val salvageCandidate by viewModel.salvageCandidate.collectAsStateWithLifecycle()
     val isRebuildMode by viewModel.isRebuildMode.collectAsStateWithLifecycle()
     val archivePassword by viewModel.archivePassword.collectAsStateWithLifecycle()
     val progressState = viewModel.extractionProgress.collectAsStateWithLifecycle()
@@ -2402,6 +2404,8 @@ fun RebuildExtractScreen(
                 progressState = progressState,
                 consoleLogsState = consoleLogsState,
                 archiveSummary = archiveSummary,
+                canRescue = salvageCandidate != null,
+                onRescueArchive = { viewModel.salvageArchiveCandidate() },
                 onDismissError = { viewModel.dismissExtractionStatusCard() },
                 onShowDiagnostics = { showDiagnosticLogDialog = true },
                 onClearLogs = { viewModel.clearConsoleLogs() }
@@ -3204,6 +3208,8 @@ private fun ExtractionErrorCard(
     progressState: State<ExtractionProgress>,
     consoleLogsState: State<List<String>>,
     archiveSummary: ArchiveSummary?,
+    canRescue: Boolean,
+    onRescueArchive: () -> Unit,
     onDismissError: () -> Unit,
     onShowDiagnostics: () -> Unit,
     onClearLogs: () -> Unit
@@ -3282,6 +3288,30 @@ private fun ExtractionErrorCard(
             )
 
             Spacer(modifier = Modifier.height(10.dp))
+
+            if (canRescue) {
+                FilledTonalButton(
+                    onClick = onRescueArchive,
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(38.dp)
+                        .testTag("rescue_archive_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Build,
+                        contentDescription = null,
+                        modifier = Modifier.size(15.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.extract_error_rescue),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 12.sp
+                    )
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+            }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),

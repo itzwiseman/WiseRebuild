@@ -19,6 +19,7 @@ import com.wiserebuild.app.data.LanguageHelper
 import com.wiserebuild.app.data.ResumeJournalManager
 import com.wiserebuild.app.data.StorageHelper
 import com.wiserebuild.app.engine.ArchiveConvertEngine
+import com.wiserebuild.app.engine.ArchiveSalvageEngine
 import com.wiserebuild.app.engine.ArchiveTrimEngine
 import com.wiserebuild.app.engine.ArchiveVerifierEngine
 import com.wiserebuild.app.engine.RebuildCompressEngine
@@ -176,6 +177,11 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
     // Extraction State
     private val _selectedArchiveFile = MutableStateFlow<File?>(null)
     val selectedArchiveFile: StateFlow<File?> = _selectedArchiveFile.asStateFlow()
+
+    // Set only when an archive fails to index. The error card offers rescue from here, because
+    // the file itself is still on disk and its local headers are still readable.
+    private val _salvageCandidate = MutableStateFlow<File?>(null)
+    val salvageCandidate: StateFlow<File?> = _salvageCandidate.asStateFlow()
 
     private val _selectedSafUri = MutableStateFlow<Uri?>(null)
     val selectedSafUri: StateFlow<Uri?> = _selectedSafUri.asStateFlow()
@@ -1385,6 +1391,7 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         if (rejectRarArchiveIfUnsupported(file.name)) return
         _selectedSafUri.value = null
         _selectedArchiveFile.value = file
+        _salvageCandidate.value = null
         selectJob = viewModelScope.launch {
             try {
                 val actualFile = withContext(Dispatchers.IO) {
@@ -1425,6 +1432,7 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
                         val app = getApplication<Application>()
                         _selectedArchiveFile.value = null
                         _archiveSummary.value = null
+                        _salvageCandidate.value = actualFile
                         val matchingPending = withContext(Dispatchers.IO) {
                             (_pendingResumeStates.value.ifEmpty { ResumeJournalManager.loadPendingStates(app) })
                                 .firstOrNull { it.archivePath == actualFile.absolutePath || it.archiveName == actualFile.name }
@@ -3294,6 +3302,54 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
      * failure at any point leaves the original archive exactly as it was. Compressed bytes are
      * copied raw, so the cost is the surviving data, not a full decompress.
      */
+    /**
+     * Rebuilds a ZIP from local file headers when the central directory is unreadable.
+     *
+     * The error card offers this because the most common "corrupt archive" is a complete file
+     * with a broken tail: every entry is still there, in order, each one preceded by its local
+     * header. Rescue walks those headers, verifies each entry against its own CRC, and writes a
+     * fresh archive. The damaged original is only ever read.
+     */
+    fun salvageArchiveCandidate() {
+        val candidate = _salvageCandidate.value ?: return
+        if (_extractionProgress.value.status == ExtractionStatus.FINALIZING) return
+        val app = getApplication<Application>()
+
+        viewModelScope.launch {
+            appendConsoleLines(
+                listOf("[Rescue] Scanning '${candidate.name}' for entry headers…"),
+                flushImmediately = true
+            )
+            val outcome = withContext(Dispatchers.IO) {
+                runCatching {
+                    val base = candidate.name
+                        .removeSuffix(".zip")
+                        .removeSuffix(".apk")
+                        .ifEmpty { "archive" }
+                    val target = File(StorageHelper.getArchivesDir(app), "${base}_rescued.zip")
+                    ArchiveSalvageEngine.salvage(candidate, target)
+                }
+            }
+            outcome.onSuccess { result ->
+                _salvageCandidate.value = null
+                appendConsoleLines(
+                    listOf(
+                        "[Rescue] Recovered ${result.recoveredEntries} entries " +
+                            "(${StorageHelper.formatBytes(result.bytesWritten)}); " +
+                            "${result.skippedEntries} skipped."
+                    ),
+                    flushImmediately = true
+                )
+                selectArchive(result.outputFile)
+            }.onFailure { error ->
+                appendConsoleLines(
+                    listOf("[Rescue] Failed: ${error.message ?: "unknown error"}"),
+                    flushImmediately = true
+                )
+            }
+        }
+    }
+
     /**
      * Re-wraps the browsed archive in a different container without unpacking it to disk.
      *

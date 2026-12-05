@@ -130,8 +130,8 @@ object ArchiveConvertEngine {
                             sevenEntry.name = entry.name
                             sevenEntry.setLastModifiedDate(java.util.Date(entry.modifiedMillis))
                             if (entry.isDirectory) {
-                                sevenEntry.isDirectory = true
-                                sevenEntry.hasStream = false
+                                sevenEntry.setDirectory(true)
+                                sevenEntry.setHasStream(false)
                                 out.putArchiveEntry(sevenEntry)
                                 out.closeArchiveEntry()
                                 continue
@@ -144,7 +144,7 @@ object ArchiveConvertEngine {
                                 )
                             }
                             sevenEntry.size = entry.size
-                            sevenEntry.hasStream = true
+                            sevenEntry.setHasStream(true)
                             out.putArchiveEntry(sevenEntry)
                             var written = 0L
                             while (true) {

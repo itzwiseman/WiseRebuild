@@ -423,6 +423,7 @@
     <string name="extract_view_storage_comparison">View detailed storage comparison</string>
     <string name="extract_error_title">Extraction Failed</string>
     <string name="extract_error_dismiss_cd">Dismiss error</string>
+    <string name="extract_error_rescue">Try to rescue the archive</string>
     <string name="extract_error_view_logs_cd">View Logs &amp; Diagnostics</string>
     <string name="extract_error_full_diagnostics">Full Diagnostics</string>
     <string name="extract_error_clipboard_label">Wise Rebuild Extraction Logs</string>
