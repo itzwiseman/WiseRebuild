@@ -1810,6 +1810,13 @@ private fun TabBarItem(
         animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing),
         label = "tab_bar_tint"
     )
+    // The rail: a tick that slides out under the selected tab. It gives the dock a moving part
+    // the fork's static icon row does not have, and it costs one width animation.
+    val railWidth by androidx.compose.animation.core.animateDpAsState(
+        targetValue = if (selected) 16.dp else 0.dp,
+        animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+        label = "tab_bar_rail"
+    )
     Column(
         modifier = modifier
             .fillMaxHeight()
@@ -1823,6 +1830,14 @@ private fun TabBarItem(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        Box(
+            modifier = Modifier
+                .height(3.dp)
+                .width(railWidth)
+                .clip(CircleShape)
+                .background(tint)
+        )
+        Spacer(modifier = Modifier.height(4.dp))
         Icon(
             imageVector = icon,
             contentDescription = label,
