@@ -197,6 +197,20 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
     @Volatile
     private var lastCompressionUiUpdateNs: Long = 0L
 
+    // Shared-batch queue. Populated only from ACTION_SEND_MULTIPLE: the user picked several
+    // archives in another app and expects all of them unpacked, not the first one and silence.
+    // The first archive loads for review; once the user taps Extract, the rest run themselves
+    // with the same destination and mode — one confirmation for the whole batch.
+    private val _incomingQueue = MutableStateFlow<List<QueuedArchive>>(emptyList())
+    @Volatile
+    private var batchActive = false
+    @Volatile
+    private var batchTotal = 0
+    @Volatile
+    private var batchPosition = 0
+    @Volatile
+    private var batchLoading = false
+
     // Crash-Safe Pending Resume Journals
     private val _pendingResumeStates = MutableStateFlow<List<ResumeJournalState>>(emptyList())
     val pendingResumeStates: StateFlow<List<ResumeJournalState>> = _pendingResumeStates.asStateFlow()
@@ -981,8 +995,102 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         return true
     }
 
+    /**
+     * Accepts a batch of archives the user shared at once and starts working through them.
+     *
+     * Selection is the only thing that happens eagerly — extraction is destructive in rebuild
+     * mode, so the first archive waits for the normal Extract tap. Everything after it runs on
+     * its own, with the destination and mode the user already confirmed.
+     */
+    fun enqueueIncomingArchives(uris: List<Uri>) {
+        if (uris.isEmpty()) return
+        val app = getApplication<Application>()
+        viewModelScope.launch {
+            val prepared = withContext(Dispatchers.IO) {
+                uris.distinct().mapNotNull { uri ->
+                    val name = StorageHelper.queryFileName(app, uri) ?: return@mapNotNull null
+                    QueuedArchive(uri = uri, name = name, sizeBytes = StorageHelper.queryUriSize(app, uri))
+                }
+            }
+            if (prepared.isEmpty()) return@launch
+            _incomingQueue.value = _incomingQueue.value + prepared
+            if (!batchActive) {
+                batchTotal = _incomingQueue.value.size
+                batchPosition = 0
+                loadNextQueuedArchive(autoRun = false)
+            }
+        }
+    }
+
+    /**
+     * Pops the head of the batch, selects it, and — when [autoRun] is set — extracts it with the
+     * destination and mode the previous archive used. Selection is allowed to fail: a skipped
+     * archive must not strand the ones behind it.
+     */
+    private fun loadNextQueuedArchive(autoRun: Boolean) {
+        val next = _incomingQueue.value.firstOrNull()
+        if (next == null) {
+            if (batchActive) {
+                appendConsoleLines(listOf("[Batch] Queue finished."), flushImmediately = true)
+            }
+            batchActive = false
+            batchTotal = 0
+            batchPosition = 0
+            return
+        }
+
+        batchActive = true
+        _incomingQueue.value = _incomingQueue.value.drop(1)
+        batchPosition += 1
+
+        viewModelScope.launch {
+            appendConsoleLines(
+                listOf("[Batch] $batchPosition of $batchTotal — ${next.name}"),
+                flushImmediately = true
+            )
+            batchLoading = true
+            selectSafUriZeroCopy(next.uri)
+            selectJob?.join()
+            batchLoading = false
+
+            val selectedThisOne = _archiveSummary.value != null &&
+                (_exploringSafUri.value == next.uri || _selectedArchiveFile.value != null)
+            if (!selectedThisOne) {
+                appendConsoleLines(
+                    listOf("[Batch] Skipped '${next.name}': it could not be opened."),
+                    flushImmediately = true
+                )
+                loadNextQueuedArchive(autoRun)
+                return@launch
+            }
+            if (autoRun) {
+                startExtraction(requirePersistentFolder = false)
+            }
+        }
+    }
+
+    /**
+     * A batch only runs the archives it was handed. If the user picks something else while it is
+     * loaded, the batch is abandoned rather than resuming behind their back half an hour later.
+     */
+    private fun abandonBatchIfPickedManually() {
+        if (!batchActive || batchLoading) return
+        val dropped = _incomingQueue.value.size
+        _incomingQueue.value = emptyList()
+        batchActive = false
+        batchTotal = 0
+        batchPosition = 0
+        if (dropped > 0) {
+            appendConsoleLines(
+                listOf("[Batch] Superseded by a manual selection. $dropped queued archive(s) discarded."),
+                flushImmediately = true
+            )
+        }
+    }
+
     fun selectArchive(file: File) {
         if (_extractionProgress.value.status == ExtractionStatus.FINALIZING) return
+        abandonBatchIfPickedManually()
         selectJob?.cancel()
         verifyJob?.cancel()
         verifyJob = null
@@ -1123,6 +1231,7 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
      */
     fun selectSafUriZeroCopy(uri: Uri) {
         if (_extractionProgress.value.status == ExtractionStatus.FINALIZING) return
+        abandonBatchIfPickedManually()
         val app = getApplication<Application>()
         selectJob?.cancel()
         verifyJob?.cancel()
@@ -1844,7 +1953,8 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
                     progress.totalEntries > 1 -> locCtx.getString(R.string.notif_count_many_files, progress.totalEntries)
                     else -> archiveName
                 }
-                val notifTitle = locCtx.getString(R.string.notif_extracting_title, countText)
+                val batchPrefix = if (batchActive && batchTotal > 1) "[$batchPosition/$batchTotal] " else ""
+                val notifTitle = batchPrefix + locCtx.getString(R.string.notif_extracting_title, countText)
                 val fileLine = progress.currentFileName.substringAfterLast('/').ifEmpty { archiveName }
                 val remainingBytes = (progress.totalUncompressedBytes - progress.bytesExtracted).coerceAtLeast(0L)
                 val remainingLine = RebuildNotificationHelper.formatRemainingLine(
@@ -2015,6 +2125,31 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
             }
 
             else -> {}
+        }
+
+        // A shared batch advances itself after the first confirmed extraction. Stop is the one
+        // status that ends the batch: the user said stop, so the queue empties.
+        if (batchActive) {
+            when (progress.status) {
+                ExtractionStatus.COMPLETED,
+                ExtractionStatus.ERROR -> loadNextQueuedArchive(autoRun = true)
+
+                ExtractionStatus.CANCELLED -> {
+                    val dropped = _incomingQueue.value.size
+                    _incomingQueue.value = emptyList()
+                    batchActive = false
+                    batchTotal = 0
+                    batchPosition = 0
+                    if (dropped > 0) {
+                        appendConsoleLines(
+                            listOf("[Batch] Stopped. $dropped queued archive(s) discarded."),
+                            flushImmediately = true
+                        )
+                    }
+                }
+
+                else -> {}
+            }
         }
     }
 
@@ -3213,3 +3348,13 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 }
+
+/**
+ * One archive waiting its turn in a batch shared from another app. The size is recorded at
+ * enqueue time because the URI may not stay queryable for the whole batch.
+ */
+data class QueuedArchive(
+    val uri: Uri,
+    val name: String,
+    val sizeBytes: Long
+)

@@ -212,7 +212,7 @@ private val ActionTileShape = RoundedCornerShape(22.dp)
 
 class MainActivity : ComponentActivity() {
 
-    private var pendingIncomingUri by mutableStateOf<Uri?>(null)
+    private var pendingIncomingUris by mutableStateOf<List<Uri>>(emptyList())
     private var pendingShortcutAction by mutableStateOf<String?>(null)
     private var pendingUpdateIntent by mutableStateOf<Intent?>(null)
 
@@ -227,7 +227,7 @@ class MainActivity : ComponentActivity() {
         }
         super.onCreate(savedInstanceState)
 
-        extractUriFromIntent(intent)?.let { pendingIncomingUri = it }
+        extractUrisFromIntent(intent).takeIf { it.isNotEmpty() }?.let { pendingIncomingUris = it }
         extractShortcutActionFromIntent(intent)?.let { pendingShortcutAction = it }
         extractUpdateIntent(intent)?.let { pendingUpdateIntent = it }
 
@@ -247,16 +247,22 @@ class MainActivity : ComponentActivity() {
                 accentPalette = accentPalette,
                 appLanguage = appLanguage
             ) {
-                val incoming = pendingIncomingUri
+                val incoming = pendingIncomingUris
                 val hasCompletedOnboarding by rebuildViewModel.hasCompletedOnboarding.collectAsStateWithLifecycle()
                 LaunchedEffect(incoming, hasCompletedOnboarding) {
-                    if (incoming != null && hasCompletedOnboarding) {
-                        StorageHelper.takePersistablePermission(this@MainActivity, incoming)
+                    if (incoming.isNotEmpty() && hasCompletedOnboarding) {
+                        incoming.forEach { uri ->
+                            StorageHelper.takePersistablePermission(this@MainActivity, uri)
+                        }
 
                         rebuildViewModel.closeSettings()
                         rebuildViewModel.switchTab(ScreenTab.EXTRACT)
-                        rebuildViewModel.selectSafUriZeroCopy(incoming)
-                        pendingIncomingUri = null
+                        if (incoming.size == 1) {
+                            rebuildViewModel.selectSafUriZeroCopy(incoming.first())
+                        } else {
+                            rebuildViewModel.enqueueIncomingArchives(incoming)
+                        }
+                        pendingIncomingUris = emptyList()
                     }
                 }
                 val shortcutAction = pendingShortcutAction
@@ -309,7 +315,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        extractUriFromIntent(intent)?.let { pendingIncomingUri = it }
+        extractUrisFromIntent(intent).takeIf { it.isNotEmpty() }?.let { pendingIncomingUris = it }
         extractShortcutActionFromIntent(intent)?.let { pendingShortcutAction = it }
         extractUpdateIntent(intent)?.let { pendingUpdateIntent = it }
     }
@@ -334,19 +340,33 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun extractUriFromIntent(intent: Intent?): Uri? {
-        if (intent == null) return null
+    private fun extractUrisFromIntent(intent: Intent?): List<Uri> {
+        if (intent == null) return emptyList()
         return when (intent.action) {
-            Intent.ACTION_VIEW -> intent.data
-            Intent.ACTION_SEND -> {
+            Intent.ACTION_VIEW -> listOfNotNull(intent.data)
+
+            Intent.ACTION_SEND -> listOfNotNull(
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
                 } else {
                     @Suppress("DEPRECATION")
                     intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
                 } ?: intent.data
+            )
+
+            // Multi-select share. The manifest has advertised this action all along; until now
+            // nothing read EXTRA_STREAM as a list, so sharing several archives did nothing.
+            Intent.ACTION_SEND_MULTIPLE -> {
+                val streams = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
+                }
+                streams?.filterNotNull().orEmpty()
             }
-            else -> null
+
+            else -> emptyList()
         }
     }
 

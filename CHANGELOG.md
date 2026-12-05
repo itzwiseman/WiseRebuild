@@ -5,6 +5,11 @@ What changed for the person using the app. Internal work is not listed here — 
 
 ## Unreleased
 
+### Added
+- Sharing several archives at once now works. They queue up: the first opens for review, and
+  after one Extract tap the rest run on their own with the same folder and mode. Stop ends the
+  batch and discards what is left, and picking a different archive by hand does the same.
+
 ### Fixed
 - RAR is gone from the create picker, the share sheet, and the open-with list. It was offered
   in all three, but no RAR decoder was ever linked in, so a `.rar` file failed with a message
