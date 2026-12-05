@@ -108,6 +108,7 @@ fun ArchiveExplorerScreen(
     val currentFolderPath by viewModel.currentFolderPath.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val selectedPaths by viewModel.selectedExplorerPaths.collectAsStateWithLifecycle()
+    val hasNestedParent by viewModel.hasNestedParent.collectAsStateWithLifecycle()
     val archivePassword by viewModel.archivePassword.collectAsStateWithLifecycle()
     val extractionProgressState = viewModel.extractionProgress.collectAsStateWithLifecycle()
     val showPersistentFolderPrompt by viewModel.showPersistentFolderPrompt.collectAsStateWithLifecycle()
@@ -543,6 +544,36 @@ fun ArchiveExplorerScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
+                            if (hasNestedParent) {
+                                item(key = "crumb_nested_parent") {
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = secondaryContainer,
+                                        modifier = Modifier
+                                            .clickable { viewModel.returnToParentArchive() }
+                                            .testTag("explorer_nested_parent_crumb")
+                                    ) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                                contentDescription = null,
+                                                tint = onSecondaryContainer,
+                                                modifier = Modifier.size(13.dp)
+                                            )
+                                            Text(
+                                                text = stringResource(R.string.explorer_parent_archive),
+                                                color = onSecondaryContainer,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 12.sp
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                             item(key = "crumb_root") {
                                 Surface(
                                     shape = CircleShape,
@@ -674,6 +705,8 @@ fun ArchiveExplorerScreen(
                             onClick = {
                                 if (entry.isDirectory) {
                                     viewModel.navigateToFolder(entry.path)
+                                } else if (isNestedArchiveName(entry.name)) {
+                                    viewModel.openNestedArchiveEntry(entry)
                                 } else {
                                     scope.launch {
                                         val preview = withContext(Dispatchers.IO) {
@@ -945,3 +978,20 @@ private fun ExplorerExtractionFeedbackBanner(
     }
 }
 
+
+/**
+ * Names the app can open as an archive, matched on the entry name inside a parent archive.
+ * Kept next to the explorer rather than in the engine: this only decides whether a tap should
+ * descend into the entry instead of showing a byte preview.
+ */
+private fun isNestedArchiveName(name: String): Boolean {
+    val lower = name.lowercase()
+    return lower.endsWith(".zip") ||
+        lower.endsWith(".apk") ||
+        lower.endsWith(".jar") ||
+        lower.endsWith(".7z") ||
+        lower.endsWith(".tar") ||
+        lower.endsWith(".tar.gz") ||
+        lower.endsWith(".tgz") ||
+        lower.endsWith(".gz")
+}

@@ -272,6 +272,14 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
     private val _exploringArchiveName = MutableStateFlow("")
     val exploringArchiveName: StateFlow<String> = _exploringArchiveName.asStateFlow()
 
+    // Nested browsing: opening an archive stored inside another one moves the explorer into a
+    // cached copy. These hold the parent so the breadcrumb can walk back out unchanged.
+    private val _hasNestedParent = MutableStateFlow(false)
+    val hasNestedParent: StateFlow<Boolean> = _hasNestedParent.asStateFlow()
+    private var nestedParentFile: File? = null
+    private var nestedParentUri: Uri? = null
+    private var nestedTempFile: File? = null
+
     private val _explorerAllEntries = MutableStateFlow<List<ZipEntryInfo>>(emptyList())
     val explorerAllEntries: StateFlow<List<ZipEntryInfo>> = _explorerAllEntries.asStateFlow()
 
@@ -1088,8 +1096,97 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    /**
+     * Opens an archive that lives inside the archive currently being browsed.
+     *
+     * The nested file is unpacked into the preview cache and then treated as any other selected
+     * archive — the explorer and the extract sheet both move to it. The parent archive is never
+     * modified, and the cached copy is disposable: settings can clear the preview cache, and a
+     * fresh one replaces it the next time the entry is opened.
+     */
+    fun openNestedArchiveEntry(entry: ZipEntryInfo) {
+        if (entry.isDirectory) return
+        val app = getApplication<Application>()
+        val parentName = _exploringArchiveName.value
+        viewModelScope.launch {
+            val cacheDir = withContext(Dispatchers.IO) {
+                File(StorageHelper.getTempDir(app), "nested").apply { mkdirs() }
+            }
+            val freeBytes = withContext(Dispatchers.IO) { cacheDir.usableSpace }
+            if (entry.uncompressedSize > freeBytes) {
+                appendConsoleLines(
+                    listOf(
+                        "[Nested] '${entry.name}' needs ${StorageHelper.formatBytes(entry.uncompressedSize)} " +
+                            "and ${StorageHelper.formatBytes(freeBytes)} is free."
+                    ),
+                    flushImmediately = true
+                )
+                return@launch
+            }
+            val extracted = withContext(Dispatchers.IO) {
+                // Stale copies from earlier sessions would otherwise pile up in the cache.
+                cacheDir.listFiles()?.forEach { stale ->
+                    if (System.currentTimeMillis() - stale.lastModified() > 60L * 60L * 1000L) {
+                        stale.delete()
+                    }
+                }
+                StorageHelper.extractSingleArchiveEntry(
+                    context = app,
+                    archiveFile = _exploringArchive.value,
+                    safUri = _exploringSafUri.value,
+                    entry = entry,
+                    destDir = cacheDir,
+                    password = _archivePassword.value.ifEmpty { null }
+                )
+            }
+            if (extracted == null || !extracted.exists()) {
+                appendConsoleLines(
+                    listOf("[Nested] Could not unpack '${entry.path}' from $parentName."),
+                    flushImmediately = true
+                )
+                return@launch
+            }
+            appendConsoleLines(
+                listOf(
+                    "[Nested] Opening '${entry.path}' from $parentName " +
+                        "(${StorageHelper.formatBytes(extracted.length())} in preview cache)"
+                ),
+                flushImmediately = true
+            )
+            nestedParentFile = _exploringArchive.value
+            nestedParentUri = _exploringSafUri.value
+            nestedTempFile = extracted
+            _hasNestedParent.value = nestedParentFile != null || nestedParentUri != null
+            selectArchive(extracted)
+        }
+    }
+
+    /**
+     * Walks back out of a nested archive to whatever it was opened from. The cached copy is left
+     * in place so re-entering costs nothing; the preview cache sweep removes it later.
+     */
+    fun returnToParentArchive() {
+        val parentFile = nestedParentFile
+        val parentUri = nestedParentUri
+        nestedParentFile = null
+        nestedParentUri = null
+        nestedTempFile = null
+        _hasNestedParent.value = false
+        when {
+            parentFile != null && parentFile.exists() -> selectArchive(parentFile)
+            parentUri != null -> selectSafUriZeroCopy(parentUri)
+        }
+    }
+
     fun selectArchive(file: File) {
         if (_extractionProgress.value.status == ExtractionStatus.FINALIZING) return
+        // Any archive picked by hand replaces the nested chain; only the cached copy opened by
+        // openNestedArchiveEntry keeps the parent link alive.
+        if (file != nestedTempFile) {
+            nestedParentFile = null
+            nestedParentUri = null
+            _hasNestedParent.value = false
+        }
         abandonBatchIfPickedManually()
         selectJob?.cancel()
         verifyJob?.cancel()
@@ -1231,6 +1328,10 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
      */
     fun selectSafUriZeroCopy(uri: Uri) {
         if (_extractionProgress.value.status == ExtractionStatus.FINALIZING) return
+        nestedParentFile = null
+        nestedParentUri = null
+        nestedTempFile = null
+        _hasNestedParent.value = false
         abandonBatchIfPickedManually()
         val app = getApplication<Application>()
         selectJob?.cancel()
