@@ -48,6 +48,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
+      - name: Check launcher resources
+        run: sh tools/check-launcher-resources.sh
+
       - name: Set up Java 17
         uses: actions/setup-java@v5
         with:
