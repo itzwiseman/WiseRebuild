@@ -1,23 +1,20 @@
 name: Build APK
 
-# Push to main and a downloadable APK appears, with no secrets and no manual dispatch.
+# Push to main and a development APK appears as a workflow artifact.
 #
-# One stable URL, always current:
+# These builds are debug-signed and stamped 1.1.<run>. They are not GitHub Releases: the
+# releases page carries only the official build, so a user who opens it never has to choose
+# between a pre-release and the stable download. Development APKs live on the run page:
 #
-#   https://github.com/<owner>/<repo>/releases/download/debug/WiseRebuild-latest.apk
+#   https://github.com/<owner>/<repo>/actions/workflows/latest-apk.yml
 #
-# This workflow owns exactly one GitHub Release, on the tag `debug`, and overwrites its assets
-# on every push. That keeps the releases page to two entries — the signed official release and
-# this one — instead of a growing list of builds nobody should be choosing between.
+# The stable URL belongs to release-apk.yml:
 #
-# The `debug` release is flagged **pre-release**. That matters twice over: `/releases/latest`
-# keeps resolving to the signed official release, and the in-app updater (which ignores
-# pre-releases) never offers a debug build to someone running a stable install.
+#   https://github.com/<owner>/<repo>/releases/latest/download/WiseRebuild-latest.apk
 #
-# The build is debug-signed. It installs and updates fine as long as the debug keystore is
-# the same every run, which is why the keystore is cached below. If the cache is evicted, the
-# next APK carries a new key and Android refuses to update over the old one — uninstall once,
-# then updates resume.
+# Artifacts expire after 30 days. If the debug keystore cache is evicted, the next APK
+# carries a new key and Android refuses to update over an older development install —
+# uninstall once, then updates resume.
 
 on:
   push:
@@ -26,7 +23,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-apk
@@ -143,44 +140,16 @@ jobs:
           fi
           "$APKSIGNER" verify --verbose --print-certs "$APK_PATH"
 
-      - name: Point the debug tag at this commit
-        run: |
-          set -euo pipefail
-          git tag -f debug "${GITHUB_SHA}"
-          git push --force origin refs/tags/debug
+      # Development builds are artifacts, not releases. The releases page is reserved for
+      # official builds so a user choosing what to download never has to pick between a
+      # pre-release and the stable one.
+      - name: Upload development APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: WiseRebuild-development-${{ github.run_number }}
+          path: |
+            ${{ env.APK_PATH }}
+            ${{ env.SHA_PATH }}
+          if-no-files-found: error
+          retention-days: 30
 
-      - name: Publish development pre-release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-
-          TAG="debug"
-          NOTES="${RUNNER_TEMP}/notes.md"
-
-          # The release body is the newest changelog section, verbatim. No build metadata,
-          # no checksum instructions — the asset is one tap below and the changelog is the
-          # only thing a user needs to decide whether to install it.
-          {
-            printf 'Development build of `main`, rebuilt on every push.\n\n'
-            awk '
-              /^## / { if (p++) exit }
-              p == 1 { print }
-            ' CHANGELOG.md
-            printf '\nDownload `WiseRebuild-latest.apk` below.\n'
-          } > "$NOTES"
-
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            # The development release is a single rolling entry: assets replaced in place.
-            gh release upload "$TAG" "$APK_PATH" "$SHA_PATH" --clobber
-            gh release edit "$TAG" \
-              --title "Wise Rebuild ${VERSION} (development)" \
-              --notes-file "$NOTES" \
-              --prerelease
-          else
-            gh release create "$TAG" "$APK_PATH" "$SHA_PATH" \
-              --target "${GITHUB_SHA}" \
-              --title "Wise Rebuild ${VERSION} (development)" \
-              --notes-file "$NOTES" \
-              --prerelease
-          fi

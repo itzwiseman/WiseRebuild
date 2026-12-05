@@ -16,8 +16,8 @@ android {
     applicationId = "com.wiserebuild.app"
     minSdk = 24
     targetSdk = 36
-    versionCode = 2
-    versionName = "1.1.0"
+    versionCode = 15
+    versionName = "1.1.15"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

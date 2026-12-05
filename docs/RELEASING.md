@@ -4,16 +4,16 @@ This guide walks the repository maintainer through generating a permanent Androi
 
 ---
 
-## 0. How the two release channels work
+## 0. How the two build channels work
 
-There are exactly two things a user can download, and they are deliberately different:
+There are exactly two things a build can be, and only one of them is a GitHub Release:
 
-| Channel | Workflow | GitHub flag | URL |
+| Channel | Workflow | Output | Where |
 | :--- | :--- | :--- | :--- |
-| Development build | `latest-apk.yml` (every push) | pre-release | `/releases/tag/debug` |
-| Official release | `release-apk.yml` (manual) | latest | `/releases/latest` |
+| Development | `latest-apk.yml` (every push) | workflow artifact, debug-signed | run page → *Artifacts* |
+| Official | `release-apk.yml` (manual) | GitHub Release, `latest` | `/releases/latest` |
 
-A pre-release never becomes `latest`, so the rolling `debug` entry can be replaced on every push without ever being offered to a user as the stable download. The in-app updater also ignores pre-releases, which means a stable install is never offered a debug build. Keep this split: if a debug build is ever published without `--prerelease`, `/releases/latest` starts pointing at an unsigned-for-release APK and users get a version they cannot update over.
+Deleting the pre-release indirection keeps the releases page honest: a user opening it sees one download and cannot pick a debug build by mistake. The in-app updater reads `/releases/latest`, which also means a development build is never offered as an update. If a release is ever published as a draft or pre-release, `latest` keeps pointing at whatever was published before it — check that the row says **Latest** after publishing.
 
 ---
 

@@ -15,8 +15,9 @@ archive.
 ## Install
 
 - **Release build** — [download the latest release](https://github.com/itzwiseman/WiseRebuild/releases/latest).
-- **Development build** — [the pre-release](https://github.com/itzwiseman/WiseRebuild/releases/tag/debug)
-  is rebuilt from `main` on every push. Newer, occasionally rougher.
+- **Development build** — the newest APK from the [Actions workflow](https://github.com/itzwiseman/WiseRebuild/actions/workflows/latest-apk.yml)
+  is rebuilt from `main` on every push. Download it from that run's *Artifacts* section. Newer,
+  occasionally rougher, kept for 30 days.
 
 Android 7.0 (API 24) or newer. Release builds are signed with a stable key, so they update in
 place. Development builds are debug-signed — newer, occasionally rougher, and they will not
