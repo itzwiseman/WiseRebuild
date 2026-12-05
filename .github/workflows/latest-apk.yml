@@ -61,14 +61,23 @@ jobs:
         run: chmod +x ./gradlew
 
       # Every build gets a version that is both monotonically increasing and identical in
-      # the APK and the release tag. The updater compares versionName, the installer compares
-      # versionCode, and both have to agree with the tag or the update is rejected.
+      # the APK and the release notes. The updater compares versionName, the installer compares
+      # versionCode, and both have to agree with what is published or the update is rejected.
+      #
+      # The major.minor prefix comes from app/build.gradle.kts, so a development build of the
+      # 1.1 line is 1.1.<run>, not a hard-coded 1.0.<run> that drifts from the release version.
       - name: Stamp build number
         run: |
           set -euo pipefail
+          BASE_VERSION_NAME=$(sed -n 's/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)
+          BASE_MM=$(printf '%s' "$BASE_VERSION_NAME" | cut -d. -f1,2)
+          if [ -z "$BASE_MM" ]; then
+            echo "::error::Could not parse versionName from app/build.gradle.kts."
+            exit 1
+          fi
           sed -i "s/^    versionCode = [0-9]\+$/    versionCode = ${GITHUB_RUN_NUMBER}/" app/build.gradle.kts
-          sed -i "s/^    versionName = \"[^\"]*\"$/    versionName = \"1.0.${GITHUB_RUN_NUMBER}\"/" app/build.gradle.kts
-          echo "VERSION=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+          sed -i "s/^    versionName = \"[^\"]*\"$/    versionName = \"${BASE_MM}.${GITHUB_RUN_NUMBER}\"/" app/build.gradle.kts
+          echo "VERSION=${BASE_MM}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
           grep -nE '^[[:space:]]+(versionCode|versionName)' app/build.gradle.kts
 
       # Stable debug key so consecutive builds can update each other in place.
