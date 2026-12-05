@@ -35,6 +35,10 @@ class ArchiveSalvageEngineTest {
 
         val target = File(tempFolder.root, "rescued.zip")
         val result = ArchiveSalvageEngine.salvage(source, target)
+        println(
+            "salvage: source=${source.length()} recovered=${result.recoveredEntries} " +
+                "skipped=${result.skippedEntries} output=${result.bytesWritten}"
+        )
 
         assertEquals(2, result.recoveredEntries)
         val rescued = readZip(target)

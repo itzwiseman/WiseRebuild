@@ -28,6 +28,9 @@ What changed for the person using the app. Internal work is not listed here — 
 - The bottom dock has its own glyph set — a tray with the arrow going in, the arrow coming
   out, an archive grid, and a journal clock — instead of the Material archive icons every
   extractor uses.
+- Every surface added since 1.3.0 — Convert, Trim, the overwrite prompt, rescue, the saved
+  password screen — is translated into all 32 languages the app ships with, instead of falling
+  back to English in the middle of a translated screen.
 
 ## 1.3.0 — 2026-12-05
 

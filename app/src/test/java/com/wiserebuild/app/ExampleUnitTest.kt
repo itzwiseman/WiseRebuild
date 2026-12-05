@@ -565,8 +565,10 @@ class ExampleUnitTest {
         assertTrue(com.wiserebuild.app.model.AppLanguage.filterByQuery("nonexistent_lang").isEmpty())
 
         assertEquals("Blue", com.wiserebuild.app.model.AppAccentPalette.OCEAN.label)
-        assertEquals("Default tint", com.wiserebuild.app.model.AppAccentPalette.OCEAN.subtitle)
+        assertEquals("Hyper blue", com.wiserebuild.app.model.AppAccentPalette.OCEAN.subtitle)
         assertEquals("Signature green", com.wiserebuild.app.model.AppAccentPalette.EMERALD.subtitle)
+        assertEquals("Signal", com.wiserebuild.app.model.AppAccentPalette.SIGNAL.label)
+        assertEquals("Bench lime", com.wiserebuild.app.model.AppAccentPalette.SIGNAL.subtitle)
     }
 
     @Test
