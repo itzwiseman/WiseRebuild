@@ -3,6 +3,8 @@ package com.wiserebuild.app.ui.theme
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font
+import com.wiserebuild.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
@@ -22,6 +24,16 @@ import androidx.compose.ui.unit.sp
  */
 
 val SystemSans = FontFamily.SansSerif
+
+/// Bundled display face. Sora carries the geometric, slightly mechanical tone this app
+/// wants for titles; body stays on the platform sans so long-form text keeps native
+/// metrics. Weight instances resolve through the variable axis on Android 8 and later.
+val DisplayFont = FontFamily(
+    Font(R.font.sora_display, FontWeight.Normal),
+    Font(R.font.sora_display, FontWeight.Medium),
+    Font(R.font.sora_display, FontWeight.SemiBold),
+    Font(R.font.sora_display, FontWeight.Bold)
+)
 val JetBrainsMonoFontFamily = FontFamily.Monospace
 
 // Kept so older imports resolve; both now point at the system sans.
@@ -31,7 +43,7 @@ val PlusJakartaFontFamily = SystemSans
 val Typography = Typography(
     // Page title — 34 pt
     displayLarge = TextStyle(
-        fontFamily = SystemSans,
+        fontFamily = DisplayFont,
         fontWeight = FontWeight.Bold,
         fontSize = 34.sp,
         lineHeight = 41.sp,
@@ -39,7 +51,7 @@ val Typography = Typography(
     ),
     // Screen title — 28 pt
     displayMedium = TextStyle(
-        fontFamily = SystemSans,
+        fontFamily = DisplayFont,
         fontWeight = FontWeight.Bold,
         fontSize = 28.sp,
         lineHeight = 34.sp,
@@ -47,7 +59,7 @@ val Typography = Typography(
     ),
     // Sheet title — 22 pt
     displaySmall = TextStyle(
-        fontFamily = SystemSans,
+        fontFamily = DisplayFont,
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
         lineHeight = 28.sp,
@@ -55,7 +67,7 @@ val Typography = Typography(
     ),
     // Section heading — 20 pt
     headlineLarge = TextStyle(
-        fontFamily = SystemSans,
+        fontFamily = DisplayFont,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 25.sp,
@@ -63,7 +75,7 @@ val Typography = Typography(
     ),
     // Section heading, used for group headers
     headlineMedium = TextStyle(
-        fontFamily = SystemSans,
+        fontFamily = DisplayFont,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 25.sp,
@@ -71,7 +83,7 @@ val Typography = Typography(
     ),
     // Bar title — 17 pt bold
     headlineSmall = TextStyle(
-        fontFamily = SystemSans,
+        fontFamily = DisplayFont,
         fontWeight = FontWeight.Bold,
         fontSize = 17.sp,
         lineHeight = 22.sp,

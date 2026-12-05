@@ -134,6 +134,7 @@ import com.wiserebuild.app.model.CompressionStatus
 import com.wiserebuild.app.model.ExtractionStatus
 import com.wiserebuild.app.ui.RebuildViewModel
 import com.wiserebuild.app.ui.ScreenTab
+import com.wiserebuild.app.ui.components.BenchIcons
 import com.wiserebuild.app.ui.components.ExpressiveMotion
 import com.wiserebuild.app.ui.components.HapticUtil
 import com.wiserebuild.app.ui.screens.ArchiveExplorerScreen
@@ -179,32 +180,32 @@ private val PagerDockTabs = listOf(
         title = "Unpack",
         titleResId = R.string.nav_unpack,
         testTag = "nav_extract",
-        selectedIcon = Icons.Filled.Unarchive,
-        unselectedIcon = Icons.Outlined.Unarchive
+        selectedIcon = BenchIcons.UnpackSelected,
+        unselectedIcon = BenchIcons.Unpack
     ),
     DockTabSpec(
         tab = ScreenTab.COMPRESS,
         title = "Pack",
         titleResId = R.string.nav_pack,
         testTag = "nav_compress",
-        selectedIcon = Icons.Filled.Archive,
-        unselectedIcon = Icons.Outlined.Archive
+        selectedIcon = BenchIcons.PackSelected,
+        unselectedIcon = BenchIcons.Pack
     ),
     DockTabSpec(
         tab = ScreenTab.EXPLORER,
         title = "Browse",
         titleResId = R.string.nav_browse,
         testTag = "nav_explorer",
-        selectedIcon = Icons.Filled.FolderOpen,
-        unselectedIcon = Icons.Outlined.FolderOpen
+        selectedIcon = BenchIcons.BrowseSelected,
+        unselectedIcon = BenchIcons.Browse
     ),
     DockTabSpec(
         tab = ScreenTab.HISTORY,
         title = "History",
         titleResId = R.string.nav_history,
         testTag = "nav_history",
-        selectedIcon = Icons.Filled.History,
-        unselectedIcon = Icons.Outlined.History
+        selectedIcon = BenchIcons.JournalSelected,
+        unselectedIcon = BenchIcons.Journal
     )
 )
 

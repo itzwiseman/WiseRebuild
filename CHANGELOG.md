@@ -3,6 +3,16 @@
 What changed for the person using the app. Internal work is not listed here — for that, see
 [Git commits](https://github.com/itzwiseman/WiseRebuild/commits/main).
 
+## Unreleased
+
+### Changed
+- Display type is now Sora, bundled with the app, used for every title and heading; body copy
+  keeps the system face so long text stays native. A bundled OFL notice lives in
+  `docs/THIRD_PARTY_NOTICES.md`.
+- The bottom dock has its own glyph set — a tray with the arrow going in, the arrow coming
+  out, an archive grid, and a journal clock — instead of the Material archive icons every
+  extractor uses.
+
 ## 1.3.0 — 2026-12-05
 
 ### Added
