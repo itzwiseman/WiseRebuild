@@ -64,6 +64,7 @@ object ArchiveConvertEngine {
         target: File,
         targetFormat: TargetFormat,
         password: String? = null,
+        maxMemoryLimitKb: Int? = null,
         shouldContinue: () -> Boolean = { true },
         onEntry: (index: Int, name: String) -> Unit = { _, _ -> }
     ): ConvertResult {
@@ -71,7 +72,7 @@ object ArchiveConvertEngine {
         if (target.exists()) target.delete()
         target.parentFile?.mkdirs()
 
-        val reader = openSource(source, sourceFormat, password)
+        val reader = openSource(source, sourceFormat, password, maxMemoryLimitKb)
         var entries = 0
         var bytesRead = 0L
 
@@ -188,10 +189,15 @@ object ArchiveConvertEngine {
         )
     }
 
-    private fun openSource(source: File, format: String, password: String?): EntrySource {
+    private fun openSource(
+        source: File,
+        format: String,
+        password: String?,
+        maxMemoryLimitKb: Int?
+    ): EntrySource {
         return when (format.uppercase()) {
             "ZIP", "APK" -> ZipSource(source, password)
-            "SEVEN_Z", "7Z" -> SevenZSource(source, password)
+            "SEVEN_Z", "7Z" -> SevenZSource(source, password, maxMemoryLimitKb)
             "TAR" -> TarSource(source)
             else -> throw ConvertException("$format archives cannot be converted yet.")
         }
@@ -231,13 +237,16 @@ object ArchiveConvertEngine {
         }
     }
 
-    private class SevenZSource(source: File, password: String?) : EntrySource {
-        private val channel = FileInputStream(source).channel
-        private val seven: SevenZFile = CommonsCompressBufferStrategy.openDirectSevenZFile(
-            channel = channel,
-            archiveName = source.name,
-            password = password
-        )
+    private class SevenZSource(
+        source: File,
+        password: String?,
+        maxMemoryLimitKb: Int?
+    ) : EntrySource {
+        private val seven: SevenZFile = SevenZFile.builder().apply {
+            setFile(source)
+            if (!password.isNullOrEmpty()) setPassword(password.toCharArray())
+            if (maxMemoryLimitKb != null && maxMemoryLimitKb > 0) setMaxMemoryLimitKb(maxMemoryLimitKb)
+        }.get()
         private var currentIsDirectory = false
 
         override fun nextEntry(): SourceEntry? {
@@ -257,7 +266,6 @@ object ArchiveConvertEngine {
 
         override fun close() {
             runCatching { seven.close() }
-            runCatching { channel.close() }
         }
     }
 

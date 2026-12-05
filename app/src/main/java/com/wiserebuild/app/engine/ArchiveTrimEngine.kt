@@ -102,6 +102,13 @@ object ArchiveTrimEngine {
             throw TrimException("Could not rewrite the archive: ${e.message}", e)
         }
 
+        // A trim that removed everything is almost always a selection mistake, and an empty ZIP
+        // is not a useful result. Fail loudly instead of writing a 22-byte file.
+        if (kept == 0) {
+            runCatching { destination.delete() }
+            throw TrimException("Nothing left after trimming — every entry was selected.")
+        }
+
         // A trim that lost the archive's tail must not be handed back as a success.
         val written = destination.length()
         if (kept > 0 && written <= 22L) {

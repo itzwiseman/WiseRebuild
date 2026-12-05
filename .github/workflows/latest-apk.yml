@@ -131,6 +131,11 @@ jobs:
           path: debug.keystore
           key: wiserebuild-debug-keystore-v1
 
+      # The engine tests are the only proof that trim, convert, rescue and the rebuild paths
+      # still behave. They gate the APK: a build that compiles but breaks an engine is not a build.
+      - name: Run engine unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 

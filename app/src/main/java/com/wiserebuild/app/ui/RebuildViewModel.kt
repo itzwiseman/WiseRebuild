@@ -3407,7 +3407,10 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
                         sourceFormat = summary.format.name,
                         target = prepared.workingFile,
                         targetFormat = target,
-                        password = _archivePassword.value.ifEmpty { null }
+                        password = _archivePassword.value.ifEmpty { null },
+                        maxMemoryLimitKb =
+                            com.wiserebuild.app.engine.CommonsCompressBufferStrategy
+                                .computeSafeSevenZMemoryLimitKb(app)
                     )
                     if (prepared.requiresSafStreamOnFinish) {
                         val docUri = prepared.documentUri
