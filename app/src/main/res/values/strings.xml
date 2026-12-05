@@ -573,6 +573,7 @@
     <string name="explorer_extracted_banner">Extracted %1$d item(s) (%2$s)</string>
     <string name="explorer_view_files_button">View Files</string>
     <string name="explorer_batch_selected_count">%1$d item(s) selected for batch unpack</string>
+    <string name="explorer_batch_unpack">Unpack %1$d</string>
     <string name="explorer_invert_selection">Invert</string>
     <string name="explorer_root_crumb">root</string>
     <string name="explorer_results_count">%1$d result(s)</string>

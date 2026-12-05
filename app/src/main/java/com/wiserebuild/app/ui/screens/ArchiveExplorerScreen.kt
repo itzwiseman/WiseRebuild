@@ -458,6 +458,25 @@ fun ArchiveExplorerScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
+                            // The selection bar has always counted and inverted checkboxes without
+                            // offering the one action they exist for. Unpack runs the same path as
+                            // the Extract button, restricted to the ticked entries, standard mode.
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = primary,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(50))
+                                    .clickable { viewModel.extractSelectedExplorerEntries() }
+                                    .testTag("explorer_unpack_selected_button")
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.explorer_batch_unpack, selectedPaths.size),
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = onPrimary,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+                                )
+                            }
                             Text(
                                 text = stringResource(R.string.explorer_invert_selection),
                                 fontSize = 12.sp,
