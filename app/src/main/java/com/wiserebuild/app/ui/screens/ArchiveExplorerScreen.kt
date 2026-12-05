@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.FolderSpecial
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelectAll
@@ -86,6 +87,7 @@ import com.wiserebuild.app.ui.components.ExpressiveCloverIcon
 import com.wiserebuild.app.ui.components.ExpressiveGroupPosition
 import com.wiserebuild.app.ui.components.ExpressiveGroupedCard
 import com.wiserebuild.app.ui.components.ExpressiveShapes
+import com.wiserebuild.app.ui.components.ArchiveXRaySheet
 import com.wiserebuild.app.ui.components.FileViewerDialog
 import com.wiserebuild.app.ui.components.groupPositionFor
 import kotlinx.coroutines.Dispatchers
@@ -122,6 +124,7 @@ fun ArchiveExplorerScreen(
 
     var activeEntry by remember { mutableStateOf<ZipEntryInfo?>(null) }
     var activePreview by remember { mutableStateOf<FilePreviewData?>(null) }
+    var showXRay by remember { mutableStateOf(false) }
 
     val destinationFolderPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree()
@@ -183,13 +186,14 @@ fun ArchiveExplorerScreen(
     }
 
     val hasOpenedArchive = exploringArchive != null || exploringSafUri != null
-    val hasInternalBackState = activeEntry != null ||
+    val hasInternalBackState = showXRay || activeEntry != null ||
         selectedPaths.isNotEmpty() ||
         searchQuery.isNotEmpty() ||
         currentFolderPath.isNotEmpty()
 
     BackHandler(enabled = hasInternalBackState) {
         when {
+            showXRay -> showXRay = false
             activeEntry != null -> {
                 activeEntry = null
                 activePreview = null
@@ -198,6 +202,39 @@ fun ArchiveExplorerScreen(
             searchQuery.isNotEmpty() -> viewModel.setSearchQuery("")
             currentFolderPath.isNotEmpty() -> viewModel.navigateUpFolder()
         }
+    }
+
+    if (showXRay && hasOpenedArchive) {
+        ArchiveXRaySheet(
+            archiveName = exploringArchiveName,
+            entries = allEntries,
+            loadThumbnail = { entry ->
+                StorageHelper.readArchiveEntryPreview(
+                    context = context,
+                    archiveFile = exploringArchive,
+                    safUri = exploringSafUri,
+                    entry = entry,
+                    password = archivePassword.ifEmpty { null }
+                ).imageBytes
+            },
+            onEntryClick = { entry ->
+                showXRay = false
+                scope.launch {
+                    val preview = withContext(Dispatchers.IO) {
+                        StorageHelper.readArchiveEntryPreview(
+                            context = context,
+                            archiveFile = exploringArchive,
+                            safUri = exploringSafUri,
+                            entry = entry,
+                            password = archivePassword.ifEmpty { null }
+                        )
+                    }
+                    activeEntry = entry
+                    activePreview = preview
+                }
+            },
+            onDismiss = { showXRay = false }
+        )
     }
 
     if (activeEntry != null && activePreview != null && hasOpenedArchive) {
@@ -620,6 +657,37 @@ fun ArchiveExplorerScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f)
                     )
+                }
+
+                if (allEntries.isNotEmpty()) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = secondaryContainer,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .clickable { showXRay = true }
+                            .testTag("explorer_xray_button")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.GridView,
+                                contentDescription = null,
+                                tint = onSecondaryContainer,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = "X-ray",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = onSecondaryContainer
+                            )
+                        }
+                    }
                 }
 
                 if (selectableFilesInView.isNotEmpty()) {
