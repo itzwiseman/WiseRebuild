@@ -3,7 +3,7 @@
 What changed for the person using the app. Internal work is not listed here — for that, see
 [Git commits](https://github.com/itzwiseman/WiseRebuild/commits/main).
 
-## Unreleased
+## 1.3.0 — 2026-12-05
 
 ### Added
 - Encrypted archives can remember their password. Enter it once with **Remember this
