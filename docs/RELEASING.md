@@ -15,6 +15,8 @@ There are exactly two things a build can be, and only one of them is a GitHub Re
 
 Deleting the pre-release indirection keeps the releases page honest: a user opening it sees one download and cannot pick a debug build by mistake. The in-app updater reads `/releases/latest`, which also means a development build is never offered as an update. If a release is ever published as a draft or pre-release, `latest` keeps pointing at whatever was published before it — check that the row says **Latest** after publishing.
 
+**Signing note.** `v1.1.15` was built by `latest-apk.yml` and is therefore debug-signed — there is no release keystore in Actions yet. When the first release-key-signed build ships, Android sees a different certificate and requires one uninstall before updates resume on the new key.
+
 ---
 
 ## 1. Critical Signing Key Warning
