@@ -18,6 +18,7 @@ import com.wiserebuild.app.data.IoConsoleLogStore
 import com.wiserebuild.app.data.LanguageHelper
 import com.wiserebuild.app.data.ResumeJournalManager
 import com.wiserebuild.app.data.StorageHelper
+import com.wiserebuild.app.engine.ArchiveTrimEngine
 import com.wiserebuild.app.engine.ArchiveVerifierEngine
 import com.wiserebuild.app.engine.RebuildCompressEngine
 import com.wiserebuild.app.engine.WiseRebuildEngine
@@ -3283,6 +3284,105 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
 
     fun navigateToFolder(path: String) {
         _currentFolderPath.value = path
+    }
+
+    /**
+     * Writes a copy of the browsed archive with the ticked entries left out.
+     *
+     * This never edits the source: a trim is a new file in the selected destination folder, so a
+     * failure at any point leaves the original archive exactly as it was. Compressed bytes are
+     * copied raw, so the cost is the surviving data, not a full decompress.
+     */
+    fun trimSelectedExplorerEntriesToNewArchive() {
+        val selected = _selectedExplorerPaths.value
+        if (selected.isEmpty()) return
+        val summary = _archiveSummary.value ?: return
+        val app = getApplication<Application>()
+
+        if (summary.format != ArchiveFormat.ZIP && summary.format != ArchiveFormat.APK) {
+            appendConsoleLines(
+                listOf("[Trim] ${summary.format.label} output is not supported yet. ZIP and APK can be trimmed."),
+                flushImmediately = true
+            )
+            return
+        }
+        if (summary.hasEncryptedEntries) {
+            appendConsoleLines(
+                listOf("[Trim] This archive has encrypted entries. Trim needs a plain ZIP for now."),
+                flushImmediately = true
+            )
+            return
+        }
+
+        val sourceFile = _exploringArchive.value
+        val sourceUri = _exploringSafUri.value
+        if (sourceFile == null && sourceUri == null) return
+
+        val cleanBase = summary.fileName
+            .removeSuffix(".tar.gz")
+            .removeSuffix(".tgz")
+            .removeSuffix(".7z")
+            .removeSuffix(".apk")
+            .removeSuffix(".zip")
+            .ifEmpty { "archive" }
+        val outputName = "${cleanBase}_trimmed.zip"
+        val treeUri = _grantedFolder.value?.let { Uri.parse(it.uriString) }
+
+        viewModelScope.launch {
+            appendConsoleLines(
+                listOf("[Trim] Rewriting '${summary.fileName}' without ${selected.size} selected entr${if (selected.size == 1) "y" else "ies"}…"),
+                flushImmediately = true
+            )
+            val outcome = withContext(Dispatchers.IO) {
+                runCatching {
+                    val localSource = if (sourceFile != null && sourceFile.exists()) {
+                        sourceFile
+                    } else {
+                        val temp = File(StorageHelper.getTempDir(app), "trim_source.zip")
+                        app.contentResolver.openInputStream(sourceUri!!)?.use { input ->
+                            temp.outputStream().use { output -> input.copyTo(output) }
+                        } ?: error("The archive could not be opened for reading.")
+                        temp
+                    }
+                    val target = StorageHelper.prepareArchiveTargetInGrantedFolder(app, treeUri, outputName)
+                    val result = ArchiveTrimEngine.trim(
+                        source = localSource,
+                        destination = target.workingFile,
+                        removePaths = selected
+                    )
+                    if (target.requiresSafStreamOnFinish) {
+                        val docUri = target.documentUri
+                            ?: error("No destination document to write into.")
+                        if (!StorageHelper.exportFileToUri(app, target.workingFile, docUri)) {
+                            error("Could not write the trimmed archive into the selected folder.")
+                        }
+                        StorageHelper.cleanupCompressionFile(
+                            context = app,
+                            file = target.workingFile,
+                            reason = "trim_finished",
+                            forceUnregister = true
+                        )
+                    }
+                    if (localSource != sourceFile) localSource.delete()
+                    result to outputName
+                }
+            }
+            outcome.onSuccess { (result, name) ->
+                appendConsoleLines(
+                    listOf(
+                        "[Trim] '$name' written — ${result.keptEntries} kept, " +
+                            "${result.removedEntries} removed, ${StorageHelper.formatBytes(result.bytesWritten)}."
+                    ),
+                    flushImmediately = true
+                )
+                refreshLocalFiles()
+            }.onFailure { error ->
+                appendConsoleLines(
+                    listOf("[Trim] Failed: ${error.message ?: "unknown error"}"),
+                    flushImmediately = true
+                )
+            }
+        }
     }
 
     fun navigateUpFolder() {

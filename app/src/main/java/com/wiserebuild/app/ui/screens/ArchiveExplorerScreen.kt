@@ -479,21 +479,33 @@ fun ArchiveExplorerScreen(
                     color = primaryContainer,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text(
-                            text = stringResource(R.string.explorer_batch_selected_count, selectedPaths.size),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = onPrimaryContainer
-                        )
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.explorer_batch_selected_count, selectedPaths.size),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = onPrimaryContainer
+                            )
+                            Text(
+                                text = stringResource(R.string.explorer_clear_search_cd),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = primary,
+                                modifier = Modifier.clickable { viewModel.clearExplorerSelection() }
+                            )
+                        }
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             // The selection bar has always counted and inverted checkboxes without
@@ -515,6 +527,25 @@ fun ArchiveExplorerScreen(
                                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
                                 )
                             }
+                            // A trim is the same selection, resolved the other way: the ticked
+                            // entries are what the new archive leaves out. The source archive is
+                            // never touched, so this is safe to press on a 4 GB file.
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(50))
+                                    .clickable { viewModel.trimSelectedExplorerEntriesToNewArchive() }
+                                    .testTag("explorer_trim_selected_button")
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.explorer_batch_trim, selectedPaths.size),
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+                                )
+                            }
                             Text(
                                 text = stringResource(R.string.explorer_invert_selection),
                                 fontSize = 12.sp,
@@ -523,13 +554,6 @@ fun ArchiveExplorerScreen(
                                 modifier = Modifier
                                     .clickable { viewModel.invertExplorerSelection(displayedEntries) }
                                     .testTag("explorer_invert_selection_button")
-                            )
-                            Text(
-                                text = stringResource(R.string.explorer_clear_search_cd),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = primary,
-                                modifier = Modifier.clickable { viewModel.clearExplorerSelection() }
                             )
                         }
                     }

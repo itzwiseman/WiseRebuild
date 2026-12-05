@@ -5,6 +5,18 @@ What changed for the person using the app. Internal work is not listed here — 
 
 ## Unreleased
 
+### Added
+- **X-ray** in the explorer: the archive as a grid of tiles instead of rows, sorted by what
+  each file is, with real image thumbnails. Tap any tile to open it the same way a row does.
+- **Trim**: tick entries in the explorer and write a new ZIP without them. Nothing is
+  unpacked and the original archive is not touched — the compressed bytes of the entries you
+  keep are copied straight across, so a 4 GB archive is rewritten at disk speed. Encrypted
+  archives and other formats are declined with a line in the log for now.
+- Extraction shows a **byte tape** instead of a smooth bar — the run as a row of cells, so the
+  head is visible between whole-entry updates.
+- In rebuild mode the progress card now shows the archive **draining**: the bytes still on disk
+  against the bytes it started with, live.
+
 ### Changed
 - Display type is now Sora, bundled with the app, used for every title and heading; body copy
   keeps the system face so long text stays native. A bundled OFL notice lives in
