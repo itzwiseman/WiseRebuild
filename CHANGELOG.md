@@ -5,6 +5,14 @@ What changed for the person using the app. Internal work is not listed here — 
 
 ## Unreleased
 
+### Added
+- Encrypted archives can remember their password. Enter it once with **Remember this
+  archive's password** ticked and the field is already filled the next time that archive is
+  selected, including when it arrives from a share sheet. Passwords are sealed with the Android
+  keystore, keyed by archive name and size so a different file with the same name does not
+  inherit one, and **Settings → Permissions → Saved archive passwords** lists how many are
+  held and can forget them all.
+
 ### Fixed
 - Extracting the same archive twice no longer replaces files without asking. Before the first
   byte is written, Wise Rebuild now checks the destination folder and, if it already holds

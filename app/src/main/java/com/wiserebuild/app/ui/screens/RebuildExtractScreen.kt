@@ -97,6 +97,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -486,6 +487,7 @@ fun RebuildExtractScreen(
     var showPasswordField by remember(archiveSummary?.fileName, archiveSummary?.hasEncryptedEntries) {
         mutableStateOf(archiveSummary?.hasEncryptedEntries == true)
     }
+    var rememberPassword by remember(archiveSummary?.fileName) { mutableStateOf(true) }
     var showVerifyPanel by remember(archiveSummary?.fileName) { mutableStateOf(true) }
     var showConsoleWhenIdle by remember(archiveSummary?.fileName) { mutableStateOf(false) }
     var showStorageComparison by remember(archiveSummary?.fileName) { mutableStateOf(false) }
@@ -1783,11 +1785,7 @@ fun RebuildExtractScreen(
 
                     if (showPasswordField) {
                         val applyAndClosePassword = {
-                            if (archivePassword.isEmpty()) {
-                                viewModel.setArchivePassword("")
-                            } else {
-                                viewModel.setArchivePassword(archivePassword)
-                            }
+                            viewModel.applyArchivePassword(rememberPassword)
                             showPasswordField = false
                         }
 
@@ -1845,6 +1843,28 @@ fun RebuildExtractScreen(
                                 unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         )
+
+                        // Opt-in storage. The password is sealed to the Android keystore; the
+                        // preference file never holds the plaintext.
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 4.dp, start = 4.dp)
+                                .testTag("remember_password_row"),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Checkbox(
+                                checked = rememberPassword,
+                                onCheckedChange = { rememberPassword = it },
+                                modifier = Modifier.testTag("remember_password_checkbox")
+                            )
+                            Spacer(modifier = Modifier.width(2.dp))
+                            Text(
+                                text = stringResource(R.string.extract_password_remember),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }

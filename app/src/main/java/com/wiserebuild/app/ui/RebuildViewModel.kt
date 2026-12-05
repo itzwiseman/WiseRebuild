@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.wiserebuild.app.R
 import com.wiserebuild.app.data.ArchiveJobRunner
+import com.wiserebuild.app.data.ArchivePasswordVault
 import com.wiserebuild.app.data.ExtractedFileEntry
 import com.wiserebuild.app.data.ExtractedFolderEntry
 import com.wiserebuild.app.data.GrantedFolderInfo
@@ -220,6 +221,14 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
     @Volatile
     private var pendingOverwriteDecision: CompletableDeferred<Boolean>? = null
 
+    // Saved archive passwords. The vault holds ciphertext; these two fields track a password
+    // this ViewModel itself filled in, so it can be withdrawn when the selection moves on
+    // without touching a password the user typed by hand.
+    private var vaultAppliedIdentity: String? = null
+    private var vaultAppliedPassword: String? = null
+    private val _savedPasswordCount = MutableStateFlow(0)
+    val savedPasswordCount: StateFlow<Int> = _savedPasswordCount.asStateFlow()
+
     // Crash-Safe Pending Resume Journals
     private val _pendingResumeStates = MutableStateFlow<List<ResumeJournalState>>(emptyList())
     val pendingResumeStates: StateFlow<List<ResumeJournalState>> = _pendingResumeStates.asStateFlow()
@@ -373,6 +382,41 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
             )
         }
         refreshLocalFiles()
+
+        // Autofill runs off the selected archive rather than the picker, so it covers files
+        // opened from a share sheet as well as ones chosen by hand. Identity is name plus size:
+        // the same archive reopened gets its password, a different archive with a recycled
+        // filename does not.
+        viewModelScope.launch {
+            var lastIdentity: String? = null
+            _archiveSummary.collect { summary ->
+                val identity = summary?.let { identityOfArchive(it.fileName, it.fileSizeBytes) }
+                if (identity == lastIdentity) return@collect
+                lastIdentity = identity
+                // A password this ViewModel supplied for the previous archive must not follow
+                // the selection to the next one.
+                if (vaultAppliedIdentity != null && vaultAppliedPassword == _archivePassword.value) {
+                    _archivePassword.value = ""
+                }
+                vaultAppliedIdentity = null
+                vaultAppliedPassword = null
+                if (summary == null || !summary.hasEncryptedEntries) return@collect
+                if (_archivePassword.value.isNotEmpty()) return@collect
+                val remembered = withContext(Dispatchers.IO) {
+                    ArchivePasswordVault.recall(application, summary.fileName, summary.fileSizeBytes)
+                }
+                if (remembered != null) {
+                    _archivePassword.value = remembered
+                    vaultAppliedIdentity = identity
+                    vaultAppliedPassword = remembered
+                    appendConsoleLines(
+                        listOf("[Password] Remembered password applied for '${summary.fileName}'."),
+                        flushImmediately = true
+                    )
+                }
+            }
+        }
+        refreshSavedPasswordCount()
     }
 
     private fun appendConsoleLines(
@@ -936,6 +980,59 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
 
     fun setArchivePassword(password: String) {
         _archivePassword.value = password
+    }
+
+    /**
+     * Commits the password in the field to the vault, or withdraws it when the user unticks
+     * "remember". Called from the Apply button and the keyboard's Done action, never from
+     * onValueChange — a half-typed password is not worth sealing.
+     */
+    fun applyArchivePassword(remember: Boolean) {
+        val summary = _archiveSummary.value ?: return
+        val password = _archivePassword.value
+        viewModelScope.launch {
+            val app = getApplication<Application>()
+            if (remember && password.isNotEmpty()) {
+                withContext(Dispatchers.IO) {
+                    ArchivePasswordVault.remember(app, summary.fileName, summary.fileSizeBytes, password)
+                }
+                vaultAppliedIdentity = identityOfArchive(summary.fileName, summary.fileSizeBytes)
+                vaultAppliedPassword = password
+                appendConsoleLines(
+                    listOf("[Password] Saved for '${summary.fileName}'."),
+                    flushImmediately = true
+                )
+            } else {
+                withContext(Dispatchers.IO) {
+                    ArchivePasswordVault.forget(app, summary.fileName, summary.fileSizeBytes)
+                }
+                vaultAppliedIdentity = null
+                vaultAppliedPassword = null
+            }
+            refreshSavedPasswordCount()
+        }
+    }
+
+    fun refreshSavedPasswordCount() {
+        viewModelScope.launch {
+            val count = withContext(Dispatchers.IO) {
+                ArchivePasswordVault.count(getApplication())
+            }
+            _savedPasswordCount.value = count
+        }
+    }
+
+    fun forgetAllSavedPasswords() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { ArchivePasswordVault.clearAll(getApplication()) }
+            vaultAppliedIdentity = null
+            vaultAppliedPassword = null
+            _savedPasswordCount.value = 0
+            appendConsoleLines(
+                listOf("[Password] Saved archive passwords cleared."),
+                flushImmediately = true
+            )
+        }
     }
 
     private var selectJob: Job? = null
@@ -3608,3 +3705,7 @@ data class OverwritePrompt(
     val existingCount: Int,
     val countIsExact: Boolean
 )
+
+/** Names a saved password by archive name and size, matching [ArchivePasswordVault]. */
+private fun identityOfArchive(fileName: String, sizeBytes: Long): String =
+    "${fileName.lowercase()}#$sizeBytes"

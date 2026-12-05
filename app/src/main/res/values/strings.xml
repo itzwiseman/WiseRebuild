@@ -297,6 +297,11 @@
     <string name="settings_all_files_access_allow">Allow</string>
 
     <string name="settings_folder_access_title">Persistent Folder Access</string>
+    <string name="settings_saved_passwords_title">Saved archive passwords</string>
+    <string name="settings_saved_passwords_subtitle">%1$d stored, sealed with this device\'s keystore</string>
+    <string name="settings_saved_passwords_empty">None stored</string>
+    <string name="settings_saved_passwords_forget_all">Forget all</string>
+    <string name="settings_saved_passwords_forgotten">Saved archive passwords removed</string>
     <string name="settings_folder_access_active_subtitle">Zero-copy folder permission is active and saved across app restarts.</string>
     <string name="settings_folder_access_inactive_subtitle">Grant a folder once for zero-copy unpacking of 4GB+ ZIP, APK, and .7z archives.</string>
     <string name="settings_folder_active_badge">ACTIVE</string>
@@ -391,6 +396,7 @@
     <string name="extract_logs_count">Logs (%1$d)</string>
     <string name="extract_decryption_password_label">Archive Decryption Password</string>
     <string name="extract_password_ok">OK</string>
+    <string name="extract_password_remember">Remember this archive\'s password</string>
     <string name="extract_method_header">Extraction method</string>
     <string name="extract_method_inplace_title">In-Place Extraction</string>
     <string name="extract_method_inplace_subtitle">Uses less storage • Consumes archive</string>
