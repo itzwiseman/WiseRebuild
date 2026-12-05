@@ -221,11 +221,8 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
     @Volatile
     private var pendingOverwriteDecision: CompletableDeferred<Boolean>? = null
 
-    // Saved archive passwords. The vault holds ciphertext; these two fields track a password
-    // this ViewModel itself filled in, so it can be withdrawn when the selection moves on
-    // without touching a password the user typed by hand.
-    private var vaultAppliedIdentity: String? = null
-    private var vaultAppliedPassword: String? = null
+    // Saved archive passwords. The vault holds ciphertext; the ViewModel keeps only a count
+    // for the settings row.
     private val _savedPasswordCount = MutableStateFlow(0)
     val savedPasswordCount: StateFlow<Int> = _savedPasswordCount.asStateFlow()
 
@@ -393,22 +390,16 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
                 val identity = summary?.let { identityOfArchive(it.fileName, it.fileSizeBytes) }
                 if (identity == lastIdentity) return@collect
                 lastIdentity = identity
-                // A password this ViewModel supplied for the previous archive must not follow
-                // the selection to the next one.
-                if (vaultAppliedIdentity != null && vaultAppliedPassword == _archivePassword.value) {
-                    _archivePassword.value = ""
-                }
-                vaultAppliedIdentity = null
-                vaultAppliedPassword = null
+                // A password belongs to one archive. Carrying the previous one into the next
+                // selection would apply it silently, and would also block a saved password from
+                // being filled in.
+                _archivePassword.value = ""
                 if (summary == null || !summary.hasEncryptedEntries) return@collect
-                if (_archivePassword.value.isNotEmpty()) return@collect
                 val remembered = withContext(Dispatchers.IO) {
                     ArchivePasswordVault.recall(application, summary.fileName, summary.fileSizeBytes)
                 }
                 if (remembered != null) {
                     _archivePassword.value = remembered
-                    vaultAppliedIdentity = identity
-                    vaultAppliedPassword = remembered
                     appendConsoleLines(
                         listOf("[Password] Remembered password applied for '${summary.fileName}'."),
                         flushImmediately = true
@@ -996,8 +987,6 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
                 withContext(Dispatchers.IO) {
                     ArchivePasswordVault.remember(app, summary.fileName, summary.fileSizeBytes, password)
                 }
-                vaultAppliedIdentity = identityOfArchive(summary.fileName, summary.fileSizeBytes)
-                vaultAppliedPassword = password
                 appendConsoleLines(
                     listOf("[Password] Saved for '${summary.fileName}'."),
                     flushImmediately = true
@@ -1006,8 +995,6 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
                 withContext(Dispatchers.IO) {
                     ArchivePasswordVault.forget(app, summary.fileName, summary.fileSizeBytes)
                 }
-                vaultAppliedIdentity = null
-                vaultAppliedPassword = null
             }
             refreshSavedPasswordCount()
         }
@@ -1025,8 +1012,6 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
     fun forgetAllSavedPasswords() {
         viewModelScope.launch {
             withContext(Dispatchers.IO) { ArchivePasswordVault.clearAll(getApplication()) }
-            vaultAppliedIdentity = null
-            vaultAppliedPassword = null
             _savedPasswordCount.value = 0
             appendConsoleLines(
                 listOf("[Password] Saved archive passwords cleared."),
