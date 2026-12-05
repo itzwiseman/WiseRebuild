@@ -3,6 +3,15 @@
 What changed for the person using the app. Internal work is not listed here — for that, see
 [Git commits](https://github.com/itzwiseman/WiseRebuild/commits/main).
 
+## Unreleased
+
+### Fixed
+- Extracting the same archive twice no longer replaces files without asking. Before the first
+  byte is written, Wise Rebuild now checks the destination folder and, if it already holds
+  files this archive would write over, asks once — **Replace** or **Keep existing** — instead
+  of reporting success over the top of the old contents. In a shared batch, keeping the
+  existing folder skips just that archive and carries on with the rest.
+
 ## 1.2.0 — 2026-12-05
 
 ### Added

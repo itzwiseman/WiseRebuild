@@ -177,6 +177,12 @@
     <string name="dialog_persistent_folder_extract_body">Persistent Folder Access is not yet selected. Please choose a destination folder (e.g. Download or a custom folder) so Wise Rebuild can unpack files directly to your storage.\n\nExtraction will start automatically right after you select the folder.</string>
     <string name="dialog_persistent_folder_extract_confirm">Select Folder &amp; Extract</string>
 
+    <string name="dialog_overwrite_title">Replace existing files?</string>
+    <string name="dialog_overwrite_body">“%1$s” already exists and holds %2$d file(s) whose names this archive would write. Unpacking again replaces them in place, and the old contents cannot be recovered.</string>
+    <string name="dialog_overwrite_body_approx">“%1$s” already exists and holds at least %2$d item(s). Unpacking into it can replace files that are already there, and the old contents cannot be recovered.</string>
+    <string name="dialog_overwrite_confirm">Replace</string>
+    <string name="dialog_overwrite_keep">Keep existing</string>
+
     <string name="dialog_output_folder_title">Select Output Folder First</string>
     <string name="dialog_output_folder_compress_body">Please choose a destination folder (the same output folder used for extraction) so Wise Rebuild can automatically save your created archive directly to your device storage.</string>
     <string name="dialog_output_folder_compress_confirm">Select Folder &amp; Pack</string>

@@ -564,6 +564,63 @@ fun WiseRebuildApp(
         onRetryClick = { viewModel.startUpdateDownloadOrInstall() },
         onDismiss = { viewModel.dismissUpdateDialog() }
     )
+
+    // Hosted above the tab container on purpose: the extraction that raised this is already
+    // suspended waiting for the answer, so the prompt must survive a tab switch.
+    val overwritePrompt by viewModel.overwritePrompt.collectAsStateWithLifecycle()
+    if (overwritePrompt != null) {
+        val prompt = overwritePrompt!!
+        AlertDialog(
+            onDismissRequest = { viewModel.answerOverwritePrompt(false) },
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.FolderOpen,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error
+                )
+            },
+            title = {
+                Text(
+                    text = stringResource(R.string.dialog_overwrite_title),
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    text = stringResource(
+                        if (prompt.countIsExact) R.string.dialog_overwrite_body
+                        else R.string.dialog_overwrite_body_approx,
+                        prompt.folderName,
+                        prompt.existingCount
+                    )
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = { viewModel.answerOverwritePrompt(true) },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    ),
+                    modifier = Modifier.testTag("confirm_overwrite_button")
+                ) {
+                    Text(
+                        text = stringResource(R.string.dialog_overwrite_confirm),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { viewModel.answerOverwritePrompt(false) },
+                    modifier = Modifier.testTag("cancel_overwrite_button")
+                ) {
+                    Text(stringResource(R.string.dialog_overwrite_keep))
+                }
+            },
+            modifier = Modifier.testTag("overwrite_prompt_dialog")
+        )
+    }
 }
 
 @Composable

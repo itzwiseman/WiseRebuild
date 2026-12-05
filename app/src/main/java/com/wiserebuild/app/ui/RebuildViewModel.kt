@@ -47,6 +47,7 @@ import com.wiserebuild.app.updater.UpdateDownloadOutcome
 import com.wiserebuild.app.updater.UpdateNotificationHelper
 import com.wiserebuild.app.updater.UpdateUiEvent
 import com.wiserebuild.app.updater.UpdateWorkScheduler
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -210,6 +211,14 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
     private var batchPosition = 0
     @Volatile
     private var batchLoading = false
+
+    // Pre-flight overwrite gate. The destination folder name is derived from the archive, so a
+    // second extraction over the same folder replaces same-named files in place — silently,
+    // reporting success. This asks first.
+    private val _overwritePrompt = MutableStateFlow<OverwritePrompt?>(null)
+    val overwritePrompt: StateFlow<OverwritePrompt?> = _overwritePrompt.asStateFlow()
+    @Volatile
+    private var pendingOverwriteDecision: CompletableDeferred<Boolean>? = null
 
     // Crash-Safe Pending Resume Journals
     private val _pendingResumeStates = MutableStateFlow<List<ResumeJournalState>>(emptyList())
@@ -565,6 +574,12 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
         const val KEY_APP_LANGUAGE = LanguageHelper.KEY_APP_LANGUAGE
         const val UI_PROGRESS_MIN_INTERVAL_NS = 16_000_000L
+
+        // The overwrite pre-flight is a scan, not a census. These caps keep it measured in
+        // milliseconds on a 200k-entry archive while still catching the first collision.
+        const val OVERWRITE_ENTRY_SCAN_CAP = 50_000
+        const val OVERWRITE_CONFLICT_CAP = 1_000
+        const val OVERWRITE_SAF_CHILD_CAP = 500
     }
 
     private fun resolveCurrentDestinationCapacity(archiveName: String? = null): com.wiserebuild.app.data.DestinationCapacityInfo {
@@ -1001,6 +1016,89 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
             journalLogs = logs
         )
         return true
+    }
+
+    fun answerOverwritePrompt(proceed: Boolean) {
+        pendingOverwriteDecision?.complete(proceed)
+        pendingOverwriteDecision = null
+        _overwritePrompt.value = null
+    }
+
+    /**
+     * Counts what the destination already holds and, when anything is there, waits for the user.
+     *
+     * A local folder gets an exact count of entries that would collide. A SAF folder is counted
+     * by its children instead: a per-entry existence probe over SAF costs a Binder round trip
+     * each, and a folder named after the archive only ever holds output from a previous run of
+     * that same archive.
+     */
+    private suspend fun confirmDestinationNotOccupied(
+        targetDir: File,
+        targetFolderDocUri: Uri?,
+        entries: List<ZipEntryInfo>,
+        selectedEntryPaths: Set<String>?,
+        subfolderName: String
+    ): Boolean {
+        val app = getApplication<Application>()
+        val existing = withContext(Dispatchers.IO) {
+            if (targetFolderDocUri != null) {
+                var children = 0
+                runCatching {
+                    val childUri = DocumentsContract.buildChildDocumentsUriUsingTree(
+                        targetFolderDocUri,
+                        DocumentsContract.getDocumentId(targetFolderDocUri)
+                    )
+                    app.contentResolver.query(
+                        childUri,
+                        arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID),
+                        null,
+                        null,
+                        null
+                    )?.use { cursor ->
+                        while (cursor.moveToNext() && children < OVERWRITE_SAF_CHILD_CAP) {
+                            children++
+                        }
+                    }
+                }
+                children
+            } else if (targetDir.exists()) {
+                var conflicts = 0
+                var scanned = 0
+                for (entry in entries) {
+                    if (entry.isDirectory) continue
+                    if (selectedEntryPaths != null && entry.path !in selectedEntryPaths) continue
+                    // Never follow a traversal segment out of the destination just to look.
+                    if (entry.path.contains("..")) continue
+                    if (scanned++ >= OVERWRITE_ENTRY_SCAN_CAP) break
+                    if (File(targetDir, entry.path).exists()) {
+                        if (++conflicts >= OVERWRITE_CONFLICT_CAP) break
+                    }
+                }
+                conflicts
+            } else {
+                0
+            }
+        }
+
+        if (existing <= 0) return true
+
+        val decision = CompletableDeferred<Boolean>()
+        pendingOverwriteDecision = decision
+        _overwritePrompt.value = OverwritePrompt(
+            folderName = subfolderName,
+            existingCount = existing,
+            countIsExact = targetFolderDocUri == null
+        )
+        // If the job is torn down (Stop, a new archive, ViewModel death) while the dialog is up,
+        // the prompt must not outlive the extraction that raised it.
+        return try {
+            decision.await()
+        } finally {
+            if (pendingOverwriteDecision === decision) {
+                pendingOverwriteDecision = null
+                _overwritePrompt.value = null
+            }
+        }
     }
 
     /**
@@ -1784,6 +1882,38 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
                 File(StorageHelper.getExtractedDir(app), subfolderName)
             }
 
+            // Nothing has been written yet. If the destination already holds files, the user
+            // decides before the engine opens the archive — a repeat rebuild used to replace
+            // same-named files in place and still report success.
+            val destinationIsClear = confirmDestinationNotOccupied(
+                targetDir = targetDir,
+                targetFolderDocUri = targetFolderDocUri,
+                entries = summary.entries,
+                selectedEntryPaths = selectedEntriesOnly,
+                subfolderName = subfolderName
+            )
+            if (!destinationIsClear) {
+                val cancelLogs = appendConsoleLines(
+                    listOf(
+                        "[Extract Cancelled] '$subfolderName' already held files. Nothing was overwritten."
+                    ),
+                    flushImmediately = true
+                )
+                val cancelled = _extractionProgress.value.copy(
+                    status = ExtractionStatus.CANCELLED,
+                    bytesPerSecond = 0L,
+                    journalLogs = cancelLogs
+                )
+                _extractionProgress.value = cancelled
+                ArchiveJobRunner.updateExtractionProgress(cancelled)
+                // Skipping one archive is not a reason to strand the rest of a shared batch;
+                // the destination folder is per-archive, so the others are unaffected.
+                if (batchActive) {
+                    loadNextQueuedArchive(autoRun = true)
+                }
+                return@launchExtractionJob
+            }
+
             val flow = if (_selectedSafUri.value != null && summary.isZeroCopyDirectUri) {
                 WiseRebuildEngine.extractSafUriZeroCopy(
                     context = app,
@@ -2410,11 +2540,19 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         if (current.status == ExtractionStatus.FINALIZING) {
             return
         }
+        // An overwrite prompt holds the job before its first write, so there is no engine loop
+        // to stop cooperatively. Answer the prompt and fall through to the hard cancel instead.
+        val promptWasPending = _overwritePrompt.value != null
+        if (promptWasPending) {
+            pendingOverwriteDecision?.complete(false)
+            pendingOverwriteDecision = null
+            _overwritePrompt.value = null
+        }
         val mergedLogs = appendConsoleLines(
             listOf("[Control] Stop requested for '${current.archiveName.ifEmpty { "archive" }}'."),
             flushImmediately = true
         )
-        if (current.isRebuildMode && ArchiveJobRunner.requestCooperativeStop()) {
+        if (!promptWasPending && current.isRebuildMode && ArchiveJobRunner.requestCooperativeStop()) {
             val finalizingState = current.copy(
                 status = ExtractionStatus.FINALIZING,
                 currentFileName = "Finalizing remaining archive…",
@@ -3458,4 +3596,15 @@ data class QueuedArchive(
     val uri: Uri,
     val name: String,
     val sizeBytes: Long
+)
+
+/**
+ * A destination that a repeat extraction would write over, raised before the engine starts.
+ * [countIsExact] separates "this many entries collide" from "this SAF folder has this many
+ * children", which is the closest a tree-uri query can get without a probe per entry.
+ */
+data class OverwritePrompt(
+    val folderName: String,
+    val existingCount: Int,
+    val countIsExact: Boolean
 )
