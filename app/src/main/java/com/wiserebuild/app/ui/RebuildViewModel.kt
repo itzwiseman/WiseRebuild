@@ -689,7 +689,7 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         val archivesDir = StorageHelper.getArchivesDir(app)
         val sampleDir = StorageHelper.getSampleArchivesDir(app)
 
-        val validExts = listOf("zip", "7z", "rar", "apk", "xapk", "apks", "jar", "tar", "gz", "tgz", "001")
+        val validExts = listOf("zip", "7z", "apk", "xapk", "apks", "jar", "tar", "gz", "tgz", "001")
         val seenPaths = mutableSetOf<String>()
         val list = mutableListOf<File>()
 
@@ -935,6 +935,52 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         _extractionProgress.value = ExtractionProgress(journalLogs = _consoleLogs.value)
     }
 
+    /**
+     * RAR has no decoder in this build.
+     *
+     * commons-compress covers ZIP, TAR and 7z; no RAR library is linked, and RAR5 — what every
+     * current rar.exe produces — is not readable by the available Java libraries anyway. The
+     * format is still detected so a .rar opened from a file manager gets a straight answer
+     * instead of the corruption message, which sent people looking for a damaged file that
+     * was never damaged.
+     *
+     * Returns true when the name is a RAR archive and the selection was rejected.
+     */
+    private fun rejectRarArchiveIfUnsupported(archiveName: String): Boolean {
+        val isRar = archiveName.endsWith(".rar", ignoreCase = true) ||
+            Regex(".*\\.r\\d{2}$", RegexOption.IGNORE_CASE).matches(archiveName)
+        if (!isRar) return false
+
+        val app = getApplication<Application>()
+        _selectedArchiveFile.value = null
+        _selectedSafUri.value = null
+        _archiveSummary.value = null
+        _exploringArchive.value = null
+        _exploringSafUri.value = null
+        _exploringArchiveName.value = ""
+        _explorerAllEntries.value = emptyList()
+        _selectedExplorerPaths.value = emptySet()
+        _currentFolderPath.value = ""
+        _searchQuery.value = ""
+
+        val message = app.getString(R.string.error_rar_unsupported, archiveName)
+        val logs = appendConsoleLines(
+            listOf(
+                "[Archive Open Error] Cannot open '$archiveName'",
+                "[Cause] RAR has no decoder in this build. Supported formats are ZIP, TAR and 7z."
+            ),
+            flushImmediately = true
+        )
+        _extractionProgress.value = ExtractionProgress(
+            archiveName = archiveName,
+            status = ExtractionStatus.ERROR,
+            isCrcValid = false,
+            errorMessage = message,
+            journalLogs = logs
+        )
+        return true
+    }
+
     fun selectArchive(file: File) {
         if (_extractionProgress.value.status == ExtractionStatus.FINALIZING) return
         selectJob?.cancel()
@@ -949,6 +995,7 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
         ) {
             _extractionProgress.value = ExtractionProgress(journalLogs = _consoleLogs.value)
         }
+        if (rejectRarArchiveIfUnsupported(file.name)) return
         _selectedSafUri.value = null
         _selectedArchiveFile.value = file
         selectJob = viewModelScope.launch {
@@ -1103,6 +1150,11 @@ class RebuildViewModel(application: Application) : AndroidViewModel(application)
                     selectArchive(verifiedDirectFile)
                     return@launch
                 }
+
+                val pickedName = withContext(Dispatchers.IO) {
+                    StorageHelper.queryFileName(app, uri)
+                }
+                if (pickedName != null && rejectRarArchiveIfUnsupported(pickedName)) return@launch
 
                 val zeroCopySummary = withContext(Dispatchers.IO) {
                     val cap = resolveCurrentDestinationCapacity(StorageHelper.queryFileName(app, uri))

@@ -111,10 +111,6 @@
                 <data android:mimeType="application/x-tgz" />
                 <!-- Android Packages (ZIP) -->
                 <data android:mimeType="application/vnd.android.package-archive" />
-                <!-- RAR formats -->
-                <data android:mimeType="application/x-rar-compressed" />
-                <data android:mimeType="application/x-rar" />
-                <data android:mimeType="application/rar" />
             </intent-filter>
 
             <!-- Extension / pathSuffix fallback filters when file managers send generic MIME types (e.g. application/octet-stream or */*) -->
@@ -141,8 +137,6 @@
                 <data android:pathPattern=".*\\.APK" />
                 <data android:pathPattern=".*\\.xapk" />
                 <data android:pathPattern=".*\\.XAPK" />
-                <data android:pathPattern=".*\\.rar" />
-                <data android:pathPattern=".*\\.RAR" />
             </intent-filter>
 
             <intent-filter>

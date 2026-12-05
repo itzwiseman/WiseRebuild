@@ -379,8 +379,8 @@ object ArchiveVerifierEngine {
                         archiveName = archiveName,
                         level = level,
                         status = VerificationStatus.UNSUPPORTED,
-                        summaryMessage = "RAR verification is not supported",
-                        detailMessage = "Proprietary RAR archives cannot be verified before extraction.",
+                        summaryMessage = "RAR is not supported",
+                        detailMessage = "This build has no RAR decoder. Supported formats: ZIP, TAR and 7z.",
                         sourceFingerprint = initialFingerprint,
                         elapsedTimeMs = (System.currentTimeMillis() - startTime).coerceAtLeast(0L)
                     )
@@ -393,8 +393,8 @@ object ArchiveVerifierEngine {
                         archiveName = archiveName,
                         level = level,
                         status = VerificationStatus.UNSUPPORTED,
-                        summaryMessage = "Unmerged split ZIP volume",
-                        detailMessage = "Select the .zip.001 primary volume in local storage to reassemble before verifying.",
+                        summaryMessage = "Split ZIP volume",
+                        detailMessage = "Open the .zip.001 volume — its sibling volumes are merged automatically when the archive loads. A .002 or later volume cannot be read on its own.",
                         sourceFingerprint = initialFingerprint,
                         elapsedTimeMs = (System.currentTimeMillis() - startTime).coerceAtLeast(0L)
                     )

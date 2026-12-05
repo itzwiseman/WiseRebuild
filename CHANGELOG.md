@@ -3,6 +3,17 @@
 What changed for the person using the app. Internal work is not listed here — for that, see
 [Git commits](https://github.com/itzwiseman/WiseRebuild/commits/main).
 
+## Unreleased
+
+### Fixed
+- RAR is gone from the create picker, the share sheet, and the open-with list. It was offered
+  in all three, but no RAR decoder was ever linked in, so a `.rar` file failed with a message
+  about corruption that pointed at the wrong culprit. Opening one now says plainly that RAR
+  is not supported and that the app reads ZIP, TAR and 7z.
+- Split archives no longer ask you to reassemble them by hand. Selecting the `.zip.001` volume
+  merges the siblings, and the verifier now names a missing volume instead of giving an
+  instruction the app was already carrying out.
+
 ## 1.1.15 — 2026-12-05
 
 ### Changed

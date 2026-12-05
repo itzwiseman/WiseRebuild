@@ -223,7 +223,8 @@ object RebuildCompressEngine {
                 }
 
                 else -> {
-                    // Multi-Threaded Parallel ZIP / RAR / APK / ZipCrypto Engine
+                    // Multi-threaded parallel ZIP / APK / ZipCrypto engine. RAR is absent on
+                    // purpose: commons-compress cannot write it, so the picker does not offer it.
                     writeParallelZip(
                         fileList = fileList,
                         targetArchiveFile = targetArchiveFile,

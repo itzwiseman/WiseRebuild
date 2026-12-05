@@ -248,7 +248,6 @@ fun CompressScreen(
                 val allFormats = listOf(
                     ArchiveFormat.ZIP to "ZIP",
                     ArchiveFormat.SEVEN_Z to "7Z",
-                    ArchiveFormat.RAR to "RAR",
                     ArchiveFormat.TAR to "TAR",
                     ArchiveFormat.TAR_GZ to "TAR.GZ"
                 )
@@ -295,7 +294,6 @@ fun CompressScreen(
                 val formatCaption = when (settings.format) {
                     ArchiveFormat.ZIP -> stringResource(R.string.compress_format_desc_zip)
                     ArchiveFormat.SEVEN_Z -> stringResource(R.string.compress_format_desc_7z)
-                    ArchiveFormat.RAR -> stringResource(R.string.compress_format_desc_rar)
                     ArchiveFormat.TAR -> stringResource(R.string.compress_format_desc_tar)
                     ArchiveFormat.TAR_GZ -> stringResource(R.string.compress_format_desc_tar_gz)
                     else -> stringResource(R.string.compress_format_desc_default)
@@ -335,7 +333,7 @@ fun CompressScreen(
                     shape = RoundedCornerShape(22.dp)
                 )
 
-                if (settings.format in listOf(ArchiveFormat.ZIP, ArchiveFormat.SEVEN_Z, ArchiveFormat.RAR)) {
+                if (settings.format in listOf(ArchiveFormat.ZIP, ArchiveFormat.SEVEN_Z)) {
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Row(
@@ -351,7 +349,7 @@ fun CompressScreen(
                             letterSpacing = 0.8.sp
                         )
 
-                        if (settings.format in listOf(ArchiveFormat.ZIP, ArchiveFormat.RAR)) {
+                        if (settings.format == ArchiveFormat.ZIP) {
                             Surface(
                                 shape = RoundedCornerShape(50),
                                 color = if (settings.password.isNotEmpty() || showPasswordField) {
@@ -422,7 +420,7 @@ fun CompressScreen(
                     }
                 }
 
-                if (settings.format in listOf(ArchiveFormat.ZIP, ArchiveFormat.RAR) && showPasswordField) {
+                if (settings.format == ArchiveFormat.ZIP && showPasswordField) {
                     val applyAndClosePassword = {
                         viewModel.updateCompressionSettings(settings.copy(password = passwordInput))
                         showPasswordField = false

@@ -522,7 +522,6 @@
     <string name="compress_container_format_label">CONTAINER FORMAT</string>
     <string name="compress_format_desc_zip">.zip • Universal Deflate compression with optional ZipCrypto password</string>
     <string name="compress_format_desc_7z">.7z • High-ratio LZMA2 solid archive compression</string>
-    <string name="compress_format_desc_rar">.rar • Compatible archive container with optional password</string>
     <string name="compress_format_desc_tar">.tar • Uncompressed POSIX stream archive</string>
     <string name="compress_format_desc_tar_gz">.tar.gz • Gzip-compressed POSIX tarball</string>
     <string name="compress_format_desc_default">.zip • Standard Deflate archive</string>
@@ -644,6 +643,7 @@
     <string name="notif_paused_title">Extraction paused</string>
     <string name="notif_paused_detail">Paused at %1$d%% • %2$s remaining</string>
     <string name="error_inspect_archive_failed">Failed to inspect archive \'%1$s\': %2$s</string>
+    <string name="error_rar_unsupported">\'%1$s\' is a RAR archive. This build reads ZIP, TAR and 7z only, so RAR cannot be opened. Convert it to ZIP on a computer and try again.</string>
     <string name="error_unrecognized_archive">Could not recognize archive structure in \'%1$s\'. Supported formats: .zip, .7z, .apk, .tar, .tar.gz.</string>
     <string name="error_inspect_uri_failed">Failed to inspect \'%1$s\': %2$s</string>
     <string name="error_selected_file_fallback">Selected file</string>
